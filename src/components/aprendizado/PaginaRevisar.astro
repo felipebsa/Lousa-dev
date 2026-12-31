@@ -1,7 +1,6 @@
 ---
 /** Revisão: uma pergunta por vez no cartão de papel, na ordem de scripts/aprendizado/revisao.ts. */
 import Aprendizado from "../../layouts/Aprendizado.astro";
-import Explicacao from "./Explicacao.astro";
 import CopiaProgresso from "./CopiaProgresso.astro";
 import { ui, type Lang } from "../../i18n/aprendizado";
 import { guardados } from "../../i18n/explicacao";
@@ -50,7 +49,6 @@ const textos = { ...r, guardou: g.titulo, tirar: g.tirar, trechosCopiada: g.copi
     </section>
     <CopiaProgresso lang={lang} />
   </div>
-  <Explicacao lang={lang} />
   <script>
     import "../../scripts/aprendizado/revisar";
     import "../../scripts/aprendizado/guardados";

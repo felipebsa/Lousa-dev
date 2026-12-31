@@ -183,6 +183,8 @@ function provaDe(no: Node): Prova | undefined {
     const id = exercicio.querySelector<HTMLElement>("[data-exercicio]")!.dataset.exercicio!;
     return { conceitos: [id.split(":")[0]!], esconde: false, tentou: () => !!progresso.resposta(`exercicio-feito:${id}`) || !!exercicio.querySelector(".exercicio-testes") };
   }
+  const codigo = dentro.closest(".revisao-codigo");
+  if (codigo) return { conceitos, esconde: true, tentou: () => codigo.querySelector<HTMLDetailsElement>(".rev-resposta")!.open };
   const passo = dentro.closest<HTMLElement>(".passo");
   if (passo) return { conceitos, esconde: false, tentou: () => !!passo.querySelector("textarea")?.value.trim() || !!passo.querySelector("details[open]") };
   const situacao = dentro.closest(".to-situacao");
@@ -395,10 +397,12 @@ painel.querySelector(".explica-fechar")!.addEventListener("click", () => fechar(
 
 // ---------- termos marcados ----------
 
+/** Só texto corrido recebe marca. */
+const MARCAVEIS = ":is(.prosa, .resposta, .rico, .exercicio, .to-recibo) :is(p, li)";
 /** Marca de leve a primeira vez de cada termo, no máximo um por parágrafo, e nunca o assunto da própria página. */
 function marcar(s: Sabido) {
   const vistos = new Set([...pagina.querySelectorAll("article[id]")].map((a) => a.id));
-  const blocos = pagina.querySelectorAll<HTMLElement>(":is(.prosa, .resposta, .rico, .exercicio, .to-recibo) :is(p, li)");
+  const blocos = pagina.querySelectorAll<HTMLElement>(MARCAVEIS);
   for (const bloco of blocos) {
     if (bloco.closest(".fim, .explique, .bancada, .terminal") || bloco.querySelector("p, li")) continue;
     const textos = document.createTreeWalker(bloco, NodeFilter.SHOW_TEXT);
@@ -422,7 +426,8 @@ function marcar(s: Sabido) {
   }
 }
 const semPressa = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 300));
-semPressa(() => void saber().then(marcar, () => {}));
+// Sem texto corrido, os dados só baixam quando a pessoa seleciona.
+if (pagina.querySelector(MARCAVEIS)) semPressa(() => void saber().then(marcar, () => {}));
 
 // ---------- voltar ao ponto da leitura ----------
 

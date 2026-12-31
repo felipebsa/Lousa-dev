@@ -2,7 +2,6 @@
 import { getEntry, render } from "astro:content";
 import Aprendizado from "../../layouts/Aprendizado.astro";
 import Referencias from "./Referencias.astro";
-import Explicacao from "./Explicacao.astro";
 import DuasTransacoes from "./DuasTransacoes.astro";
 import TradeOffDecida from "./TradeOffDecida.astro";
 import { ui, type Lang } from "../../i18n/aprendizado";
@@ -72,5 +71,4 @@ const ligados = conceitos.filter((c) => d.conceitos.includes(c.id));
       <ul>{lista.map((x) => <li><a href={rotas.tradeOff(lang, x.id)} aria-current={x.id === id ? "page" : undefined}>{x.data.pergunta[lang]}</a></li>)}</ul>
     </nav>
   </div>
-  <Explicacao lang={lang} />
 </Aprendizado>
