@@ -9,7 +9,6 @@
   .rev-codigo .line[role="button"]:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
   .rev-codigo .line[aria-pressed="true"] { background: color-mix(in srgb, var(--primary) 18%, transparent); border-left-color: var(--primary); }
   .rev-codigo .line.rev-errada { border-left-color: var(--brown); border-left-width: 6px; }
-  :root[data-theme="dark"] .rev-codigo .line.rev-errada { border-left-color: var(--amber); }
   .rev-resposta { margin-top: 1.5rem; }
   .rev-resposta summary { display: inline-flex; }
   .rev-resposta[open] > summary { display: none; }

@@ -1,0 +1,29 @@
+---
+/** As trilhas, com um risco por aula. Ele acende quando a pessoa estuda a aula inteira. */
+import { ui, type Lang } from "../../i18n/aprendizado";
+import { conteudo } from "../../lib/aprendizado/conteudo";
+import { rotas } from "../../lib/aprendizado/rotas";
+import { traduz } from "../../lib/aprendizado/traduz";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const { trilhas, aulas } = await conteudo();
+const comAula = trilhas.filter((x) => x.data.aulas.length > 0);
+---
+<section class="indice indice-trilhas" id="trilhas" aria-labelledby="indice-titulo">
+  <h2 id="indice-titulo">{t.trilhas}</h2>
+  <ol>
+    {comAula.map((x) => (
+      <li>
+        <a href={rotas.trilha(lang, x.id)}>
+          <strong>{traduz(x.data, lang).nome}</strong>
+          <span>{traduz(x.data, lang).resumo}</span>
+          <small>
+            <span class="ripas" aria-hidden="true">{x.data.aulas.map((a) => <i data-conceitos={aulas.find((y) => y.id === `${x.id}/${a}`)!.data.conceitos.join(" ")} />)}</span>
+            <span>{t.nAulas(x.data.aulas.length)}<b data-feitas data-uma={t.feitas[0]} data-varias={t.feitas[1]} hidden></b></span>
+          </small>
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>

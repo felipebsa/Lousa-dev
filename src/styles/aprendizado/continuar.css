@@ -1,21 +1,18 @@
-/* "Continuar", no alto da abertura. Só aparece com .volta, posta antes da primeira pintura para quem tem progresso. */
+/* "Continuar", na terra da abertura. Só aparece com .volta, posta antes da primeira pintura para quem tem progresso. */
 @layer components {
   .continuar { display: none; }
-  .volta .continuar { display: grid; gap: .75rem; padding: 0 var(--m); min-height: 10.25rem; margin-top: 1rem; }
-  .volta.volta-revisar .continuar { min-height: 18rem; }
-  .continuar a { display: grid; align-content: center; gap: .25rem; padding: 1rem 1.25rem; border: 1px solid var(--border-strong); border-radius: 16px; text-decoration: none; visibility: hidden; transition: border-color .16s, background-color .16s; }
-  .continuar[data-pronto] a { visibility: visible; }
-  .continuar a[hidden] { display: none; }
-  .continuar a:hover { border-color: var(--primary); }
-  .continuar span { font-weight: 600; font-size: .95rem; color: var(--primary); }
-  .continuar strong { font: 600 clamp(1.25rem, 2vw, 1.6rem)/1.2 var(--titulo); letter-spacing: -.02em; }
-  .continuar small { font-size: .95rem; line-height: 1.4; color: var(--ink-muted); }
-  /* Para quem volta, a ação principal da tela é esta, e "Começar a aprender" fica discreto. */
-  .continuar .continuar-aula { background: var(--amber); border-color: var(--amber); }
-  .continuar .continuar-aula * { color: var(--on-amber); }
-  .volta .botao.abre-acao { background: transparent; border-color: var(--border-strong); color: var(--ink); }
-  @media (min-width: 700px) {
-    .volta.volta .continuar { min-height: 7.5rem; }
-    .volta .continuar:not(:has(a[hidden])) { grid-template-columns: 2fr 1fr; }
+  .volta .continuar { display: block; }
+  .continuar > * { visibility: hidden; }
+  .continuar[data-pronto] > * { visibility: visible; }
+  .continuar > [hidden] { display: none; }
+  .continuar strong { display: block; font: 500 25px/1.1 var(--titulo); letter-spacing: -.035em; text-wrap: balance; }
+  .continuar-partes { display: flex; gap: 6px; margin: 12px 0 8px; }
+  .continuar-partes i { flex: 1; height: 3px; background: rgb(251 245 228 / .25); }
+  .continuar-partes [data-visto] { background: #f0c987; }
+  @media (min-width: 761px) {
+    .continuar-revisar { position: absolute; right: 0; bottom: 3px; }
   }
+  .continuar small { display: block; margin-bottom: 14px; font-size: 15px; color: #e9dfbd; }
+  .continuar .botao { min-height: 50px; padding: 0 22px; background: #fbf0cf; border-color: #fbf0cf; color: var(--ink); font-size: 17px; }
+  .continuar-revisar { display: inline-block; min-height: 44px; padding: 10px 0; color: #fbf0cf; text-underline-offset: 4px; }
 }

@@ -7,7 +7,7 @@
   .banco-filtros select { width: 100%; min-height: 2.75rem; padding: 0 .6rem; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: .95rem; }
   .banco-filtros .banco-marca { grid-column: 1 / -1; display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; cursor: pointer; }
   .banco-marca input { width: 1.1rem; height: 1.1rem; accent-color: var(--primary); }
-  .banco-filtros .banco-marca > span { margin: 0; font: 600 .95rem/1.4 "Inter Variable", system-ui, sans-serif; color: var(--ink); }
+  .banco-filtros .banco-marca > span { margin: 0; font: 600 .95rem/1.4 "Familjen Grotesk Variable", system-ui, sans-serif; color: var(--ink); }
   .banco-contagem { margin-top: 1.5rem; font-size: .9rem; color: var(--ink-muted); }
   .banco-lista { list-style: none; margin: .5rem 0 0; padding: 0; }
   .banco-lista > li { border-top: 1px solid var(--border); padding: 1.25rem 0; }
@@ -66,7 +66,7 @@
   .chips[hidden] { display: none; }
   .chips label { position: relative; cursor: pointer; }
   .chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .chips span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--border-strong); border-radius: 99px; font-size: .95rem; }
+  .chips span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--border-strong); border-radius: 6px; font-size: .95rem; }
   .chips input:checked + span { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
   .chips input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
   .cobrado-porque { font-size: .95rem; color: var(--ink-muted); margin-top: .6rem; }

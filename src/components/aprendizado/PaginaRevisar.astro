@@ -1,5 +1,5 @@
 ---
-/** Revisão: uma pergunta por vez, na ordem de scripts/aprendizado/revisao.ts. */
+/** Revisão: uma pergunta por vez no cartão de papel, na ordem de scripts/aprendizado/revisao.ts. */
 import Aprendizado from "../../layouts/Aprendizado.astro";
 import CopiaProgresso from "./CopiaProgresso.astro";
 import { ui, type Lang } from "../../i18n/aprendizado";
@@ -11,13 +11,24 @@ const r = t.revisao;
 const textos = { ...r, certo: t.certo, errado: t.errado, conferir: t.conferir, escolha: t.escolha, resposta: t.respostaCurta };
 ---
 <Aprendizado titulo={r.titulo} descricao={r.resumo} lang={lang} enderecos={par(rotas.revisar)}>
-  <div class="banco revisao" data-revisao data-dados={`${rotas.revisar(lang)}.json`} data-lang={t.htmlLang} data-textos={JSON.stringify(textos)}>
-    <p class="migalhas"><a href={rotas.inicio(lang)}>{t.nome}</a></p>
-    <h1 class="titulo-pagina">{r.titulo}</h1>
-    <p class="resumo">{r.resumo}</p>
-    <p class="revisao-estado" role="status"></p>
-    <div class="revisao-palco"></div>
-    <noscript><p>{r.semScript}</p></noscript>
+  <div class="revisao com-solo" data-revisao data-dados={`${rotas.revisar(lang)}.json`} data-lang={t.htmlLang} data-textos={JSON.stringify(textos)} data-decisoes={rotas.tradeOffs(lang)}>
+    <h1 class="so-leitor">{r.titulo}</h1>
+    <div class="revisao-mesa">
+      <div class="cartao">
+        <img src="/papel/folha-marrom.webp" alt="" width="760" height="564" />
+        <img src="/papel/folha-oliva.webp" alt="" width="760" height="684" />
+        <div class="cartao-texto">
+          <p class="revisao-estado rotulo" role="status"></p>
+          <div class="revisao-palco"></div>
+          <noscript><p>{r.semScript}</p></noscript>
+        </div>
+      </div>
+      <aside class="revisao-depois-desta" aria-labelledby="depois-titulo" hidden>
+        <h2 class="rotulo" id="depois-titulo">{r.depois}</h2>
+        <ul></ul>
+      </aside>
+    </div>
+    <p class="revisao-guardado">{r.guardado}</p>
     <CopiaProgresso lang={lang} />
   </div>
   <script>

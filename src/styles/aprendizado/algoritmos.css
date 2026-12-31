@@ -16,7 +16,7 @@
   }
 
   .algo-casos { display: flex; gap: .4rem; margin: 0 calc(-1 * var(--m)) 1rem; padding: 3px var(--m); overflow-x: auto; scrollbar-width: none; }
-  .algo-casos button { flex: none; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--ink-muted); font-size: .92rem; font-weight: 500; cursor: pointer; transition: color .16s, border-color .16s, background-color .16s; }
+  .algo-casos button { flex: none; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--ink-muted); font-size: .92rem; font-weight: 500; cursor: pointer; transition: color .16s, border-color .16s, background-color .16s; }
   .algo-casos button:hover { color: var(--ink); border-color: var(--border-strong); }
   .algo-casos button[aria-pressed="true"] { color: var(--ink); background: var(--primary-soft); border-color: var(--primary); }
 
@@ -39,7 +39,7 @@
   .algo-veredito[data-certo="false"]::before { background: transparent; box-shadow: inset 0 0 0 .18em var(--peach); }
   .algo-pergunta { font-family: var(--titulo); font-size: 1.3rem; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; }
   .algo-opcoes { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
-  .algo-opcoes button { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .4rem 1.1rem .4rem .55rem; border: 1px solid var(--border-strong); border-radius: 99px; background: var(--surface); color: var(--ink); font-size: 1rem; font-weight: 550; text-align: left; cursor: pointer; transition: background-color .16s, border-color .16s, transform .16s; }
+  .algo-opcoes button { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .4rem 1.1rem .4rem .55rem; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font-size: 1rem; font-weight: 550; text-align: left; cursor: pointer; transition: background-color .16s, border-color .16s, transform .16s; }
   .algo-opcoes button:hover { background: var(--primary-soft); border-color: var(--primary); }
   .algo-opcoes button:active { transform: scale(.98); }
   .algo-opcoes kbd { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--surface-sunken); font: 600 .8rem var(--mono); color: var(--ink-muted); }
@@ -53,7 +53,7 @@
   .algo-icone:hover { background: var(--surface-sunken); border-color: var(--border-strong); }
   .algo-icone[aria-disabled="true"] { opacity: .35; cursor: default; }
   .algo-icone svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .algo-tocar { gap: .5rem; min-width: 8.5rem; padding: 0 1.2rem 0 .9rem; border: 0; border-radius: 999px; background: var(--amber); color: var(--on-amber); font-weight: 650; white-space: nowrap; }
+  .algo-tocar { gap: .5rem; min-width: 8.5rem; padding: 0 1.2rem 0 .9rem; border: 0; border-radius: 6px; background: var(--amber); color: var(--on-amber); font-weight: 650; white-space: nowrap; }
   .algo-tocar:hover { filter: brightness(1.06); }
   .algo-tocar:active, .algo-icone:active { transform: scale(.97); }
   .algo-tocar svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
@@ -68,10 +68,10 @@
   .algo-trilho input::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: var(--ink); }
   .algo-trilho input::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--ink); }
 
-  .algo-velocidade { display: flex; padding: 3px; border: 1px solid var(--border); border-radius: 999px; }
+  .algo-velocidade { display: flex; padding: 3px; border: 1px solid var(--border); border-radius: 6px; }
   .algo-velocidade label { position: relative; cursor: pointer; }
   .algo-velocidade input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-  .algo-velocidade span { display: grid; place-items: center; min-width: 2.75rem; height: 2.25rem; border-radius: 999px; font: 550 .85rem var(--mono); color: var(--ink-muted); }
+  .algo-velocidade span { display: grid; place-items: center; min-width: 2.75rem; height: 2.25rem; border-radius: 6px; font: 550 .85rem var(--mono); color: var(--ink-muted); }
   .algo-velocidade :checked + span { background: var(--primary-soft); color: var(--ink); }
   .algo-velocidade :focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
 

@@ -18,7 +18,7 @@ const stacks = STACKS.filter((s) => itens.some((i) => i.stacks.includes(s)));
   <article class="banco estudar comecar" data-lang={lang} data-indice={`${rotas.comecar(lang)}.json`} data-textos={JSON.stringify({ ...c, tipos: c.tipos })}>
     <h1 class="titulo-pagina">{c.titulo}</h1>
     <p class="estudar-resumo">{c.resumo}</p>
-    <noscript><p><a href={rotas.inicio(lang)}>{t.busca.verTrilhas}</a></p></noscript>
+    <noscript><p><a href={rotas.trilhas(lang)}>{t.busca.verTrilhas}</a></p></noscript>
     <form hidden>
       <fieldset class="chips">
         <legend>{c.stacks}</legend>

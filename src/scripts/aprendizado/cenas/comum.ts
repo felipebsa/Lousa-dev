@@ -1,4 +1,4 @@
-/** Peças que várias cenas repetem. Cores fixas: a imagem parada é igual nos dois temas. */
+/** Peças que várias cenas repetem. Cores fixas. */
 import type * as THREE from "three";
 
 export const COR = { fundo: 0x1b2010, chao: 0x2c3519, oliva: 0xb9c78a, creme: 0xf2eedc, brasa: 0xff7a2a };

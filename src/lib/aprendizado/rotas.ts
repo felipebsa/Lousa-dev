@@ -6,6 +6,8 @@ export const raiz = (lang: Lang) => (lang === "en" ? "/en" : "");
 
 export const rotas = {
   inicio: (lang: Lang) => raiz(lang) || "/",
+  /** As trilhas, na página Estudar. */
+  trilhas: (lang: Lang) => `${raiz(lang)}/estudar#trilhas`,
   revisar: (lang: Lang) => `${raiz(lang)}/revisar`,
   comecar: (lang: Lang) => `${raiz(lang)}/por-onde-comecar`,
   estudarIA: (lang: Lang) => `${raiz(lang)}/estudar-com-ia`,

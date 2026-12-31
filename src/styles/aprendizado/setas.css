@@ -2,7 +2,7 @@
 @layer components {
   /* Um bloco de texto colado num bloco de código é o que ele imprimiu. */
   .prosa :is(pre[data-language="python"], pre[data-language="sql"], pre[data-language="js"]) + pre[data-language="text"] { margin-top: 0; border-top: 1px solid var(--border-strong); }
-  .prosa :is(pre[data-language="python"], pre[data-language="sql"], pre[data-language="js"]) + pre[data-language="text"]::before { content: "Saída"; display: block; margin-bottom: .35rem; font: 600 .85rem/1.4 "Inter Variable", system-ui, sans-serif; color: var(--ink-muted); }
+  .prosa :is(pre[data-language="python"], pre[data-language="sql"], pre[data-language="js"]) + pre[data-language="text"]::before { content: "Saída"; display: block; margin-bottom: .35rem; font: 600 .85rem/1.4 "Familjen Grotesk Variable", system-ui, sans-serif; color: var(--ink-muted); }
   html:lang(en) .prosa :is(pre[data-language="python"], pre[data-language="sql"], pre[data-language="js"]) + pre[data-language="text"]::before { content: "Output"; }
   .prosa :is(pre[data-language="python"], pre[data-language="sql"], pre[data-language="js"]):has(+ pre[data-language="text"]) { margin-bottom: 0; }
 
@@ -68,7 +68,7 @@
   .explique { margin-top: 2.75rem; }
   .explique b { display: block; font: 650 1.4rem/1.25 var(--titulo); letter-spacing: -.02em; }
   .explique-pergunta { display: block; margin: .6rem 0 1rem; }
-  .explique textarea { display: block; width: 100%; padding: .9rem 1rem; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: 400 1.05rem/1.55 "Inter Variable", system-ui, sans-serif; resize: vertical; }
+  .explique textarea { display: block; width: 100%; padding: .9rem 1rem; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: 400 1.05rem/1.55 "Familjen Grotesk Variable", system-ui, sans-serif; resize: vertical; }
   .explique textarea::placeholder { color: var(--ink-muted); opacity: 1; }
   .explique .botao { margin-top: .8rem; }
   .explique .botao[hidden], .explique textarea[hidden] { display: none; }

@@ -23,8 +23,14 @@ import Referencias from "./Referencias.astro";
 import Exercicio from "./Exercicio.astro";
 import Simulacao from "./sistemas/Simulacao.astro";
 
-interface Props { conceito: CollectionEntry<"conceitos">; lang: Lang; nivel: 1 | 2 }
-const { conceito, lang, nivel } = Astro.props;
+interface Props {
+  conceito: CollectionEntry<"conceitos">;
+  lang: Lang;
+  nivel: 1 | 2;
+  /** A página já mostrou uma cena com o título e o aviso: aqui o texto longo fica fechado, atrás de um botão. */
+  cena?: boolean;
+}
+const { conceito, lang, nivel, cena = false } = Astro.props;
 const t = ui[lang];
 const c = conceito.data;
 const exercicio = await getEntry("exercicios", conceito.id);
@@ -37,16 +43,19 @@ const componentes = nivel === 1 ? pecas : { ...pecas, h2: H3 };
 const Titulo = `h${nivel}` as "h1" | "h2";
 ---
 <article id={conceito.id}>
-  <Titulo class={nivel === 1 ? "titulo-pagina" : "titulo-conceito"}>{c.pergunta[lang]}</Titulo>
+  {!cena && <Titulo class={nivel === 1 ? "titulo-pagina" : "titulo-conceito"}>{c.pergunta[lang]}</Titulo>}
   <div class="resposta" data-pagefind-weight="3">
     <b class="so-leitor">{t.respostaCurta}</b>
     <p>{c.resposta[lang]}</p>
   </div>
   {c.apelidos[lang].length > 0 && <p class="apelidos" data-pagefind-weight="7">{t.tambemChamado}: <span translate="no">{c.apelidos[lang].join(", ")}</span></p>}
   <Faixa lang={lang} acesas={c.portas} />
-  {!c.revisao.revisado_por_felipe && <AvisoIA lang={lang} />}
+  {!cena && !c.revisao.revisado_por_felipe && <AvisoIA lang={lang} />}
 
-  <div class="prosa"><Content components={componentes} /></div>
+  <div class="folha-texto">
+  {cena
+    ? <details class="to-inteiro"><summary class="botao">{t.tradeOff.inteiro}</summary><div class="prosa"><Content components={componentes} /></div></details>
+    : <div class="prosa"><Content components={componentes} /></div>}
 
   {simulacao && <div data-pagefind-ignore><Simulacao dados={simulacao.data} lang={lang} id={`sim-${conceito.id}`} nivel={nivel === 1 ? 2 : 3} /></div>}
 
@@ -69,5 +78,6 @@ const Titulo = `h${nivel}` as "h1" | "h2";
   <div class="fim" data-pagefind-ignore>
     <Referencias codigo={c.codigo} fontes={c.fontes} lang={lang} videos={c.videos} nivel={nivel === 1 ? 2 : 3} />
     {nivel === 2 && <p><a href={rotas.conceito(lang, conceito.id)}>{t.abrirSozinho}</a></p>}
+  </div>
   </div>
 </article>

@@ -14,12 +14,16 @@ function mostrar(mapa: AulaDoMapa[]) {
   const { quantas, minutos } = revisoesDeHoje(progresso.agenda(), Date.now());
   if (!parada && !quantas) return esconder();
 
-  const aula = parte("aula") as HTMLAnchorElement;
-  aula.hidden = !parada;
+  parte("aula").hidden = !parada;
   if (parada) {
-    aula.href = `${parada.aula.url}#${parada.conceito}`;
+    (parte("ir") as HTMLAnchorElement).href = `${parada.aula.url}#${parada.conceito}`;
     parte("rotulo").textContent = parada.mesma ? textos.mesma! : textos.proxima!;
     parte("titulo").textContent = parada.aula.titulo;
+    parte("partes").replaceChildren(...parada.aula.conceitos.map((_, i) => {
+      const risco = document.createElement("i");
+      if (i < parada.vistos) risco.dataset.visto = "";
+      return risco;
+    }));
     parte("detalhe").textContent = [
       parada.aula.trilha,
       preencher(textos.vistos!, { a: parada.vistos, n: parada.aula.conceitos.length }),

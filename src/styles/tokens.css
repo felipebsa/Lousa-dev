@@ -1,41 +1,21 @@
-/* Cores dos dois temas. Espelho de design/tokens.json: mudou lá, muda aqui. */
-:root, :root[data-theme='light'] {
-  --bg: #f2eee3;
-  --surface: #ffffff;
-  --surface-sunken: #e9e4d4;
-  --border: #dcd6c4;
-  --border-strong: #7f7b66;
-  --ink: #22241a;
-  --ink-muted: #5d6050;
-  --primary: #4f5b2a;
-  --on-primary: #ffffff;
-  --primary-soft: #dde2c6;
-  --sage: #a9b97d;
-  --brown: #5e4731;
-  --on-brown: #ffffff;
-  --amber: #dfb764;
-  --on-amber: #22241a;
-  --peach: #da8c64;
-  --on-peach: #22241a;
-  --focus: #4f5b2a;
-}
-:root[data-theme='dark'] {
-  --bg: #232a14;
-  --surface: #2c3519;
-  --surface-sunken: #1b2010;
-  --border: #3e4826;
-  --border-strong: #7f8b5c;
-  --ink: #f2eee3;
-  --ink-muted: #c5cca8;
-  --primary: #b9c78a;
-  --on-primary: #1b2010;
-  --primary-soft: #323b1c;
-  --sage: #a9b97d;
-  --brown: #7a5d41;
-  --on-brown: #f2eee3;
-  --amber: #e8c16e;
-  --on-amber: #1b2010;
-  --peach: #e89a72;
-  --on-peach: #1b2010;
-  --focus: #e8c16e;
+/* Cores do papel, um tema só. Espelho de design/tokens.json: mudou lá, muda aqui. */
+:root {
+  --bg: #f2e6c4;
+  --surface: #fbf5e4;
+  --surface-sunken: #efe3c0;
+  --border: #d5c69c;
+  --border-strong: #87704a;
+  --ink: #292817;
+  --ink-muted: #51482f;
+  --primary: #3b3a20;
+  --on-primary: #fbf5e4;
+  --primary-soft: #e4dcb0;
+  --sage: #5f5b32;
+  --brown: #54341a;
+  --on-brown: #fbf5e4;
+  --amber: #eaa04e;
+  --on-amber: #292817;
+  --peach: #e3a276;
+  --on-peach: #292817;
+  --focus: #b8652a;
 }

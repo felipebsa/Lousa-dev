@@ -31,7 +31,7 @@ const filtros = [
     <p class="resumo">{b.resumo}</p>
     <p style="margin-top:1rem"><a class="botao" href={rotaSimulados(lang)}>{uiSimulado[lang].treinar}</a></p>
     {perguntas.length === 0 ? (
-      <Vazio titulo={b.titulo} texto={b.vazio} href={rotas.inicio(lang)} acao={t.verTrilhas} />
+      <Vazio titulo={b.titulo} texto={b.vazio} href={rotas.trilhas(lang)} acao={t.verTrilhas} />
     ) : (
       <>
         <form class="banco-filtros" aria-label={b.filtros} hidden>

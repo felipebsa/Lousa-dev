@@ -1,15 +1,9 @@
 /*
  * Visual de papel da Lousa Dev: papel recortado sob luz âmbar, com a terra e a raiz por baixo.
- * Só vale onde o layout recebe `papel`. Valores do resumo do desenho; veja docs/direcao-visual.md.
+ * Entra por último e ajusta os outros arquivos. Valores do resumo do desenho; veja docs/direcao-visual.md.
  */
-:root[data-visual="papel"][data-theme] {
-  color-scheme: light;
-  --bg: #f2e6c4; --surface: #fbf5e4; --surface-sunken: #efe3c0; --border: #d5c69c; --border-strong: #87704a;
-  --ink: #292817; --ink-muted: #51482f; --primary: #3b3a20; --on-primary: #fbf5e4; --primary-soft: #e4dcb0;
-  --sage: #5f5b32; --brown: #54341a; --on-brown: #fbf5e4; --amber: #eaa04e; --on-amber: #292817;
-  --peach: #e3a276; --on-peach: #292817; --focus: #b8652a;
-  --titulo: "Familjen Grotesk Variable", system-ui, sans-serif;
-  --solo: #302f1b; --claro: #fbf5e4; --peca: .8s cubic-bezier(.3, .75, .2, 1); --cena: max(100svh, 49.375rem);
+:root[data-visual="papel"] {
+  --m: clamp(1.125rem, 3.75vw, 3rem); --solo: #302f1b; --claro: #fbf5e4; --peca: .8s cubic-bezier(.3, .75, .2, 1); --cena: max(100svh, 49.375rem);
 }
 
 @layer components {
@@ -21,11 +15,28 @@
     /* A luz multiplica as cores da primeira tela e some antes do texto longo, para a leitura ficar clara. */
     .luz { position: absolute; inset: 0 0 auto; height: var(--cena); z-index: 9; pointer-events: none; mix-blend-mode: multiply; background: radial-gradient(120% 100% at 50% 18%, #fff7e0 0, #ffe5b2 38%, #f1bb6c 76%, #d8944c 100%); mask-image: linear-gradient(#000 70%, transparent); }
 
-    .topo { position: relative; z-index: 5; height: 68px; padding-block: 0; padding-inline: clamp(1.125rem, 3.75vw, 3rem); border-bottom: 1px solid rgb(41 40 23 / .15); }
+    /* Lista ou texto longo, sem cena: luz mais leve, que some aos poucos. */
+    body:not(:has(.com-solo, .com-decisao)) .luz { background: radial-gradient(120% 100% at 50% 18%, #fff7e0 0, #ffecc6 45%, #f9d79c 100%); mask-image: linear-gradient(#000 35%, transparent); }
+
+    .topo { position: relative; z-index: 12; height: 68px; padding-block: 0; padding-inline: clamp(1.125rem, 3.75vw, 3rem); border-bottom: 1px solid rgb(41 40 23 / .15); }
     .marca { color: var(--ink); }
     .topo nav { align-items: center; }
     .atalho { padding: .75rem .4rem; margin-right: .9rem; color: var(--ink); font-weight: 500; text-decoration: none; }
     .atalho:hover { text-decoration: underline; text-decoration-color: var(--focus); text-decoration-thickness: 2px; }
+    .atalho[aria-current] { text-decoration: underline; text-decoration-color: var(--brown); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+    .menu { position: relative; }
+    .menu summary { display: flex; align-items: center; min-height: 44px; margin: 0; cursor: pointer; list-style: none; }
+    .menu summary::-webkit-details-marker { display: none; }
+    .menu summary::after { content: ""; width: 7px; height: 7px; margin: -4px 0 0 8px; border: solid var(--brown); border-width: 0 2px 2px 0; rotate: 45deg; }
+    .topo:has(.menu[open]) { z-index: 14; }
+    .menu[open] summary::after { margin-top: 4px; rotate: 225deg; }
+    nav .menu[open] > .menu-folha { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; width: min(62rem, calc(100vw - 6rem)); max-height: calc(100svh - 90px); overflow: auto; overscroll-behavior: contain; padding: 1.5rem 1.75rem; }
+    .menu-folha h2 { font-size: 1.3rem; font-weight: 500; letter-spacing: -.03em; }
+    .menu-folha ul { list-style: none; margin: .25rem 0 0; padding: 0; }
+    .menu-folha a { display: flex; align-items: center; min-height: 44px; text-decoration: none; line-height: 1.25; }
+    .menu-folha li { border-top: 1px solid var(--border); }
+    .menu-folha a:hover, .menu-folha a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--focus); text-decoration-thickness: 2px; text-underline-offset: 4px; }
     .botao-topo { border-color: transparent; border-radius: 6px; font: 500 1rem var(--titulo); }
     .botao-topo:hover { background: rgb(41 40 23 / .08); border-color: transparent; }
     .botao-busca :is(span, kbd) { display: none; }
@@ -36,7 +47,7 @@
     .rodape p { flex: 0 1 auto; font-weight: 500; }
     .rodape ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; list-style: none; margin: 0; padding: 0; }
     .rodape a, .rodape a:hover { color: var(--claro); }
-    main:not(:has(.com-decisao)) + .rodape { margin-top: 3rem; padding-top: 9rem; background: #302f1b url("/papel/solo.webp") 50% 0 / max(100%, 1500px) 20rem no-repeat; }
+    main:not(:has(.com-decisao, .com-solo)) + .rodape { margin-top: 3rem; padding-top: 9rem; background: url("/papel/solo.webp") 50% 0 / max(100%, 1500px) 20rem no-repeat, linear-gradient(transparent 3rem, #302f1b 3rem); }
 
     .botao { border-radius: 6px; font-weight: 500; font-size: 1rem; border-color: var(--border-strong); }
     .botao-forte { border-color: var(--primary); }
@@ -46,16 +57,18 @@
     :is(b, strong, .to-situacao legend, .passo-resposta label) { font-weight: 700; }
     :is(.migalhas, .banco-meta) { font: 500 .95rem var(--titulo); color: var(--brown); }
     .migalhas a { color: inherit; }
+    :is(.indice, .banco-lista, .caminho, .carreiras, .algo-lista) :is(h2, h3, strong) { font-weight: 500; letter-spacing: -.03em; }
+    .secao-menu .indice + .indice { margin-top: 5rem; }
     .aviso { color: var(--ink-muted); }
     :is(.prosa, .rico, .fim, .leitura) a:not(.botao) { color: var(--ink); text-decoration-color: var(--focus); text-decoration-thickness: 2px; }
     .etiquetas li { font-family: var(--titulo); }
 
     /* Folha: papel claro com contorno, acima da luz. */
-    :is(.folha, .sequencia:not(.folha) .passos, .to-recibo, .to-situacao, .duas) { position: relative; z-index: 10; background: #fbf5e4 url("/papel/papel.webp") 0 0 / 420px; border: 3px solid #fffaf0; border-radius: 3px; box-shadow: 3px 5px 12px rgb(41 30 10 / .32); }
+    :is(.folha, .folha-texto, .menu-folha, .copia, .sequencia:not(.folha) .passos, .to-recibo, .to-situacao, .duas) { position: relative; z-index: 10; background: #fbf5e4 url("/papel/papel.webp") 0 0 / 420px; border: 3px solid #fffaf0; border-radius: 3px; box-shadow: 3px 5px 12px rgb(41 30 10 / .32); }
 
     /* Trade-off: uma coluna, com as opções e as situações em pedaços de papel. */
-    .estudo { grid-template-columns: minmax(0, 1fr); max-width: 60rem; gap: 3rem; padding-bottom: 2rem; }
-    :is(.leitura, .lateral) { grid-column: 1; grid-row: auto; }
+    .estudo:not([data-aula-atual]) { grid-template-columns: minmax(0, 1fr); max-width: 60rem; gap: 3rem; padding-bottom: 2rem; }
+    .estudo:not([data-aula-atual]) > :is(.leitura, .lateral) { grid-column: 1; grid-row: auto; position: static; max-height: none; }
     .leitura { max-width: none; }
     .leitura > :is(.titulo-pagina, .resposta, .to-inteiro, section:not(.to-decida), .fim) { max-width: 46rem; }
     .resposta { color: var(--ink); }
@@ -70,13 +83,13 @@
     .to-escolhas label { border-radius: 6px; border-color: var(--border-strong); }
     .to-analise li em { font-family: var(--titulo); }
     .to-inteiro { margin-top: 3.5rem; }
-    .to-inteiro summary { list-style: none; width: fit-content; }
-    .to-inteiro summary::-webkit-details-marker { display: none; }
+    .to-inteiro > summary { list-style: none; width: fit-content; }
+    .to-inteiro > summary::-webkit-details-marker { display: none; }
     .to-inteiro .prosa { margin-top: 2rem; }
     .to-inteiro .prosa > h2:first-child { margin-top: 0; }
     .lateral { position: static; max-height: none; font-size: 1rem; }
     .lateral h2 { color: var(--ink); font-size: 1.2rem; }
-    .lateral ul { columns: 20rem; column-gap: 2rem; }
+    .estudo:not([data-aula-atual]) .lateral ul { columns: 20rem; column-gap: 2rem; }
     .lateral a { break-inside: avoid; margin: 0; padding: .7rem 0; border: 0; border-bottom: 1px solid var(--border); color: var(--ink); }
     .lateral a:hover { text-decoration: underline; }
     .lateral a[aria-current] { font-weight: 700; }
@@ -167,6 +180,9 @@
       .topo { height: 58px; }
       .atalho { margin-right: .2rem; }
       .topo nav { gap: .1rem; }
+      .topo nav > .atalho:first-child { display: none; } /* a logo já leva ao Início */
+      .menu { position: static; }
+      nav .menu[open] > .menu-folha { left: 8px; right: 8px; top: 58px; width: auto; max-height: calc(100svh - 70px); grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1rem 1.1rem; }
       .botao-topo { min-width: 2.75rem; padding: 0; }
       .dec { height: calc(var(--cena) - 58px); }
       .dec-titulo { padding-top: 18px; font-size: min(14px, 3.6vw); white-space: nowrap; }

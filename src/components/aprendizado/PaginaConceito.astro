@@ -1,6 +1,7 @@
 ---
 import Aprendizado from "../../layouts/Aprendizado.astro";
 import Conceito from "./Conceito.astro";
+import CenaConsultas from "./CenaConsultas.astro";
 import Seguir from "./Seguir.astro";
 import { ui, type Lang } from "../../i18n/aprendizado";
 import { conteudo } from "../../lib/aprendizado/conteudo";
@@ -13,16 +14,20 @@ const { trilhas, aulas, conceitos } = await conteudo();
 const conceito = conceitos.find((c) => c.id === id)!;
 const trilha = trilhas.find((x) => x.id === conceito.data.trilha)!;
 const emAulas = aulas.filter((a) => a.data.conceitos.includes(id));
+/** Conceito com cena própria. Os outros abrem direto no texto. */
+const cena = id === "n-mais-um";
+const meta = [t.niveis[conceito.data.nivel], !conceito.data.revisao.revisado_por_felipe && t.cenaIA].filter(Boolean).join(", ");
 ---
 <Aprendizado titulo={conceito.data.pergunta[lang]} descricao={conceito.data.resposta[lang]} lang={lang} enderecos={par((l) => rotas.conceito(l, id))}>
-  <div class="estudo">
+  {cena && <CenaConsultas lang={lang} titulo={conceito.data.pergunta[lang]} meta={meta} />}
+  <div class:list={["estudo", "estudo-conceito"]}>
     <div class="leitura">
       <p class="migalhas">
         <a href={rotas.trilha(lang, trilha.id)}>{traduz(trilha.data, lang).nome}</a>
         <span>{t.niveis[conceito.data.nivel]}</span>
       </p>
       <div data-pagefind-body data-pagefind-filter="tipo:conceito" data-pagefind-meta="tipo[data-tipo], trilha[data-trilha]" data-tipo="conceito" data-trilha={traduz(trilha.data, lang).nome}>
-        <Conceito conceito={conceito} lang={lang} nivel={1} />
+        <Conceito conceito={conceito} lang={lang} nivel={1} cena={cena} />
       </div>
       <Seguir lang={lang} id={id} />
     </div>

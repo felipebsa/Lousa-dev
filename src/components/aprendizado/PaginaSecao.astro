@@ -1,16 +1,28 @@
 ---
-/** Uma das quatro seções do menu: a lista do que existe nela. */
+/** Uma das quatro seções do menu: a lista do que existe nela. Estudar traz também as trilhas e as stacks; Explorar, o sistema aberto. */
 import Aprendizado from "../../layouts/Aprendizado.astro";
-import type { Lang } from "../../i18n/aprendizado";
+import Portas from "./Portas.astro";
+import Trilhas from "./Trilhas.astro";
+import { ui, type Lang } from "../../i18n/aprendizado";
+import { base } from "../../i18n/aprendizado-base";
+import { uiStacks } from "../../i18n/aprendizado-stacks";
 import { menu, type Grupo } from "../../lib/aprendizado/menu";
-import { par } from "../../lib/aprendizado/rotas";
+import { rotas, par } from "../../lib/aprendizado/rotas";
+import { stacks } from "../../lib/aprendizado/stacks";
+import Placa from "./stacks/Placa.astro";
+import "../../styles/aprendizado/base.css";
+import "../../styles/aprendizado/stacks.css";
 
 const { lang, grupo } = Astro.props as { lang: Lang; grupo: Grupo };
+const t = ui[lang];
 const secao = menu(lang).find((g) => g.grupo === grupo)!;
+const { linguagens } = await stacks();
 ---
 <Aprendizado titulo={secao.nome} lang={lang} enderecos={par((l) => menu(l).find((g) => g.grupo === grupo)!.href)}>
   <div class="secao-menu">
     <h1 class="titulo-pagina">{secao.nome}</h1>
+    {grupo === "estudar" && <p class="abre-base">{base[lang].chamada} <a href={`${rotas.comecar(lang)}#base`}>{base[lang].link}</a></p>}
+    {grupo === "explorar" && <p class="abre-base">{t.sistema.frase}</p>}
     <section class="indice" aria-label={secao.nome}>
       <ul>
         {secao.itens.map((i) => (
@@ -18,5 +30,23 @@ const secao = menu(lang).find((g) => g.grupo === grupo)!;
         ))}
       </ul>
     </section>
+    {grupo === "estudar" && (
+      <>
+        <Trilhas lang={lang} />
+        <section class="indice inicio-stacks" aria-labelledby="stacks-titulo">
+          <h2 id="stacks-titulo">{uiStacks[lang].menu}</h2>
+          <div class="inicio-stacks-topo"><p>{uiStacks[lang].casa}</p><a class="botao" href={rotas.stacks(lang)}>{uiStacks[lang].menu}</a></div>
+          <ul class="mural">
+            {linguagens.map((l) => <li><a href={rotas.linguagem(lang, l.id)}><Placa id={l.id} tamanho={48} /><strong translate="no">{l.data.nome}</strong></a></li>)}
+          </ul>
+        </section>
+      </>
+    )}
   </div>
+  {grupo === "explorar" && (
+    <section class="aberto" aria-labelledby="aberto-titulo">
+      <h2 id="aberto-titulo">{t.sistema.titulo}</h2>
+      <Portas lang={lang} />
+    </section>
+  )}
 </Aprendizado>
