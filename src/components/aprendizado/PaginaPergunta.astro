@@ -4,6 +4,7 @@
  * sem ele, todos ficam na página e cada resposta abre ao tocar.
  */
 import CenaContratos from "./CenaContratos.astro";
+import Explicacao from "./Explicacao.astro";
 import DeuConta from "./DeuConta.astro";
 import Aprendizado from "../../layouts/Aprendizado.astro";
 import AvisoIA from "./AvisoIA.astro";
@@ -11,6 +12,7 @@ import DuasTransacoes from "./DuasTransacoes.astro";
 import { Code } from "astro:components";
 import Referencias from "./Referencias.astro";
 import { ui, type Lang } from "../../i18n/aprendizado";
+import { cenaContratos } from "../../i18n/cena-contratos";
 import { conteudo } from "../../lib/aprendizado/conteudo";
 import { rotas, par } from "../../lib/aprendizado/rotas";
 import { markdown, linha } from "../../lib/aprendizado/markdown";
@@ -43,7 +45,7 @@ const passos = await Promise.all(
 <Aprendizado titulo={titulo} descricao={`${b.temas[p.tema]}: ${b.sequencia(n)}`} lang={lang} enderecos={par((l) => rotas.pergunta(l, id))}>
   <div class:list={{ "com-decisao": cena }}>
   {cena && <CenaContratos lang={lang} titulo={tituloHtml} />}
-  <div class:list={["banco", "sequencia", { folha: cena }]} id="perguntas" data-sequencia={id} data-lang={lang} data-copiado={b.copiado} data-copiar-manual={b.copiarManual}>
+  <div class:list={["banco", "sequencia", { folha: cena }]} id="perguntas" data-sequencia={id} data-lang={lang} data-explica-conceitos={p.conceitos.join(" ")} data-copiado={b.copiado} data-copiar-manual={b.copiarManual}>
     <p class="migalhas"><a href={rotas.perguntas(lang)}>{b.voltar}</a> <span>{[b.temas[p.tema], t.niveis[p.nivel], b.tipos[p.tipo], p.sistema].filter(Boolean).join(" · ")}</span></p>
     <div data-pagefind-body data-pagefind-filter="tipo:pergunta" data-pagefind-meta="tipo[data-tipo], trilha[data-trilha]" data-tipo="pergunta" data-trilha={b.temas[p.tema]}>
       {!cena && <h1 class="titulo-conceito" set:html={tituloHtml} />}
@@ -126,6 +128,7 @@ const passos = await Promise.all(
     </div>
   </div>
   </div>
+  <Explicacao lang={lang} notas={cena ? [cenaContratos[lang].explica] : []} />
   <script>
     import "../../scripts/aprendizado/sequencia";
   </script>

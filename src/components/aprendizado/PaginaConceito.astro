@@ -2,6 +2,7 @@
 import Aprendizado from "../../layouts/Aprendizado.astro";
 import Conceito from "./Conceito.astro";
 import CenaConsultas from "./CenaConsultas.astro";
+import Explicacao from "./Explicacao.astro";
 import Seguir from "./Seguir.astro";
 import { ui, type Lang } from "../../i18n/aprendizado";
 import { conteudo } from "../../lib/aprendizado/conteudo";
@@ -38,4 +39,5 @@ const meta = [t.niveis[conceito.data.nivel], !conceito.data.revisao.revisado_por
       </nav>
     )}
   </div>
+  <Explicacao lang={lang} />
 </Aprendizado>

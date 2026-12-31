@@ -34,15 +34,20 @@ const escolherDecisao = () => link(textos.escolher!, pagina.dataset.decisoes!, "
 /** As próximas da fila, ao lado do cartão. */
 function mostrarDepois(fila: PerguntaRevisao[], atual = "") {
   const proximas = [...new Set(fila.map((p) => p.titulo))].filter((titulo) => titulo !== atual);
-  depois.hidden = !proximas.length;
-  depois.querySelector("ul")!.replaceChildren(...proximas.slice(0, 3).map((titulo) => el("li", "", titulo)));
+  const bloco = depois.querySelector<HTMLElement>("[data-proximas]")!;
+  bloco.hidden = !proximas.length;
+  bloco.querySelector("ul")!.replaceChildren(...proximas.slice(0, 3).map((titulo) => el("li", "", titulo)));
+  depois.hidden = bloco.hidden && !progresso.guardados().length;
 }
 
 /** Conceitos que a pessoa marcou como estudados ou cujo quiz respondeu. */
 const vistos = () => new Set(Object.entries(progresso.todos()).filter(([, r]) => r.estudado || r.acertos || r.erros).map(([id]) => id));
 
+/** Conceitos salvos para depois na explicação ao lado: as perguntas deles entram na fila. */
+const guardados = () => new Set(progresso.guardados().filter((k) => k.startsWith("conceito:")).map((k) => k.slice(9)));
+
 function rodada(todas: PerguntaRevisao[]) {
-  const fila = montarFila(todas, progresso.agenda(), vistos(), Date.now());
+  const fila = montarFila(todas, progresso.agenda(), vistos(), Date.now(), 10, guardados());
   if (!fila.length) return fim(todas, 0, 0, new Map());
   const total = fila.length;
   const repetidas = new Set<string>();
@@ -113,7 +118,9 @@ function rodada(todas: PerguntaRevisao[]) {
 
     grupo.append(legenda, opcoes, conferir, retorno, explicacao);
     const assunto = el("p", "revisao-assunto", p.titulo);
-    palco.replaceChildren(el("div", "quiz", assunto, grupo));
+    const cartao = el("div", "quiz", assunto, grupo);
+    cartao.dataset.explicaConceitos = p.conceito;
+    palco.replaceChildren(cartao);
     mostrarDepois(fila.slice(i + 1), p.titulo);
     if (i > 0) legenda.focus();
   }
@@ -122,7 +129,7 @@ function rodada(todas: PerguntaRevisao[]) {
 
 function fim(todas: PerguntaRevisao[], acertos: number, total: number, erradas: Map<string, PerguntaRevisao>) {
   const agora = Date.now();
-  const resta = montarFila(todas, progresso.agenda(), vistos(), agora).length;
+  const resta = montarFila(todas, progresso.agenda(), vistos(), agora, 10, guardados()).length;
   const bloco = el("div", "revisao-fim");
   const titulo = el("h2", "", total ? preencher(textos.resultado!, { a: acertos, n: total }) : todas.length ? textos.emDia! : textos.nada!);
   titulo.tabIndex = -1;
@@ -150,6 +157,7 @@ function fim(todas: PerguntaRevisao[], acertos: number, total: number, erradas: 
 /** Quem ainda não estudou nada não tem o que revisar: o caminho é escolher uma decisão. */
 function vazio(todas: PerguntaRevisao[]) {
   estado.textContent = "";
+  mostrarDepois([]);
   palco.replaceChildren(
     el("div", "revisao-fim", el("h2", "", textos.nadaTitulo!), el("p", "", textos.nadaTexto!), escolherDecisao(), botao(textos.variadas!, () => rodada(todas), "revisao-variadas")),
   );
@@ -159,5 +167,5 @@ contarExerciciosFeitos();
 estado.textContent = textos.carregando!;
 fetch(pagina.dataset.dados!)
   .then((r) => (r.ok ? (r.json() as Promise<PerguntaRevisao[]>) : Promise.reject(new Error(String(r.status)))))
-  .then((todas) => (vistos().size || Object.keys(progresso.agenda()).length ? rodada(todas) : vazio(todas)))
+  .then((todas) => (vistos().size || guardados().size || Object.keys(progresso.agenda()).length ? rodada(todas) : vazio(todas)))
   .catch(() => (estado.textContent = textos.erro!));

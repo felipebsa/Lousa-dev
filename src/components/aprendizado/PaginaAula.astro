@@ -1,6 +1,7 @@
 ---
 import Aprendizado from "../../layouts/Aprendizado.astro";
 import Conceito from "./Conceito.astro";
+import Explicacao from "./Explicacao.astro";
 import Video from "./Video.astro";
 import { ui, type Lang } from "../../i18n/aprendizado";
 import { conteudo } from "../../lib/aprendizado/conteudo";
@@ -79,6 +80,7 @@ const irmas = trilha.data.aulas.map((a) => aulas.find((x) => x.id === `${trilha.
       )}
     </nav>
   </div>
+  <Explicacao lang={lang} />
 </Aprendizado>
 <script>
   import "../../scripts/aprendizado/onde";
