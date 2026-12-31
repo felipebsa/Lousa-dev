@@ -5,6 +5,8 @@ import {
 } from "three";
 
 const carregador = new TextureLoader();
+// As mesmas imagens já podem estar na página como peça parada: sem isto o navegador baixa duas vezes.
+carregador.setCrossOrigin(undefined as unknown as string);
 export async function textura(nome: string): Promise<Texture> {
   const t = await carregador.loadAsync(`/papel/vivo/${nome}.webp`);
   t.colorSpace = SRGBColorSpace;
@@ -53,8 +55,13 @@ export function folha(mapa: Texture, larga: number, alta: number, { colunas = 1,
   return m;
 }
 
-/** Aplica uma deformação a partir da folha lisa. Recebe e devolve [x, y, z]. */
-export function deformar(f: Folha, regra: (x: number, y: number) => [number, number, number]) {
+/**
+ * Aplica uma deformação a partir da folha lisa. Recebe [x, y] e devolve [x, y, z].
+ * Com `chave`, a folha só é refeita quando a chave muda: papel parado não custa nada.
+ */
+export function deformar(f: Folha, regra: (x: number, y: number) => [number, number, number], chave?: string) {
+  if (chave !== undefined && f.userData.chave === chave) return;
+  f.userData.chave = chave;
   const p = f.geometry.attributes.position;
   for (let i = 0; i < p.count; i++) p.setXYZ(i, ...regra(f.solta[i * 3], f.solta[i * 3 + 1]));
   p.needsUpdate = true;
@@ -68,11 +75,12 @@ export const arco = (u: number, k: number): [number, number] =>
 /**
  * Camada de terra: borda rasgada em cima e embaixo, na escala certa em qualquer altura,
  * com o forro claro que aparece quando o papel rasga.
+ * Só as bordas têm recorte: o miolo é liso, e o forro nem existe atrás dele, para não pintar o que ninguém vê.
  */
 export function camada(mapa: Texture, larga: number, y0: number, y1: number, cor: string, forro: string, vez: number) {
   mapa.wrapS = MirroredRepeatWrapping;
-  const [TL, TA, CIMA, BAIXO] = [1700, 760, 34, 726];
-  const pedaco = (topo: number, base: number, desloca: number, tinta: string) => {
+  const [TL, TA, CIMA, BAIXO, BORDA] = [1700, 760, 34, 726, 90];
+  const pedaco = (topo: number, base: number, desloca: number, tinta: string, comMiolo: boolean) => {
     const meio = (topo + base) / 2;
     const quanto = Math.min(TA / 2, meio - topo + CIMA);
     const pos: number[] = [];
@@ -84,19 +92,27 @@ export function camada(mapa: Texture, larga: number, y0: number, y1: number, cor
       uv.push(desloca, 1 - va / TA, desloca + larga / TL, 1 - va / TA, desloca, 1 - vb / TA, desloca + larga / TL, 1 - vb / TA);
       indices.push(n, n + 2, n + 1, n + 1, n + 2, n + 3);
     };
-    quadro(topo - CIMA, meio, 0, quanto);
-    quadro(meio, base + TA - BAIXO, TA - quanto, TA);
+    const b = Math.min(BORDA, quanto);
+    const [alto, baixo] = [topo - CIMA, base + TA - BAIXO];
+    quadro(alto, alto + b, 0, b);
+    quadro(baixo - b, baixo, TA - b, TA);
+    if (comMiolo) {
+      quadro(alto + b, meio, b, quanto);
+      quadro(meio, baixo - b, TA - quanto, TA - b);
+    }
     const g = new BufferGeometry();
     g.setAttribute("position", new Float32BufferAttribute(pos, 3));
     g.setAttribute("uv", new Float32BufferAttribute(uv, 2));
     g.setIndex(indices);
     g.computeVertexNormals();
-    const m = new Mesh(g, new MeshLambertMaterial({ map: mapa, color: tinta, alphaTest: 0.5, alphaToCoverage: true }));
+    g.addGroup(0, 12, 0);
+    if (comMiolo) g.addGroup(12, 12, 1);
+    const m = new Mesh(g, [new MeshLambertMaterial({ map: mapa, color: tinta, alphaTest: 0.5, alphaToCoverage: true }), new MeshLambertMaterial({ map: mapa, color: tinta })]);
     m.castShadow = m.receiveShadow = true;
     return m;
   };
-  const frente = pedaco(y0, y1, vez * 0.37, cor);
-  const claro = pedaco(y0 - 7, y1 + 9, vez * 0.37 + 0.013, forro);
+  const frente = pedaco(y0, y1, vez * 0.37, cor, true);
+  const claro = pedaco(y0 - 7, y1 + 9, vez * 0.37 + 0.013, forro, false);
   claro.position.z = -1.5;
   frente.add(claro);
   return frente;
