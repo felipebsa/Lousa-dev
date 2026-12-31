@@ -80,6 +80,8 @@ fontes: [{ titulo: "...", url: "https://...", acessado: 2026-12-24 }]
 revisao: { escrito_por: ia, revisado_por_ia: false, revisado_por_felipe: false }
 ```
 
+**Busca do Google:** enquanto `revisado_por_felipe` for `false`, a página abre normal e aparece na busca do site, mas leva `noindex` e fica fora dos buscadores. Troque para `true` no arquivo do conteúdo e ela é liberada, sem mexer em mais nada. A aula só é liberada quando todos os conceitos dela estiverem revisados. Vale também para revisões de código (campo opcional no YAML) e para os caminhos do sistema aberto (campo opcional em `src/lib/aprendizado/caminhos/`).
+
 Não diga que uma empresa fez a pergunta sem fonte que mostre isso.
 
 ## Entrevistas e carreiras

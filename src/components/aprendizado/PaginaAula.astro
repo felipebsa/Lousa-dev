@@ -21,7 +21,7 @@ const seguinte = ordem[ordem.findIndex((a) => a.id === id) + 1];
 const outraTrilha = seguinte && trilhas.find((x) => seguinte.id.startsWith(`${x.id}/`) && x.id !== trilha.id);
 const irmas = trilha.data.aulas.map((a) => aulas.find((x) => x.id === `${trilha.id}/${a}`)!);
 ---
-<Aprendizado titulo={dados.titulo} descricao={dados.resumo} lang={lang} enderecos={par((l) => rotas.aula(l, id))}>
+<Aprendizado titulo={dados.titulo} descricao={dados.resumo} lang={lang} enderecos={par((l) => rotas.aula(l, id))} indexar={daAula.every((c) => c.data.revisao.revisado_por_felipe)}>
   <div class="estudo" data-aula-atual={id}>
     <div class="leitura">
       {/* Na busca, a aula é o título, o resumo e as perguntas. O texto dos conceitos já está nas páginas deles. */}
