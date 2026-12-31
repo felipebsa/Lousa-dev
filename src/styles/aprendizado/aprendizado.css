@@ -32,6 +32,7 @@
 @import "./papel.css";
 @import "./papel-telas.css";
 @import "./descida.css";
+@import "./recortes.css";
 
 @layer base {
   :root { color-scheme: light; --m: clamp(1rem, 1.7vw, 1.75rem); --mono: "JetBrains Mono Variable", ui-monospace, monospace; --titulo: "Familjen Grotesk Variable", system-ui, sans-serif; }

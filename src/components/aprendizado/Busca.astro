@@ -2,11 +2,15 @@
 /** Janela de busca. Os dois índices, o de títulos e o do texto (Pagefind), são gerados no build, um por idioma, e só baixam quando a janela abre. */
 import { ui, type Lang } from "../../i18n/aprendizado";
 import { rotas } from "../../lib/aprendizado/rotas";
+import { conteudo } from "../../lib/aprendizado/conteudo";
+import { traduz } from "../../lib/aprendizado/traduz";
+import { uiAulas } from "../../i18n/aprendizado-aulas";
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang].busca;
+const trilhas = Object.fromEntries((await conteudo()).trilhas.map((x) => [x.id, traduz(x.data, lang).nome]));
 const filtros = [["", t.tudo], ["conceito", t.conceitos], ["aula", t.aulas], ["pergunta", t.perguntas], ["trade-off", ui[lang].tradeOff.titulo], ["sistema", ui[lang].sistemas.titulo], ["projeto", t.projetos]] as const;
 ---
-<dialog class="busca" id="busca" aria-labelledby="busca-titulo" data-indice={`${rotas.comecar(lang)}.json`} data-textos={JSON.stringify({ ...t, tipos: ui[lang].comecar.tipos })}>
+<dialog class="busca" id="busca" aria-labelledby="busca-titulo" data-indice={`${rotas.comecar(lang)}.json`} data-textos={JSON.stringify({ ...t, tipos: ui[lang].comecar.tipos, trilhas })}>
   <div class="busca-topo">
     <h2 id="busca-titulo">{t.titulo}</h2>
     <button type="button" class="botao-topo" data-fechar aria-label={t.fechar}>
@@ -24,7 +28,8 @@ const filtros = [["", t.tudo], ["conceito", t.conceitos], ["aula", t.aulas], ["p
     </fieldset>
   </form>
   <p class="busca-estado" role="status">{t.dica}</p>
-  <ul class="busca-lista"></ul>
+  <ul class="busca-lista recortes"></ul>
+  <a class="botao busca-aulas" href={rotas.aulas(lang)}>{uiAulas[lang].titulo}</a>
   <a class="botao busca-trilhas" href={rotas.trilhas(lang)} hidden>{t.verTrilhas}</a>
 </dialog>
 <script>

@@ -77,21 +77,10 @@
   .peca:hover span:last-child { color: var(--primary); text-decoration: underline; }
   .pecas .peca-texto { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; color: var(--ink-muted); }
 
-  /* As camadas do painel: folhas rasgadas, uma por cima da outra, na cor da folha da pilha. */
-  .camada { position: relative; display: grid; gap: 1.25rem 3rem; padding: 3.75rem 0 5rem; margin-bottom: -2.5rem; scroll-margin-top: 1rem; }
-  .stacks-topo ~ .camada { z-index: 1; }
-  .camada-papel { position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); filter: drop-shadow(0 -3px 5px rgb(41 30 10 / .3)); pointer-events: none; }
-  .camada-papel::before, .camada-papel::after { content: ""; position: absolute; inset: 0; background: var(--tom) url("/papel/papel.webp") 0 0 / 420px; background-blend-mode: multiply; mask: url("/papel/rasgo.webp") var(--rasgo, 0) 0 / 1600px 44px repeat-x, linear-gradient(#000 0 0) 0 43px / 100% calc(100% - 43px) no-repeat; }
-  .camada-papel::before { inset: -6px 0 0; --tom: #fff6dc; mask-position: calc(var(--rasgo, 0px) + 9px) 0, 0 43px; }
-  .camada:nth-of-type(even) { --rasgo: -730px; }
-  .camada:nth-of-type(3n) { --rasgo: -260px; }
-  .camada[data-escuro] { --ink: #fbf5e4; --ink-muted: #ecdfbd; --primary: #fbf0cf; --focus: #f0c987; color: var(--ink); }
-  .camada:not([data-escuro]) { --ink-muted: #3b341f; }
-  /* A última folha é a do rodapé e passa por baixo da terra dele. */
-  .stacks .camada-fim { display: block; margin: 0; padding: 3.5rem 0 0; }
-  .camada-fim .camada-papel { bottom: -12rem; }
-  .camada-fim .nota-stack { margin: 0; }
-  .stacks:has(.camada-fim) { padding-bottom: 0; }
+  /* As camadas do painel são faixas de papel (recortes.css) com o nome de um lado e as peças do outro. */
+  .camada { display: grid; gap: 1.25rem 3rem; }
+  .stacks:has(.tira-fim) { padding-bottom: 0; }
+  .tira-fim .nota-stack { margin: 0; }
   .camada-nome h2 { font-size: 1.9rem; line-height: 1.1; letter-spacing: -.03em; font-weight: 500; }
   .camada-nome p { max-width: 34ch; margin-top: .5rem; line-height: 1.5; color: var(--ink-muted); }
   @media (min-width: 1000px) { .camada { grid-template-columns: 14rem minmax(0, 1fr); } }
@@ -119,10 +108,7 @@
   /* Em outras páginas: abertura, trilha e carreira. */
   .inicio-stacks-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.5rem; font: 500 1.35rem/1.35 var(--titulo); letter-spacing: -.015em; }
   .inicio-stacks-topo .botao { display: inline-flex; padding: .6rem 1.1rem; border: 1px solid var(--border-strong); }
-  .indice .mural { margin-top: 2.5rem; border: 0; }
-  .indice .mural a { padding: 0; border: 0; grid-template-columns: none; justify-items: center; }
-  .indice .mural strong { font: 600 1rem/1.25 "Familjen Grotesk Variable", system-ui, sans-serif; letter-spacing: 0; }
-  .indice.inicio-stacks + .indice { padding-top: 0; }
+  .inicio-stacks .mural { margin-top: 2.5rem; }
   .antes-da-trilha { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; margin-top: 1.25rem; color: var(--ink-muted); }
   .antes-da-trilha .pecas { color: var(--ink); }
   .passos-carreira { margin: 1.5rem 0; }

@@ -51,8 +51,8 @@ const faixa = (id: keyof typeof TONS) => ({ style: `--tom:${TONS[id]}`, "data-es
       </div>
     </div>
 
-    <section class="camada" aria-labelledby="g-linguagens" {...faixa("linguagens")}>
-      <i class="camada-papel" aria-hidden="true"></i>
+    <section class="camada tira" aria-labelledby="g-linguagens" {...tira("linguagens")}>
+      <i class="tira-papel" aria-hidden="true"></i>
       <div class="camada-nome"><h2 id="g-linguagens">{t.linguagens[0]}</h2><p>{t.linguagens[1]}</p><p><a href={rotas.compararLinguagens(lang)}>{t.compararChamada}</a></p></div>
       <ul class="mural">
         {linguagens.map((l) => <li data-peca={l.id}><a href={rotas.linguagem(lang, l.id)}><Placa id={l.id} tamanho={64} preguica={false} /><strong translate="no">{l.data.nome}</strong></a></li>)}
@@ -60,8 +60,8 @@ const faixa = (id: keyof typeof TONS) => ({ style: `--tom:${TONS[id]}`, "data-es
     </section>
 
     {GRUPOS.map((g) => (
-      <section class="camada" aria-labelledby={`g-${g}`} {...faixa(g)}>
-        <i class="camada-papel" aria-hidden="true"></i>
+      <section class="camada tira" aria-labelledby={`g-${g}`} {...tira(g)}>
+        <i class="tira-papel" aria-hidden="true"></i>
         <div class="camada-nome"><h2 id={`g-${g}`}>{t.grupos[g][0]}</h2><p>{t.grupos[g][1]}</p></div>
         <ul class="mural">
           {tecnologias.filter((x) => x.data.grupo === g).map((x) => (
@@ -98,8 +98,8 @@ const faixa = (id: keyof typeof TONS) => ({ style: `--tom:${TONS[id]}`, "data-es
         <p><a class="botao" href={x.data.url}>{t.oficial}</a></p>
       </div>
     ))}
-    <div class="camada camada-fim" style="--tom:#fffbea">
-      <i class="camada-papel" aria-hidden="true"></i>
+    <div class="tira tira-fim" style="--tom:#fffbea">
+      <i class="tira-papel" aria-hidden="true"></i>
       <p class="nota-stack">{t.logos} <a href="https://devicon.dev">Devicon</a>.</p>
     </div>
   </div>

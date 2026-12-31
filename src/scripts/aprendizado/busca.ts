@@ -3,6 +3,7 @@
  * Primeiro vem o que casa pelo nome, com a mesma conta de "Por onde começar", que entende frase e sinônimo.
  * Depois, as páginas em que as palavras só aparecem no meio do texto (Pagefind).
  */
+import { recorte } from "./recorte";
 import { bate, normalizar, sugerir, termosDoPedido, type Item } from "../../lib/aprendizado/sugerir";
 
 interface Achado {
@@ -19,7 +20,7 @@ interface Pagefind {
 
 const MAXIMO = 12;
 const janela = document.querySelector<HTMLDialogElement>("#busca")!;
-const textos = JSON.parse(janela.dataset.textos!) as Record<string, string> & { tipos: Record<string, string> };
+const textos = JSON.parse(janela.dataset.textos!) as Record<string, string> & { tipos: Record<string, string>; trilhas: Record<string, string> };
 const form = janela.querySelector("form")!;
 const campo = janela.querySelector<HTMLInputElement>("#busca-campo")!;
 const estado = janela.querySelector<HTMLElement>(".busca-estado")!;
@@ -56,25 +57,10 @@ function carregarIndice() {
   return indice;
 }
 
-function linha(url: string, tipo: string, titulo: string, trecho: string | { html: string }) {
-  const li = document.createElement("li");
-  const link = document.createElement("a");
-  link.href = url;
-  const etiqueta = document.createElement("span");
-  etiqueta.className = "busca-tipo";
-  etiqueta.textContent = tipo;
-  const nome = document.createElement("b");
-  nome.textContent = titulo;
-  const texto = document.createElement("span");
-  texto.className = "busca-trecho";
-  if (typeof trecho === "string") texto.textContent = trecho;
-  else texto.innerHTML = trecho.html; // o Pagefind escapa o texto e só acrescenta <mark>
-  link.append(etiqueta, nome, texto);
-  li.append(link);
-  return li;
-}
+/** Tipo e trilha, no pé do quadradinho. */
+const pe = (tipo: string, grupo?: string) => [textos.tipos[tipo], grupo && textos.trilhas[grupo]].filter(Boolean).join(" · ");
 const semBarra = (url: string) => url.replace(/\/$/, "");
-const cortar = (t: string) => (t.length > 160 ? `${t.slice(0, 157).trimEnd()}...` : t);
+const cortar = (t: string) => (t.length > 110 ? `${t.slice(0, 107).trimEnd()}...` : t);
 
 /** O Pagefind acha pela raiz da palavra ("decorator" acha "decorativo"): aqui só fica quem tem a palavra de verdade. */
 function temAsPalavras(a: Achado, termos: string[]) {
@@ -128,7 +114,7 @@ interface Resultado {
 async function buscarPorNome(q: string, tipo: string): Promise<Resultado[]> {
   const todos = await carregarIndice();
   const itens = tipo ? porTipo(todos, tipo) : todos;
-  return sugerir(itens, q, [], MAXIMO).map((a) => ({ url: a.url, no: () => linha(a.url, textos.tipos[a.tipo]!, a.titulo, a.resumo === a.titulo ? "" : cortar(a.resumo)) }));
+  return sugerir(itens, q, [], MAXIMO).map((a) => ({ url: a.url, no: () => recorte({ url: a.url, titulo: a.titulo, desenho: a.desenho, pe: pe(a.tipo, a.tipo === "trilha" ? undefined : a.grupo), texto: a.resumo === a.titulo ? "" : cortar(a.resumo) }) }));
 }
 /** A mesma lista a cada letra digitada, para `sugerir` não preparar tudo de novo. */
 const filtrados = new Map<string, Item[]>();
@@ -142,13 +128,16 @@ async function buscarNoTexto(q: string, tipo: string): Promise<Resultado[] | nul
   const pagefind = await carregar();
   const busca = await pagefind.debouncedSearch(q, tipo ? { filters: { tipo } } : {}, 120);
   if (!busca) return null;
+  // O índice de nomes diz o desenho e a trilha. Sem ele, o quadradinho sai sem desenho.
+  const doIndice = new Map((await carregarIndice().catch(() => [] as Item[])).map((i) => [i.url, i]));
   const achados = await Promise.all(busca.results.slice(0, MAXIMO).map((r) => r.data()));
   return achados
     .filter((a) => temAsPalavras(a, termos))
     .map((a) => {
       const url = semBarra(a.url);
-      const etiqueta = [textos.tipos[a.meta.tipo ?? "conceito"], a.meta.trilha].filter(Boolean).join(" · ");
-      return { url, no: () => linha(url, etiqueta, a.meta.title ?? url, { html: a.excerpt }) };
+      const item = doIndice.get(url);
+      const onde = item ? pe(item.tipo, item.grupo) : [textos.tipos[a.meta.tipo ?? "conceito"], a.meta.trilha].filter(Boolean).join(" · ");
+      return { url, no: () => recorte({ url, titulo: a.meta.title ?? url, desenho: item?.desenho, pe: onde, texto: { html: a.excerpt } }) };
     });
 }
 
@@ -209,16 +198,20 @@ form.addEventListener("submit", (e) => {
   else if (campo.value.trim()) abrirPrimeiro = true;
 });
 
-// Setas andam entre o campo e os resultados.
+// Setas andam entre o campo e os quadradinhos: para os lados, um por um; para cima e para baixo, uma linha.
 janela.addEventListener("keydown", (e) => {
-  if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+  const lado = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  const linha = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (!lado && !linha) return;
   const links = [...lista.querySelectorAll("a")];
   const onde = links.indexOf(document.activeElement as HTMLAnchorElement);
-  if (onde < 0 && document.activeElement !== campo) return; // nos filtros, as setas são deles
+  if (onde < 0 && (document.activeElement !== campo || lado)) return; // nos filtros e no texto, as setas são deles
   if (!links.length) return;
   e.preventDefault();
-  const proximo = onde + (e.key === "ArrowDown" ? 1 : -1);
-  (proximo < 0 ? campo : (links[Math.min(proximo, links.length - 1)] ?? campo)).focus();
+  const colunas = getComputedStyle(lista).gridTemplateColumns.split(" ").length;
+  const proximo = onde < 0 ? (linha! > 0 ? 0 : -1) : onde + (lado ?? linha! * colunas);
+  if (proximo < 0) campo.focus();
+  else (links[Math.min(proximo, links.length - 1)] ?? campo).focus();
 });
 
 const inicial = new URL(location.href).searchParams.get("busca");

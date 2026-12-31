@@ -25,6 +25,10 @@ export interface Item {
   cobre?: string;
   stacks: Stack[];
   nivel: number;
+  /** Trilha a que o item pertence. Item fora de trilha (ferramenta, carreira) não tem. */
+  grupo?: string;
+  /** Desenho de papel do quadradinho, em public/papel/assunto ou, para tecnologia, em public/stacks/recorte. */
+  desenho?: string;
 }
 
 export interface Sugestao extends Item {

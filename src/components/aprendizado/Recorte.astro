@@ -1,0 +1,14 @@
+---
+/** Um quadradinho de papel: desenho, título e de onde é. A busca monta o mesmo pedaço em scripts/aprendizado/recorte.ts. */
+interface Props { href: string; titulo: string; desenho?: string; pe?: string; texto?: string; [dados: string]: unknown }
+const { href, titulo, desenho, pe, texto, ...resto } = Astro.props;
+---
+<li class="recorte" {...resto}>
+  <a href={href}>
+    {desenho && <img src={desenho} alt="" width="72" height="72" loading="lazy" decoding="async" />}
+    <strong>{titulo}</strong>
+    {texto && <span>{texto}</span>}
+    <slot />
+    {pe && <small>{pe}</small>}
+  </a>
+</li>
