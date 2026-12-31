@@ -18,7 +18,7 @@ const { dados, itens } = await itensDoSimulado(id, lang);
 const abertura = dados.abertura ? await markdown(dados.abertura[lang]) : "";
 const textos = { posicao: s.posicao, restam: s.restam, passou: s.passou, levou: s.levou, fraco: s.fraco, copiado: s.copiado, naoCopiou: s.naoCopiou, pedido: s.pedido, confirmar: s.confirmar, recomecar: s.recomecar, semResposta: s.semResposta, criterios: s.criterios, ias: s.ias, iaRotulo: s.ia };
 ---
-<Aprendizado titulo={dados.titulo[lang]} descricao={dados.resumo[lang]} lang={lang} enderecos={par((l) => rotaSimulados(l, id))}>
+<Aprendizado titulo={dados.titulo[lang]} descricao={dados.resumo[lang]} lang={lang} enderecos={par((l) => rotaSimulados(l, id))} indexar={dados.revisao.revisado_por_felipe}>
   <div class="banco simulado" data-simulado={id} data-minutos={dados.minutos} data-textos={JSON.stringify(textos)}>
     <p class="migalhas"><a href={rotaSimulados(lang)}>{s.voltar}</a></p>
     <h1 class="titulo-pagina">{dados.titulo[lang]}</h1>

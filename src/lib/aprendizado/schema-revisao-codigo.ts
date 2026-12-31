@@ -6,6 +6,8 @@ const bi = z.strictObject({ pt: z.string().min(1), en: z.string().min(1) });
 export const revisaoCodigo = z.strictObject({
   ordem: z.number().int().positive(),
   linguagem: z.enum(["python", "js"]),
+  /** Sem isto a página abre normal, mas fica fora dos buscadores. */
+  revisado_por_felipe: z.boolean().default(false),
   /** Só aparecem com a resposta, para não entregar o defeito. */
   conceitos: z.array(z.string()).min(1),
   titulo: bi,
