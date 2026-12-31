@@ -18,7 +18,7 @@ const emAulas = aulas.filter((a) => a.data.conceitos.includes(id));
 const cena = id === "n-mais-um";
 const meta = t.niveis[conceito.data.nivel];
 ---
-<Aprendizado titulo={conceito.data.pergunta[lang]} descricao={conceito.data.resposta[lang]} lang={lang} enderecos={par((l) => rotas.conceito(l, id))}>
+<Aprendizado titulo={conceito.data.pergunta[lang]} descricao={conceito.data.resposta[lang]} lang={lang} enderecos={par((l) => rotas.conceito(l, id))} indexar={conceito.data.revisao.revisado_por_felipe}>
   {cena && <CenaConsultas lang={lang} titulo={conceito.data.pergunta[lang]} meta={meta} />}
   <div class:list={["estudo", "estudo-conceito"]}>
     <div class="leitura">

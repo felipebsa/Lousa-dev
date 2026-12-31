@@ -39,7 +39,7 @@ const passos = await Promise.all(
   })),
 );
 ---
-<Aprendizado titulo={titulo} descricao={`${b.temas[p.tema]}: ${b.sequencia(n)}`} lang={lang} enderecos={par((l) => rotas.pergunta(l, id))}>
+<Aprendizado titulo={titulo} descricao={`${b.temas[p.tema]}: ${b.sequencia(n)}`} lang={lang} enderecos={par((l) => rotas.pergunta(l, id))} indexar={p.revisao.revisado_por_felipe}>
   <div class:list={{ "com-decisao": cena }}>
   {cena && <CenaContratos lang={lang} titulo={tituloHtml} />}
   <div class:list={["banco", "sequencia", { folha: cena }]} id="perguntas" data-sequencia={id} data-lang={lang} data-copiado={b.copiado} data-copiar-manual={b.copiarManual}>
