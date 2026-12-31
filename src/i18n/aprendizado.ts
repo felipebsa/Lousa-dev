@@ -3,6 +3,9 @@ export type Lang = "pt" | "en";
 
 export const outro = (lang: Lang): Lang => (lang === "pt" ? "en" : "pt");
 
+/** Uma camada da apresentação do Início: a cena de papel e o texto ao lado. */
+interface Batida { cena: "calendario" | "codigo" | "abas" | "casa"; titulo: string; texto?: string; numeros?: [string, string][]; fonte?: [string, string] }
+
 export const ui = {
   pt: {
     htmlLang: "pt-BR",
@@ -28,15 +31,13 @@ export const ui = {
       abrir: "Abrir decisão",
       livro: "Livro de registro de papel recortado, a sessão",
       bilhete: "Bilhete de papel recortado, o token",
-      percurso: "Como se estuda aqui",
-      passos: [
-        "Abra uma decisão de projeto.",
-        "Dê um palpite antes da resposta.",
-        "Veja o que acontece com cada escolha.",
-        "Leia a explicação ao lado, sem trocar de página.",
-        "Explique com as suas palavras.",
-        "Volte outro dia e revise.",
-      ],
+      batidas: [
+        { cena: "calendario", titulo: "Feito no último dia de 2026, pensando em 2027.", texto: "Para quem já programa e tem a IA como ajudante. Aqui ninguém começa do zero." },
+        { cena: "codigo", titulo: "A IA escreve o código. A escolha continua sua.", texto: "Em um teste com 52 programadores, o grupo que usou IA foi 17% pior na prova sobre o código que tinha acabado de fazer. Quem usou a IA para entender foi bem.", fonte: ["How AI Impacts Skill Formation, 2026", "https://arxiv.org/abs/2601.20245"] },
+        { cena: "abas", titulo: "Confiar, só depois de conferir.", numeros: [["48%", "confiam na resposta da IA quando dá para verificar"], ["7%", "confiam nela até em decisões importantes"]], fonte: ["Stack Overflow Developer Survey, 2026", "https://survey.stackoverflow.co/2026"] },
+        { cena: "casa", titulo: "Aqui você treina a decisão.", texto: "Abra um problema de um sistema real, dê um palpite, veja o que acontece e explique com as suas palavras. O que você não souber abre ao lado." },
+      ] as Batida[],
+      fim: { titulo: "Programação pela raiz", texto: "Os textos foram feitos com IA. A página que o Felipe ainda não revisou avisa logo no começo." },
     },
     continuar: {
       titulo: "Continuar",
@@ -433,15 +434,13 @@ Meu sistema: [o que faz, quantas pessoas usam, com o que foi feito]`,
       abrir: "Open decision",
       livro: "Cut-paper ledger, the session",
       bilhete: "Cut-paper ticket, the token",
-      percurso: "How you study here",
-      passos: [
-        "Open a project decision.",
-        "Take a guess before the answer.",
-        "See what each choice leads to.",
-        "Read the explanation beside it, without leaving the page.",
-        "Explain it in your own words.",
-        "Come back another day and review.",
-      ],
+      batidas: [
+        { cena: "calendario", titulo: "Made on the last day of 2026, with 2027 in mind.", texto: "For people who already code and have AI as a helper. Nobody starts from zero here." },
+        { cena: "codigo", titulo: "AI writes the code. The choice is still yours.", texto: "In a test with 52 developers, the group that used AI did 17% worse on a quiz about the code they had just written. Those who used AI to understand did well.", fonte: ["How AI Impacts Skill Formation, 2026", "https://arxiv.org/abs/2601.20245"] },
+        { cena: "abas", titulo: "Trust it once you have checked.", numeros: [["48%", "trust AI output when they can verify it"], ["7%", "trust it even for important decisions"]], fonte: ["Stack Overflow Developer Survey, 2026", "https://survey.stackoverflow.co/2026"] },
+        { cena: "casa", titulo: "Here you practice the decision.", texto: "Open a problem from a real system, take a guess, see what happens and explain it in your own words. Whatever you don't know opens beside it." },
+      ] as Batida[],
+      fim: { titulo: "Programming from the root up", texto: "The texts were made with AI. Any page Felipe has not reviewed yet says so at the top." },
     },
     continuar: {
       titulo: "Continue",

@@ -1,0 +1,47 @@
+---
+/** Por que o site existe e como se usa. Cada batida é uma camada de papel, e a raiz passa por todas. */
+import { ui, type Lang } from "../../i18n/aprendizado";
+interface Props { lang: Lang; decisao: string }
+const { lang, decisao } = Astro.props;
+const t = ui[lang].inicio;
+const pecas = { calendario: "dia-01", codigo: "nota", casa: "casa" } as Record<string, string>;
+---
+<div class="apresenta">
+  {t.batidas.map((b) => (
+    <section class="batida" data-camada>
+      <div class="batida-cena" data-cena={b.cena} aria-hidden="true">
+        {pecas[b.cena] && <img src={`/papel/vivo/${pecas[b.cena]}.webp`} alt="" loading="lazy" />}
+      </div>
+      <div class="batida-texto">
+        <h2>{b.titulo}</h2>
+        {b.numeros && <dl>{b.numeros.map(([n, o]) => <div><dt>{n}</dt><dd>{o}</dd></div>)}</dl>}
+        {b.texto && <p>{b.texto}</p>}
+        {b.fonte && <a class="batida-fonte" href={b.fonte[1]}>{b.fonte[0]}</a>}
+      </div>
+    </section>
+  ))}
+  <section class="batida batida-fim" data-camada>
+    <div class="batida-texto">
+      <h2>{t.fim.titulo}</h2>
+      <p>{t.fim.texto}</p>
+      <a class="botao" href={decisao}>{t.abrir}</a>
+    </div>
+  </section>
+</div>
+<div class="papel-vivo" aria-hidden="true"><canvas data-papel-vivo></canvas></div>
+<script>
+  import { parado } from "../../scripts/aprendizado/movimento";
+  const janela = document.querySelector<HTMLCanvasElement>("[data-papel-vivo]")!;
+  const entrada = janela.closest<HTMLElement>(".entrada")!;
+  // Sem WebGL, ou se algo falhar, ficam as peças paradas que já vêm na página.
+  import("../../scripts/aprendizado/papel/palco").then(async ({ montarPalco }) => {
+    const palco = await montarPalco(entrada, janela);
+    document.dispatchEvent(new Event("palco-pronto"));
+    const abrir = () => { entrada.dataset.vivo = ""; palco.comecar(); };
+    if (parado.matches || !("abertura" in document.documentElement.dataset)) abrir();
+    else document.addEventListener("abertura-fim", abrir, { once: true });
+  }).catch((e) => {
+    console.warn("Cena de papel não abriu:", e);
+    document.dispatchEvent(new Event("palco-pronto"));
+  });
+</script>

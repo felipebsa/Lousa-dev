@@ -3,7 +3,7 @@
 import Aprendizado from "../../layouts/Aprendizado.astro";
 import Continuar from "./Continuar.astro";
 import Abertura from "./Abertura.astro";
-import Percurso from "./Percurso.astro";
+import Apresentacao from "./Apresentacao.astro";
 import { ui, type Lang } from "../../i18n/aprendizado";
 import { rotas, par } from "../../lib/aprendizado/rotas";
 import { tradeOffs } from "../../lib/aprendizado/trade-offs";
@@ -20,6 +20,7 @@ const d = (await tradeOffs()).find((x) => x.id === "sessao-ou-jwt")!;
     <button class="ini-busca" type="button" data-abrir-busca hidden aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.8-3.8" /></svg>
       {t.busca}
+      <kbd aria-hidden="true">/</kbd>
     </button>
     <section class="ini-decisao" aria-labelledby="ini-titulo">
       <p class="rotulo">{t.destaque}</p>
@@ -34,6 +35,6 @@ const d = (await tradeOffs()).find((x) => x.id === "sessao-ou-jwt")!;
     </div>
     <Continuar lang={lang} />
   </div>
-  <Percurso lang={lang} decisao={rotas.tradeOff(lang, d.id)} />
+  <Apresentacao lang={lang} decisao={rotas.tradeOff(lang, d.id)} />
   </div>
 </Aprendizado>

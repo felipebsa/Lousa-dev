@@ -10,7 +10,7 @@ The project is at an early stage.
 
 ![The same screen with the short explanation of “lock” open beside the scene.](docs/imagens/explicacao.png)
 
-![The home page: the logo writes itself in chalk, then the root goes down through paper layers as you scroll, one study step per layer.](docs/imagens/inicio.gif)
+![The home page: the chalk logo writes itself, the board tears in half, and a paper root grows down through the layers as you scroll.](docs/imagens/inicio.gif)
 
 ## Run it on your computer
 
