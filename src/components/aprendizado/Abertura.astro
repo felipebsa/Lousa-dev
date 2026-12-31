@@ -1,34 +1,46 @@
 ---
 /**
  * Abertura: a logo se escreve em giz enquanto a página termina de carregar, uma vez por visita.
- * Clique, tecla ou rolagem pula. Sem JavaScript ou com os desenhos parados, não aparece.
+ * Escrita a logo, ela fica um instante e a folha da lousa rasga ao meio. Clique ou tecla pula. Sem JavaScript ou com os desenhos parados, não aparece.
  * O giz já vem pronto na imagem e o traço só a revela: filtro de SVG a cada quadro pesaria no celular.
  */
 /** Cada traço, quando começa e quanto dura, em segundos: a pessoa vê L, O, U, S, A e depois "dev". */
 const tracos: [string, number, number][] = [
-  ["M0 0V230H258", 0, 0.35],
-  ["M30 115V56Q30 34 52 34H64Q86 34 86 56V174Q86 196 64 196H52Q30 196 30 174V115", 0.3, 0.35],
-  ["M116 34V174Q116 196 138 196H150Q172 196 172 174V34", 0.6, 0.3],
-  ["M258 68V51Q258 34 238 34H222Q202 34 202 54V95Q202 115 222 115H238Q258 115 258 135V176Q258 196 238 196H222Q202 196 202 179V162", 0.85, 0.4],
-  ["M288 322V0", 1.35, 0.25],
-  ["M26 0H328Q344 0 344 16V322", 1.15, 0.35],
-  ["M288 115H344", 1.45, 0.12],
-  ["M58 230V322", 1.5, 0.12],
-  ["M136 280H114Q100 280 100 294V308Q100 322 114 322H136", 1.6, 0.2],
-  ["M136 254V322", 1.75, 0.12],
-  ["M155 301H178Q191 301 191 290.5Q191 280 178 280H168Q155 280 155 293V309Q155 322 168 322H188", 1.8, 0.25],
-  ["M210 280L228 322L246 280", 2.0, 0.18],
+  ["M0 0V230H258", 0.15, 0.44],
+  ["M30 115V56Q30 34 52 34H64Q86 34 86 56V174Q86 196 64 196H52Q30 196 30 174V115", 0.53, 0.44],
+  ["M116 34V174Q116 196 138 196H150Q172 196 172 174V34", 0.9, 0.38],
+  ["M258 68V51Q258 34 238 34H222Q202 34 202 54V95Q202 115 222 115H238Q258 115 258 135V176Q258 196 238 196H222Q202 196 202 179V162", 1.21, 0.5],
+  ["M288 322V0", 1.84, 0.31],
+  ["M26 0H328Q344 0 344 16V322", 1.59, 0.44],
+  ["M288 115H344", 1.96, 0.15],
+  ["M58 230V322", 2.02, 0.15],
+  ["M136 280H114Q100 280 100 294V308Q100 322 114 322H136", 2.15, 0.25],
+  ["M136 254V322", 2.34, 0.15],
+  ["M155 301H178Q191 301 191 290.5Q191 280 178 280H168Q155 280 155 293V309Q155 322 168 322H188", 2.4, 0.31],
+  ["M210 280L228 322L246 280", 2.65, 0.22],
+];
+/** Onde a folha rasga. O forro claro sobra um pouco na metade da esquerda. */
+const rasgo = [
+  { lado: "direita", folha: "100% 0,53.69% 0.0%,53.56% 2.5%,53.98% 5.0%,53.69% 7.5%,53.48% 10.0%,53.4% 12.5%,52.73% 15.0%,52.58% 17.5%,52.62% 20.0%,52.9% 22.5%,52.12% 25.0%,51.7% 27.5%,50.98% 30.0%,51.39% 32.5%,51.59% 35.0%,50.81% 37.5%,51.49% 40.0%,52.09% 42.5%,52.2% 45.0%,52.24% 47.5%,51.59% 50.0%,50.77% 52.5%,50.77% 55.0%,50.06% 57.5%,49.59% 60.0%,49.23% 62.5%,48.57% 65.0%,48.6% 67.5%,48.6% 70.0%,49.19% 72.5%,49.27% 75.0%,49.53% 77.5%,49.55% 80.0%,49.82% 82.5%,49.77% 85.0%,49.45% 87.5%,50.23% 90.0%,50.96% 92.5%,51.41% 95.0%,51.64% 97.5%,51.26% 100.0%,100% 100%", forro: "" },
+  { lado: "esquerda", folha: "0 0,53.69% 0.0%,53.56% 2.5%,53.98% 5.0%,53.69% 7.5%,53.48% 10.0%,53.4% 12.5%,52.73% 15.0%,52.58% 17.5%,52.62% 20.0%,52.9% 22.5%,52.12% 25.0%,51.7% 27.5%,50.98% 30.0%,51.39% 32.5%,51.59% 35.0%,50.81% 37.5%,51.49% 40.0%,52.09% 42.5%,52.2% 45.0%,52.24% 47.5%,51.59% 50.0%,50.77% 52.5%,50.77% 55.0%,50.06% 57.5%,49.59% 60.0%,49.23% 62.5%,48.57% 65.0%,48.6% 67.5%,48.6% 70.0%,49.19% 72.5%,49.27% 75.0%,49.53% 77.5%,49.55% 80.0%,49.82% 82.5%,49.77% 85.0%,49.45% 87.5%,50.23% 90.0%,50.96% 92.5%,51.41% 95.0%,51.64% 97.5%,51.26% 100.0%,0 100%", forro: "0 0,54.35% 0.0%,54.26% 2.5%,54.53% 5.0%,54.73% 7.5%,54.26% 10.0%,54.49% 12.5%,53.5% 15.0%,53.75% 17.5%,53.71% 20.0%,53.4% 22.5%,52.77% 25.0%,52.84% 27.5%,51.81% 30.0%,52.58% 32.5%,52.37% 35.0%,51.36% 37.5%,52.43% 40.0%,53.13% 42.5%,52.89% 45.0%,52.8% 47.5%,52.32% 50.0%,51.94% 52.5%,51.8% 55.0%,50.64% 57.5%,50.26% 60.0%,49.8% 62.5%,49.11% 65.0%,49.66% 67.5%,49.22% 70.0%,50.08% 72.5%,50.08% 75.0%,50.16% 77.5%,50.56% 80.0%,50.41% 82.5%,50.72% 85.0%,50.03% 87.5%,51.02% 90.0%,51.61% 92.5%,52.1% 95.0%,52.82% 97.5%,52.32% 100.0%,0 100%" },
 ];
 ---
 <div class="lousa-abre" aria-hidden="true">
-  <svg viewBox="-20 -14 384 350" width="384" height="350">
-    <mask id="abre-traco" maskUnits="userSpaceOnUse" x="-20" y="-14" width="384" height="350">
-      <g fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
-        {tracos.map(([d, comeca, dura]) => <path pathLength="1" d={d} style={`animation-delay:${comeca}s;animation-duration:${dura}s`} />)}
-      </g>
-    </mask>
-    <image href="/papel/lousa-giz.webp" x="-20" y="-14" width="384" height="350" mask="url(#abre-traco)" />
-  </svg>
+  {rasgo.map(({ lado, folha, forro }) => (
+    <div class="metade" data-lado={lado}>
+      {forro && <i style={`clip-path:polygon(${forro})`} />}
+      <div style={`--corte:polygon(${folha})`}>
+        <svg viewBox="-20 -14 384 350" width="384" height="350">
+          <mask id={`abre-${lado}`} maskUnits="userSpaceOnUse" x="-20" y="-14" width="384" height="350">
+            <g fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+              {tracos.map(([d, comeca, dura]) => <path pathLength="1" d={d} style={`animation-delay:${comeca}s;animation-duration:${dura}s`} />)}
+            </g>
+          </mask>
+          <image href="/papel/lousa-giz.webp" x="-20" y="-14" width="384" height="350" mask={`url(#abre-${lado})`} />
+        </svg>
+      </div>
+    </div>
+  ))}
 </div>
 <script is:inline>
   (function () {
@@ -40,20 +52,25 @@ const tracos: [string, number, number][] = [
     } catch (e) { return; }
     raiz.dataset.abertura = "";
     var tela = document.querySelector(".lousa-abre");
-    var gestos = ["pointerdown", "keydown", "wheel", "touchmove"];
     var falta = 2;
     function sair() {
       if ("saindo" in tela.dataset) return;
       tela.dataset.saindo = "";
       delete raiz.dataset.abertura;
-      gestos.forEach(function (g) { removeEventListener(g, sair); });
-      setTimeout(function () { tela.remove(); }, 700);
+      removeEventListener("pointerdown", sair);
+      removeEventListener("keydown", sair);
+      document.dispatchEvent(new Event("abertura-fim"));
+      setTimeout(function () { tela.remove(); }, 1100);
     }
-    function pronto() { if (--falta === 0) setTimeout(sair, 250); }
-    gestos.forEach(function (g) { addEventListener(g, sair, { passive: true }); });
-    // Sai quando a logo acaba de se escrever e a página carregou, sem passar de 5 segundos.
-    tela.querySelector("path:last-of-type").addEventListener("animationend", pronto);
-    addEventListener("load", pronto);
-    setTimeout(sair, 5000);
+    function pronto() { if (--falta === 0) sair(); }
+    addEventListener("pointerdown", sair);
+    addEventListener("keydown", sair);
+    // A contagem só começa quando o giz encosta na lousa, para "dev" nunca ficar pela metade em conexão lenta.
+    var primeiro = tela.querySelector("path");
+    var ultimo = tela.querySelector("path:last-of-type");
+    primeiro.addEventListener("animationstart", function () { setTimeout(sair, 8000); });
+    ultimo.addEventListener("animationend", function () { setTimeout(pronto, 1100); });
+    document.addEventListener("palco-pronto", pronto, { once: true });
+    setTimeout(sair, 15000);
   })();
 </script>
