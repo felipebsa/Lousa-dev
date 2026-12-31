@@ -3,7 +3,6 @@
 import { getCollection } from "astro:content";
 import { Code } from "astro:components";
 import Aprendizado from "../../layouts/Aprendizado.astro";
-import AvisoIA from "./AvisoIA.astro";
 import type { Lang } from "../../i18n/aprendizado";
 import { uiRevisaoCodigo } from "../../i18n/aprendizado-revisao-codigo";
 import { conteudo } from "../../lib/aprendizado/conteudo";
@@ -27,7 +26,6 @@ const textos = { linha: s.linha, achou: s.achou, falsas: s.falsas, limpoCerto: s
     <p class="migalhas"><a href={rotas.revisoesCodigo(lang)}>{s.voltar}</a></p>
     <p class="banco-meta">{s.caso.replace("{i}", String(posicao + 1)).replace("{n}", String(casos.length))}</p>
     <h1 class="titulo-pagina">{caso.titulo[lang]}</h1>
-    <AvisoIA lang={lang} />
     <h2>{s.pedido}</h2>
     <p>{caso.pedido[lang]}</p>
 

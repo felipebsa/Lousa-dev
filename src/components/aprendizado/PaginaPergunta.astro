@@ -7,7 +7,6 @@ import CenaContratos from "./CenaContratos.astro";
 import Explicacao from "./Explicacao.astro";
 import DeuConta from "./DeuConta.astro";
 import Aprendizado from "../../layouts/Aprendizado.astro";
-import AvisoIA from "./AvisoIA.astro";
 import DuasTransacoes from "./DuasTransacoes.astro";
 import { Code } from "astro:components";
 import Referencias from "./Referencias.astro";
@@ -55,7 +54,6 @@ const passos = await Promise.all(
     <p class="sequencia-acoes">
       <button type="button" class="botao" hidden data-por={b.por} data-tirar={b.tirar} data-lista={id} aria-pressed="false">{b.por}</button>
     </p>
-    {!p.revisao.revisado_por_felipe && <AvisoIA lang={lang} />}
 
     <ol class="passos">
       {passos.map((s, i) => (
