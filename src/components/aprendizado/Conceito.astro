@@ -6,7 +6,6 @@
 import { getEntry, render, type CollectionEntry } from "astro:content";
 import { ui, type Lang } from "../../i18n/aprendizado";
 import { rotas } from "../../lib/aprendizado/rotas";
-import AvisoIA from "./AvisoIA.astro";
 import Faixa from "./Faixa.astro";
 import Quiz from "./Quiz.astro";
 import Troca from "./Troca.astro";
@@ -50,7 +49,6 @@ const Titulo = `h${nivel}` as "h1" | "h2";
   </div>
   {c.apelidos[lang].length > 0 && <p class="apelidos" data-pagefind-weight="7">{t.tambemChamado}: <span translate="no">{c.apelidos[lang].join(", ")}</span></p>}
   <Faixa lang={lang} acesas={c.portas} />
-  {!cena && !c.revisao.revisado_por_felipe && <AvisoIA lang={lang} />}
 
   <div class="folha-texto">
   {cena

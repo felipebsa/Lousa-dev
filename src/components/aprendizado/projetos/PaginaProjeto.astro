@@ -2,7 +2,6 @@
 /** Um projeto guiado: o texto por etapas, com o índice delas ao lado e os conceitos no fim. */
 import { getEntry, render } from "astro:content";
 import Aprendizado from "../../../layouts/Aprendizado.astro";
-import AvisoIA from "../AvisoIA.astro";
 import Palpite from "../Palpite.astro";
 import { type Lang } from "../../../i18n/aprendizado";
 import { conteudo } from "../../../lib/aprendizado/conteudo";
@@ -24,7 +23,6 @@ const ligados = d.conceitos.flatMap((c) => conceitos.filter((x) => x.id === c));
         <p class="migalhas"><a href={rotas.projetos(lang)}>{s.titulo}</a></p>
         <h1 class="titulo-pagina">{d.titulo[lang]}</h1>
         <p class="resumo">{d.resumo[lang]}</p>
-        {!d.revisao.revisado_por_felipe && <AvisoIA lang={lang} />}
         <div class="prosa"><Content components={{ Palpite }} /></div>
       </div>
       <div class="fim">

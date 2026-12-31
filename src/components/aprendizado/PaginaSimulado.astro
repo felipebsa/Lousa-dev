@@ -5,7 +5,6 @@
  */
 import { Code } from "astro:components";
 import Aprendizado from "../../layouts/Aprendizado.astro";
-import AvisoIA from "./AvisoIA.astro";
 import DeuConta from "./DeuConta.astro";
 import type { Lang } from "../../i18n/aprendizado";
 import { uiSimulado } from "../../i18n/aprendizado-simulado";
@@ -24,7 +23,6 @@ const textos = { posicao: s.posicao, restam: s.restam, passou: s.passou, levou: 
     <p class="migalhas"><a href={rotaSimulados(lang)}>{s.voltar}</a></p>
     <h1 class="titulo-pagina">{dados.titulo[lang]}</h1>
     <p>{dados.resumo[lang]}</p>
-    {!dados.revisao.revisado_por_felipe && <AvisoIA lang={lang} />}
 
     <form class="sim-inicio" hidden>
       <ul>{s.regras.map((r) => <li>{r}</li>)}</ul>
