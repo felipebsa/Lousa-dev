@@ -142,7 +142,6 @@ export function criarVidro(tela: HTMLCanvasElement, portas: HTMLElement[], parad
     desenhar(performance.now());
   }).observe(palco);
   new IntersectionObserver(([e]) => { visivel = e!.isIntersecting; if (visivel) pedir(); }).observe(palco);
-  new MutationObserver(() => { lerCores(); texturas = []; medir(); acordar(0); }).observe(raiz, { attributeFilter: ["data-theme"] });
   // As texturas têm texto: refaz quando a letra certa chega.
   document.fonts.load('600 19px "JetBrains Mono Variable"').then(() => { texturas = []; medir(); acordar(0); }, () => {});
   if (onda) {

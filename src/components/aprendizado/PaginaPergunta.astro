@@ -21,8 +21,7 @@ const b = t.banco;
 const { conceitos, perguntas } = await conteudo();
 const p = perguntas.find((x) => x.id === id)!.data;
 const ligados = p.conceitos.map((c) => conceitos.find((x) => x.id === c)).filter((c) => c !== undefined);
-// Sequência sobre um sistema real é uma decisão, e usa o visual de papel. Por enquanto, uma tem cena própria.
-const papel = Boolean(p.sistema);
+// Por enquanto, uma sequência tem cena própria.
 const cena = id === "nidaris-contratos-simultaneos";
 const n = p.passos.length;
 const primeira = p.passos[0]!.pergunta[lang];
@@ -41,7 +40,7 @@ const passos = await Promise.all(
   })),
 );
 ---
-<Aprendizado titulo={titulo} descricao={`${b.temas[p.tema]}: ${b.sequencia(n)}`} lang={lang} enderecos={par((l) => rotas.pergunta(l, id))} papel={papel}>
+<Aprendizado titulo={titulo} descricao={`${b.temas[p.tema]}: ${b.sequencia(n)}`} lang={lang} enderecos={par((l) => rotas.pergunta(l, id))}>
   <div class:list={{ "com-decisao": cena }}>
   {cena && <CenaContratos lang={lang} titulo={tituloHtml} />}
   <div class:list={["banco", "sequencia", { folha: cena }]} id="perguntas" data-sequencia={id} data-lang={lang} data-copiado={b.copiado} data-copiar-manual={b.copiarManual}>

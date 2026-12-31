@@ -1,93 +1,33 @@
 ---
-/** Abertura: o sistema aberto na primeira tela e as trilhas logo abaixo. */
+/** Abertura: uma decisão em destaque, a busca e, para quem já estudou, onde parou. O resto do site está no menu. */
 import Aprendizado from "../../layouts/Aprendizado.astro";
-import Portas from "./Portas.astro";
 import Continuar from "./Continuar.astro";
 import { ui, type Lang } from "../../i18n/aprendizado";
-import { conteudo } from "../../lib/aprendizado/conteudo";
-import { menu } from "../../lib/aprendizado/menu";
 import { rotas, par } from "../../lib/aprendizado/rotas";
-import { traduz } from "../../lib/aprendizado/traduz";
-import "../../styles/aprendizado/stacks.css";
-import { uiStacks } from "../../i18n/aprendizado-stacks";
-import "../../styles/aprendizado/base.css";
-import { base } from "../../i18n/aprendizado-base";
-import { stacks } from "../../lib/aprendizado/stacks";
-import Placa from "./stacks/Placa.astro";
+import { tradeOffs } from "../../lib/aprendizado/trade-offs";
 
 const { lang } = Astro.props as { lang: Lang };
-const t = ui[lang];
-const s = t.sistema;
-const { trilhas, aulas } = await conteudo();
-const comAula = trilhas.filter((x) => x.data.aulas.length > 0);
-// Só entra o que já existe: o link aparece sozinho quando a página for criada.
-const paginas = Object.keys(import.meta.glob("../../pages/*.astro"));
-const atalhos = (["revisar", "cobrados"] as const).filter((p) => paginas.some((arquivo) => arquivo.endsWith(`/${p}.astro`)));
-/** O que existe além das trilhas, nos mesmos grupos do menu. */
-const { linguagens } = await stacks();
-const grupos = menu(lang).map((g) => ({ ...g, itens: g.itens.filter((i) => !i.href.includes("#")) }));
+const t = ui[lang].inicio;
+// O livro é a sessão e o bilhete é o token: trocar a decisão pede trocar as peças.
+const d = (await tradeOffs()).find((x) => x.id === "sessao-ou-jwt")!;
 ---
 <Aprendizado lang={lang} enderecos={par(rotas.inicio)}>
-  <Continuar lang={lang} />
-  <div class="abre">
-    <h1 style={`--em:${s.em}`}>{s.titulo}</h1>
-    <div class="abre-linha">
-      <div>
-        <p>{s.frase}</p>
-        <p class="abre-base">{base[lang].chamada} <a href={`${rotas.comecar(lang)}#base`}>{base[lang].link}</a></p>
-      </div>
-      <nav aria-label={s.comecar}>
-        {comAula[0] && <a class="botao abre-acao" href={comAula.length > 1 ? "#trilhas" : rotas.trilha(lang, comAula[0].id)}>{s.comecar}</a>}
-        {atalhos.map((p) => <a href={rotas[p](lang)}>{s[p]}</a>)}
-        <a href={rotas.perguntas(lang)}>{t.banco.titulo}</a>
-      </nav>
+  <div class="ini com-solo">
+    <button class="ini-busca" type="button" data-abrir-busca hidden aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.8-3.8" /></svg>
+      {t.busca}
+    </button>
+    <section class="ini-decisao" aria-labelledby="ini-titulo">
+      <p class="rotulo">{t.destaque}</p>
+      <h1 id="ini-titulo">{d.data.pergunta[lang]}</h1>
+      <p class="ini-apoio">{d.data.opcoes.map((o) => o.nome[lang]).join(" · ")}</p>
+      <a class="botao botao-forte" href={rotas.tradeOff(lang, d.id)}>{t.abrir}</a>
+    </section>
+    <div class="ini-palco">
+      <img class="i-raiz" src="/papel/raiz.webp" alt="" width="820" height="820" />
+      <img class="i-livro" src="/papel/livro.webp" alt={t.livro} width="600" height="723" />
+      <img class="i-bilhete" src="/papel/bilhete.webp" alt={t.bilhete} width="600" height="363" />
     </div>
-    <Portas lang={lang} />
+    <Continuar lang={lang} />
   </div>
-
-  <section class="indice inicio-stacks" aria-labelledby="stacks-titulo">
-    <h2 id="stacks-titulo">Stacks</h2>
-    <div class="inicio-stacks-topo"><p>{uiStacks[lang].casa}</p><a class="botao" href={rotas.stacks(lang)}>{uiStacks[lang].menu}</a></div>
-    <ul class="mural">
-      {linguagens.map((l) => <li><a href={rotas.linguagem(lang, l.id)}><Placa id={l.id} tamanho={48} /><strong translate="no">{l.data.nome}</strong></a></li>)}
-    </ul>
-  </section>
-
-  <section class="indice indice-trilhas" id="trilhas" aria-labelledby="indice-titulo">
-    <h2 id="indice-titulo">{t.trilhas}</h2>
-    <ol>
-      {comAula.map((x) => (
-        <li>
-          <a href={rotas.trilha(lang, x.id)}>
-            <strong>{traduz(x.data, lang).nome}</strong>
-            <span>{traduz(x.data, lang).resumo}</span>
-            <small>
-              {/* Uma ripa de vidro por aula. Ela acende quando a pessoa estuda a aula inteira. */}
-              <span class="ripas" aria-hidden="true">{x.data.aulas.map((a) => <i data-conceitos={aulas.find((y) => y.id === `${x.id}/${a}`)!.data.conceitos.join(" ")} />)}</span>
-              <span>{t.nAulas(x.data.aulas.length)}<b data-feitas data-uma={t.feitas[0]} data-varias={t.feitas[1]} hidden></b></span>
-            </small>
-          </a>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="indice" aria-labelledby="mais-titulo">
-    <h2 id="mais-titulo">{t.alemDasAulas}</h2>
-    {grupos.map((g) => (
-      <div class="indice-grupo">
-        <h3>{g.nome}</h3>
-        <ul>
-          {g.itens.map((i) => (
-            <li>
-              <a href={i.href}>
-                <strong>{i.nome}</strong>
-                <span>{i.resumo}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))}
-  </section>
 </Aprendizado>

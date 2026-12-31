@@ -27,7 +27,7 @@ const onde = (["entrevista", "dia-a-dia", "prova"] as const).map((v) => ({ v, no
     <h1 class="titulo-pagina">{k.titulo}</h1>
     <p class="resumo">{k.resumo}</p>
     {lista.length === 0 ? (
-      <Vazio titulo={k.titulo} texto={k.vazio} href={rotas.inicio(lang)} acao={t.verTrilhas} />
+      <Vazio titulo={k.titulo} texto={k.vazio} href={rotas.trilhas(lang)} acao={t.verTrilhas} />
     ) : (
       <>
         <section class="essenciais" aria-labelledby="essenciais-titulo">

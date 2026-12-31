@@ -27,7 +27,7 @@ const lista = trilha.data.aulas.map((a) => aulas.find((x) => x.id === `${id}/${a
       <p class="resumo">{dados.resumo}</p>
       {linguagem && <div class="antes-da-trilha"><span>{uiStacks[lang].antesDaTrilha}</span><Pecas lang={lang} ids={[linguagem]} /></div>}
       {lista.length === 0 ? (
-        <Vazio titulo={t.semAulasTitulo} texto={t.semAulasTexto} href={rotas.inicio(lang)} acao={t.verTrilhas} />
+        <Vazio titulo={t.semAulasTitulo} texto={t.semAulasTexto} href={rotas.trilhas(lang)} acao={t.verTrilhas} />
       ) : (
         // Cada aula é uma parada de um caminho, na ordem de estudo.
         <ol class="caminho">

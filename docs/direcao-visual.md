@@ -1,12 +1,12 @@
 # Direção visual
 
-O site se chama **Lousa Dev** e está mudando de visual, tela por tela. Já no visual novo: **Decisão** (os trade-offs e as sequências sobre um sistema real). Faltam Conceito, Início, Revisar e as listas, que seguem a parte antiga deste documento até mudarem.
+O site se chama **Lousa Dev**. O visual é o mesmo em todas as páginas: papel recortado sob uma luz âmbar.
 
-## Visual de papel (novo)
+## Visual de papel
 
 **Ideia central:** a decisão fica na superfície e a raiz mostra o que está por baixo. Papel recortado sob uma luz âmbar.
 
-- Uma página entra no visual novo com `papel` no layout (`<Aprendizado papel>`). Tudo está em `src/styles/aprendizado/papel.css`, e as peças em `public/papel/`.
+- A base está em `src/styles/aprendizado/papel.css`, as telas desenhadas (Início, Conceito, Revisar) em `papel-telas.css`, e as peças em `public/papel/`. As cores são tokens: mudou `design/tokens.json`, mude `src/styles/tokens.css`.
 - **Cores:** papel `#f2e6c4`, tinta `#292817`, oliva escuro `#3b3a20` (botão principal), marrom `#54341a` (rótulos), caramelo `#b8652a` (termo marcado e foco), âmbar `#eaa04e` (trecho aberto). Não há tema escuro.
 - **Luz:** um gradiente que multiplica as cores da primeira tela. As folhas de leitura e a explicação ficam acima dele, para o papel continuar claro.
 - **Letra:** Familjen Grotesk, de 400 a 700. Código continua em JetBrains Mono.
@@ -16,48 +16,29 @@ O site se chama **Lousa Dev** e está mudando de visual, tela por tela. Já no v
 - **Tela limpa:** um botão principal por tela, o essencial primeiro e o texto longo atrás de "Ler a explicação inteira".
 - **Explicação ao lado:** o termo marcado abre uma folha à direita, ou por baixo no celular. O texto principal não sai do lugar, e Esc fecha.
 
-# Visual antigo
+## Telas
 
-**Ideia central:** abra o sistema. Um pedido real atravessa as portas de um sistema de aluguel, e cada porta esconde um conceito. As portas são o vidro canelado do quadro "Estudo" da home do site: lá ele está fechado, aqui ele abre.
-
-Três propostas foram feitas e criticadas por outra conversa. Ficou a A na abertura; na tela de aula, a coluna da B e a escrita da C. Imagens, arquivos e crítica estão guardados na pasta do projeto, em `direcao-visual/`.
+- **Início:** uma decisão em destaque, a busca e, para quem já estudou, onde parou. Nada mais. As trilhas e as stacks ficam em Estudar, e o sistema aberto em Explorar.
+- **Menu:** no topo, abre uma folha com tudo que existe, nos quatro grupos de `src/lib/aprendizado/menu.ts`. Página nova entra ali.
+- **Decisão:** as opções primeiro, o texto longo atrás de um botão. Uma sequência tem cena própria.
+- **Conceito:** pergunta e resposta curta na luz, e o texto numa folha clara. O N+1 tem cena com dois lados para comparar; nele, o texto inteiro abre por um botão.
+- **Revisar:** uma pergunta por vez em um cartão. Quem ainda não estudou nada é levado a uma decisão.
+- **Listas e textos:** a luz é mais leve e some aos poucos. Listas são linhas com texto grande, não fileiras de cartões iguais.
 
 ## O que cada coisa quer dizer
 
 | Elemento | Significado | Nunca use para |
 | --- | --- | --- |
-| Vidro escuro, fechado | Você ainda não viu o que há atrás | Fundo decorativo |
-| Vidro oliva, aceso | O pedido passou por aqui | Destacar um item qualquer |
-| Superfície lisa | Está aberto, pode ler | |
-| Âmbar | A ação principal, uma por tela | Título, enfeite, estado |
-| Pêssego | O pedido parou, ou a resposta não é essa | Texto no tema claro: use como fundo, com `--on-peach` |
-| Canto redondo | Dá para apertar | Painel, código ou figura, que têm canto reto |
-| Oliva em texto | A resposta curta e os links | Parágrafo comum |
+| Papelão canelado, fechado (classe `.vidro`) | Você ainda não viu o que há atrás | Fundo decorativo |
+| Oliva escuro, aceso | O pedido passou por aqui, ou você já estudou | Destacar um item qualquer |
+| Folha clara | Está aberto, pode ler | |
+| Oliva escuro em botão | A ação principal, uma por tela | Título, enfeite, estado |
+| Âmbar em botão | Tocar, avançar ou enviar numa simulação | Outro botão |
+| Pêssego | O pedido parou, ou a resposta não é essa | Texto: use como fundo, com `--on-peach` |
 
-Vidro sobre algo que não abre é erro. Se o conteúdo já está à vista, não ponha vidro.
+## Aula e conceito
 
-## Letras
-
-- **Sofia Sans Extra Condensed 800**, maiúscula: só o título da abertura e o nome das portas. É a letra da home do site.
-- **Space Grotesk 600**: títulos e perguntas. Quanto maior, mais apertada, até -0,05em. Em 500, a resposta curta.
-- **Inter**: texto corrido, 17 a 18px, até 68 caracteres por linha.
-- **JetBrains Mono**: código e dados. Não use para dar cara técnica a um rótulo.
-- Fraunces fica de fora aqui.
-
-Os tamanhos estão em `src/styles/aprendizado/estudo.css`. Não crie outro sem precisar.
-
-## Abertura e páginas de entrada (site)
-
-- Título na largura da tela e, logo abaixo, uma frase que um leigo entende.
-- A frase humana vem antes do número, e o código vem por último: "Este imóvel é de outra pessoa", depois 404, depois a consulta.
-- Uma entrada animada curta, com o estado final claro. Rolagem normal, sem Lenis.
-- Listas são linhas com texto grande, não fileiras de cartões iguais.
-- Na lista de trilhas, cada ripa de vidro é uma aula: o comprimento mostra o tamanho da trilha e a ripa acende quando a aula inteira foi estudada.
-
-## Aula, conceito e revisão (painel)
-
-- Ordem no conceito: pergunta, resposta curta, o problema e o começo do código. Na página do conceito isso cabe na primeira tela em 1440px; na aula, o título e o resumo dela vêm antes.
-- Sem animação de entrada, sem título gigante, sem vidro no topo.
+- Ordem no conceito: pergunta, resposta curta, o problema e o começo do código.
 - Aula com mais de um conceito mostra onde a pessoa está: no computador, no menu ao lado; em tela estreita, numa barra que gruda no topo. O número fica oliva quando o conceito foi estudado.
 - `portas: [login, banco]` no `dados.yaml` mostra a linha "No sistema aberto, aparece em". Só para conceito que está mesmo naquela etapa. Design, Git, C++ e a maioria das trilhas ficam sem ela.
 - Peça um palpite com `<Palpite pergunta="...">resposta</Palpite>` depois do exemplo, nunca antes de a pessoa conhecer os nomes que a pergunta usa. De um a dois por conceito.
@@ -67,7 +48,7 @@ Os tamanhos estão em `src/styles/aprendizado/estudo.css`. Não crie outro sem p
 - A figura mostra uma coisa mudando de estado. Teste: se der para trocar o desenho por outro e a frase continuar valendo, refaça.
 - Dado em repouso: `--surface-sunken`. Dado que está sendo olhado agora: `--primary` com `--on-primary`. Descartado: só contorno, `--border`. Resposta errada ou parada: `--peach`. Achado: `--primary` mais um texto ou símbolo, porque cor sozinha não basta.
 - Âmbar em algoritmo só no botão de avançar.
-- Antes de um passo importante, a pergunta "o que acontece agora?" com o próximo estado atrás do vidro (classe `.vidro`).
+- Antes de um passo importante, a pergunta "o que acontece agora?" com o próximo estado atrás do papelão (classe `.vidro`).
 - Caixas retas, sem sombra e sem borda quando a cor do fundo já separa. Setas e fios com 2px, em `currentColor`.
 - A linha do código que está rodando ganha o fundo `--primary-soft`.
 - Cada trilha tem um objeto próprio com função. Não reaproveite as portas fora do sistema aberto.
@@ -76,17 +57,16 @@ Os tamanhos estão em `src/styles/aprendizado/estudo.css`. Não crie outro sem p
 
 - Resposta ao toque: 160ms. Algo que abre ou muda de lugar: 500 a 700ms, com `var(--porta)`.
 - Nada se mexe sozinho sem parar em tela de estudo.
-- No celular o vidro fica parado. Fora da tela, nenhum desenho roda.
+- No celular o papelão fica parado. Fora da tela, nenhum desenho roda.
 - Com `prefers-reduced-motion`, o estado final aparece direto.
 
 ## Antes de pedir revisão
 
 - [ ] 375, 390, 768 e 1440px, sem rolagem para o lado
-- [ ] Tema escuro e tema claro
 - [ ] Só com teclado; conteúdo fechado não é lido pelo leitor de tela
 - [ ] Sem JavaScript, o texto aparece
 - [ ] Uma pessoa de fora diz, pela primeira tela, o que é e o que fazer
 
 ## Mapa da trilha
 
-No fim de cada trilha, um vidro por conceito. Aceso continua sendo só o que a pessoa estudou. O escolhido ganha contorno, os ligados a ele ficam nítidos e os outros recuam. Fio cheio é o que vem antes; fio pontilhado é o que ele abre. As ligações saem de `prerequisitos` nos dados do conceito, e um teste recusa conceito solto ou ligação que dá volta.
+No fim de cada trilha, um pedaço por conceito. Aceso continua sendo só o que a pessoa estudou. O escolhido ganha contorno, os ligados a ele ficam nítidos e os outros recuam. Fio cheio é o que vem antes; fio pontilhado é o que ele abre. As ligações saem de `prerequisitos` nos dados do conceito, e um teste recusa conceito solto ou ligação que dá volta.

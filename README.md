@@ -10,6 +10,8 @@ The project is at an early stage.
 
 ![The same screen with the short explanation of “lock” open beside the scene.](docs/imagens/explicacao.png)
 
+![The home page: the featured decision, with a cut-paper ledger and ticket above the soil and the root.](docs/imagens/inicio.png)
+
 ## Run it on your computer
 
 You need Node.js 22.18 or newer (24 recommended). On Windows, use Git Bash.

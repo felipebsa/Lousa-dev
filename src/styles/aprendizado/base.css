@@ -8,6 +8,5 @@
   .base li a { display: inline-block; padding: .2rem 0; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
   .base li span { display: block; color: var(--ink-muted); }
   .abre-base { margin-top: .5rem; font-size: 1rem; color: var(--ink-muted); }
-  .abre-linha .abre-base { font-size: 1rem; line-height: 1.5; }
   .abre-base a { display: inline-block; padding: .3rem 0; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
 }

@@ -41,7 +41,7 @@
   .to-analise li svg { margin-top: .25rem; }
   .to-analise li[data-nota="melhor"] svg { color: var(--primary); }
   .to-analise li small { font-size: .9rem; color: var(--ink-muted); margin-left: .3rem; }
-  .to-analise li em { font: 600 .8rem "Inter Variable", system-ui, sans-serif; color: var(--on-primary); background: var(--primary); padding: .1rem .45rem; white-space: nowrap; }
+  .to-analise li em { font: 600 .8rem "Familjen Grotesk Variable", system-ui, sans-serif; color: var(--on-primary); background: var(--primary); padding: .1rem .45rem; white-space: nowrap; }
   .to-muda { margin-top: .8rem; padding: 1rem 1.1rem; background: var(--surface-sunken); font-size: 1rem; line-height: 1.55; }
   .to-muda h3 { font-size: 1rem; font-weight: 600; color: var(--primary); margin-bottom: .3rem; }
 

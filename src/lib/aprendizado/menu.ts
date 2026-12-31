@@ -3,7 +3,7 @@
  * entra sozinha e grupo sem nada não aparece.
  */
 import type { Lang } from "../../i18n/aprendizado";
-import { rotas, raiz } from "./rotas";
+import { raiz } from "./rotas";
 
 export const GRUPOS = ["estudar", "praticar", "explorar", "carreira"] as const;
 export type Grupo = (typeof GRUPOS)[number];
@@ -12,7 +12,7 @@ type Texto = [nome: string, resumo: string];
 interface Item { grupo: Grupo; pagina: string; pt: Texto; en: Texto }
 
 export const ITENS: Item[] = [
-  // As trilhas ficam na própria abertura.
+  // As trilhas ficam na própria página Estudar.
   { grupo: "estudar", pagina: "#trilhas", pt: ["Trilhas", "Aulas em ordem, um conceito de cada vez."], en: ["Tracks", "Lessons in order, one concept at a time."] },
   { grupo: "estudar", pagina: "stacks", pt: ["Stacks e linguagens", "O que cada uma faz e o caminho até a carreira."], en: ["Stacks and languages", "What each one does and the path to a career."] },
   { grupo: "estudar", pagina: "por-onde-comecar", pt: ["Por onde começar", "Diga o que procura e veja por onde entrar."], en: ["Where to start", "Say what you are after and see where to enter."] },
@@ -55,7 +55,7 @@ export function menu(lang: Lang) {
     itens: ITENS.filter((i) => i.grupo === grupo && existe(i.pagina)).map((i) => ({
       nome: i[lang][0],
       resumo: i[lang][1],
-      href: i.pagina.startsWith("#") ? `${rotas.inicio(lang)}${i.pagina}` : `${raiz(lang)}/${i.pagina}`,
+      href: i.pagina.startsWith("#") ? `${raiz(lang)}/${grupo}${i.pagina}` : `${raiz(lang)}/${i.pagina}`,
     })),
   })).filter((g) => g.itens.length > 0);
 }

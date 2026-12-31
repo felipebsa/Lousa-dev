@@ -8,6 +8,7 @@ const pagina = document.querySelector<HTMLElement>("[data-revisao]")!;
 const textos = JSON.parse(pagina.dataset.textos!) as Record<string, string>;
 const estado = pagina.querySelector<HTMLElement>(".revisao-estado")!;
 const palco = pagina.querySelector<HTMLElement>(".revisao-palco")!;
+const depois = pagina.querySelector<HTMLElement>(".revisao-depois-desta")!;
 const preencher = (m: string, v: Record<string, string | number>) => m.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k]));
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe = "", ...filhos: (Node | string)[]) {
@@ -21,6 +22,20 @@ function botao(texto: string, aoTocar: () => void, classe = "botao") {
   b.type = "button";
   b.addEventListener("click", aoTocar);
   return b;
+}
+
+function link(texto: string, href: string, classe = "") {
+  const a = el("a", classe, texto);
+  a.href = href;
+  return a;
+}
+const escolherDecisao = () => link(textos.escolher!, pagina.dataset.decisoes!, "botao botao-forte");
+
+/** As próximas da fila, ao lado do cartão. */
+function mostrarDepois(fila: PerguntaRevisao[], atual = "") {
+  const proximas = [...new Set(fila.map((p) => p.titulo))].filter((titulo) => titulo !== atual);
+  depois.hidden = !proximas.length;
+  depois.querySelector("ul")!.replaceChildren(...proximas.slice(0, 3).map((titulo) => el("li", "", titulo)));
 }
 
 /** Conceitos que a pessoa marcou como estudados ou cujo quiz respondeu. */
@@ -53,7 +68,7 @@ function rodada(todas: PerguntaRevisao[]) {
     });
     const retorno = el("p", "retorno");
     retorno.setAttribute("role", "status");
-    const depois = el("div", "revisao-depois");
+    const explicacao = el("div", "revisao-depois");
 
     const conferir = botao(textos.conferir!, () => {
       const marcada = grupo.querySelector<HTMLInputElement>("input:checked");
@@ -76,12 +91,11 @@ function rodada(todas: PerguntaRevisao[]) {
           erradas.set(p.conceito, p);
           repetidas.add(p.chave);
           fila.push(p); // volta no fim da rodada
-          depois.append(el("p", "revisao-nota", textos.denovo!));
+          explicacao.append(el("p", "revisao-nota", textos.denovo!));
         }
       }
-      const link = el("a", "", textos.abrirConceito!);
-      link.href = p.url;
-      link.target = "_blank";
+      const conceito = link(textos.abrirConceito!, p.url);
+      conceito.target = "_blank";
       const resposta = el("div", "resposta", el("b", "", textos.resposta!), el("p", "", p.resposta));
       const seguir = botao(
         i + 1 < fila.length ? textos.proxima! : textos.verResultado!,
@@ -92,13 +106,14 @@ function rodada(todas: PerguntaRevisao[]) {
         },
         "botao botao-forte",
       );
-      depois.append(resposta, el("p", "", link), seguir);
+      explicacao.append(resposta, el("p", "", conceito), seguir);
       seguir.focus({ preventScroll: true });
     });
 
-    grupo.append(legenda, opcoes, conferir, retorno, depois);
-    const assunto = el("p", "banco-meta", p.titulo);
+    grupo.append(legenda, opcoes, conferir, retorno, explicacao);
+    const assunto = el("p", "revisao-assunto", p.titulo);
     palco.replaceChildren(el("div", "quiz", assunto, grupo));
+    mostrarDepois(fila.slice(i + 1), p.titulo);
     if (i > 0) legenda.focus();
   }
   mostrar();
@@ -114,9 +129,7 @@ function fim(todas: PerguntaRevisao[], acertos: number, total: number, erradas: 
   if (erradas.size) {
     const lista = el("ul");
     for (const p of erradas.values()) {
-      const link = el("a", "", p.titulo);
-      link.href = p.url;
-      lista.append(el("li", "", link, el("span", "", p.resposta)));
+      lista.append(el("li", "", link(p.titulo, p.url), el("span", "", p.resposta)));
     }
     bloco.append(el("h3", "", textos.rever!), lista);
   }
@@ -126,15 +139,24 @@ function fim(todas: PerguntaRevisao[], acertos: number, total: number, erradas: 
     const data = new Intl.DateTimeFormat(pagina.dataset.lang, { day: "numeric", month: "long" }).format(proxima);
     bloco.append(el("p", "", preencher(textos.volta!, { data })));
   }
+  if (!resta) bloco.append(escolherDecisao());
   estado.textContent = "";
+  mostrarDepois([]);
   palco.replaceChildren(bloco);
   if (total) titulo.focus();
 }
 
+/** Quem ainda não estudou nada não tem o que revisar: o caminho é escolher uma decisão. */
+function vazio(todas: PerguntaRevisao[]) {
+  estado.textContent = "";
+  palco.replaceChildren(
+    el("div", "revisao-fim", el("h2", "", textos.nadaTitulo!), el("p", "", textos.nadaTexto!), escolherDecisao(), botao(textos.variadas!, () => rodada(todas), "revisao-variadas")),
+  );
+}
+
 contarExerciciosFeitos();
-if (!vistos().size) pagina.querySelector(".resumo")!.textContent = textos.resumoNovo!;
 estado.textContent = textos.carregando!;
 fetch(pagina.dataset.dados!)
   .then((r) => (r.ok ? (r.json() as Promise<PerguntaRevisao[]>) : Promise.reject(new Error(String(r.status)))))
-  .then(rodada)
+  .then((todas) => (vistos().size || Object.keys(progresso.agenda()).length ? rodada(todas) : vazio(todas)))
   .catch(() => (estado.textContent = textos.erro!));

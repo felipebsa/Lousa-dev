@@ -36,7 +36,7 @@
   .prosa :not(pre) > code { font-family: var(--mono); font-size: .86em; background: var(--surface-sunken); border: 1px solid var(--border); border-radius: 6px; padding: .08em .35em; }
   .prosa a { color: var(--primary); }
 
-  /* Código. As cores vêm do tema "css-variables" do Shiki. No claro, âmbar não vira texto. */
+  /* Código. As cores vêm do tema "css-variables" do Shiki. Âmbar não vira texto. */
   :root {
     --astro-code-foreground: var(--ink); --astro-code-background: var(--surface-sunken);
     --astro-code-token-constant: var(--primary); --astro-code-token-string: var(--brown);
@@ -45,7 +45,6 @@
     --astro-code-token-string-expression: var(--brown); --astro-code-token-punctuation: var(--ink-muted);
     --astro-code-token-link: var(--primary);
   }
-  :root[data-theme="dark"] { --astro-code-token-string: var(--amber); --astro-code-token-string-expression: var(--amber); }
   pre.astro-code, pre.codigo { font-family: var(--mono); font-variant-ligatures: none; font-size: .925rem; line-height: 1.75; padding: 1.2rem 1.3rem; overflow-x: auto; tab-size: 4; }
   pre.codigo code { font: inherit; }
   pre.prova { background: var(--surface-sunken); }

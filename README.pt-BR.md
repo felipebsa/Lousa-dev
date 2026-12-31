@@ -10,6 +10,8 @@ O projeto está no começo.
 
 ![A mesma tela com a explicação de “trava” aberta ao lado.](docs/imagens/explicacao.png)
 
+![O Início: a decisão em destaque, com um livro e um bilhete de papel recortado sobre a terra e a raiz.](docs/imagens/inicio.png)
+
 ## Rodar no computador
 
 Precisa do Node.js 22.18 ou mais novo (recomendado: 24). No Windows, use o Git Bash.

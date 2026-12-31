@@ -25,7 +25,7 @@ const filtros = [["", t.tudo], ["conceito", t.conceitos], ["aula", t.aulas], ["p
   </form>
   <p class="busca-estado" role="status">{t.dica}</p>
   <ul class="busca-lista"></ul>
-  <a class="botao busca-trilhas" href={rotas.inicio(lang)} hidden>{t.verTrilhas}</a>
+  <a class="botao busca-trilhas" href={rotas.trilhas(lang)} hidden>{t.verTrilhas}</a>
 </dialog>
 <script>
   import "../../scripts/aprendizado/busca";

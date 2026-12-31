@@ -1,0 +1,32 @@
+---
+/** N+1 em papel: a mesma lista com cinco idas ao banco ou com uma só. Os dois lados se trocam no botão, e só as peças se movem. */
+import type { Lang } from "../../i18n/aprendizado";
+import { cenaConsultas } from "../../i18n/cena-consultas";
+
+const { lang, titulo, meta } = Astro.props as { lang: Lang; titulo: string; meta: string };
+const t = cenaConsultas[lang];
+---
+<section class="cons com-solo" data-consultas data-lado="com" aria-label={titulo}>
+  <p class="rotulo">{meta}</p>
+  <h1 data-pagefind-body data-pagefind-meta="title">{titulo}</h1>
+  <p class="cons-apoio">{t.apoio}</p>
+  <div class="cons-troca" role="group" aria-label={t.comparar}>
+    <button type="button" data-ver="com" aria-pressed="true">{t.lados.com.nome}</button>
+    <button type="button" data-ver="sem" aria-pressed="false">{t.lados.sem.nome}</button>
+  </div>
+  <div class="cons-palco">
+    <img class="c-lista" src="/papel/lista.webp" alt={t.lista} width="460" height="613" />
+    {[0, 1, 2, 3, 4].map((i) => <img class={`c-consulta c-${i}`} src="/papel/consulta.webp" alt="" width="300" height="188" />)}
+  </div>
+  <div class="cons-legenda" aria-live="polite">
+    {(["com", "sem"] as const).map((l) => <p data-lado-de={l}><b>{t.lados[l].conta}</b>{t.lados[l].porque}</p>)}
+  </div>
+</section>
+<script>
+  const cena = document.querySelector<HTMLElement>("[data-consultas]")!;
+  const botoes = cena.querySelectorAll<HTMLButtonElement>("[data-ver]");
+  botoes.forEach((b) => b.addEventListener("click", () => {
+    cena.dataset.lado = b.dataset.ver!;
+    botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+</script>
