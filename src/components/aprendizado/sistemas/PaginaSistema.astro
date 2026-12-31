@@ -2,7 +2,6 @@
 /** Um sistema: pergunta, desenho que anda, caminho no código, texto, decisões com preço e fontes. */
 import { getEntry, render } from "astro:content";
 import Aprendizado from "../../../layouts/Aprendizado.astro";
-import AvisoIA from "../AvisoIA.astro";
 import Palpite from "../Palpite.astro";
 import Referencias from "../Referencias.astro";
 import Simulacao from "./Simulacao.astro";
@@ -30,7 +29,6 @@ const sequencias = perguntas.filter((p) => p.data.sistema === d.nome);
         <p class="migalhas"><a href={rotas.sistemas(lang)}>{s.titulo}</a> <span>{d.nome}</span> <span>{d.oque[lang]}</span></p>
         <h1 class="titulo-pagina">{d.pergunta[lang]}</h1>
         <div class="resposta" data-pagefind-weight="3"><b class="so-leitor">{t.respostaCurta}</b><p><Fragment set:html={linha(d.resposta[lang])} /></p></div>
-        {!d.revisao.revisado_por_felipe && <AvisoIA lang={lang} />}
 
         <div data-pagefind-ignore><Simulacao dados={d.simulacao} lang={lang} /></div>
 

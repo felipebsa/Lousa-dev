@@ -3,7 +3,6 @@
 import Bancada from "../components/aprendizado/Bancada.astro";
 import Terminal from "../components/aprendizado/Terminal.astro";
 import Aprendizado from "../layouts/Aprendizado.astro";
-import AvisoIA from "../components/aprendizado/AvisoIA.astro";
 import Vazio from "../components/aprendizado/Vazio.astro";
 import Troca from "../components/aprendizado/Troca.astro";
 import Quiz from "../components/aprendizado/Quiz.astro";
@@ -17,7 +16,6 @@ const exemplo = (await getEntry("conceitos", "injecao-de-dependencia"))!;
       <p class="migalhas"><a href="/">Trilha</a> <span>Básico</span></p>
       <h1 class="titulo-pagina">Título de página</h1>
       <div class="resposta"><b class="so-leitor">Resposta curta</b><p>O que a pessoa lê quando só quer relembrar.</p></div>
-      <AvisoIA lang="pt" />
       <div class="prosa" id="leitura">
         <h2>Uma seção</h2>
         <p>Texto corrido com <code>codigo_no_meio</code> e <a href="#estados">um link</a>.</p>
