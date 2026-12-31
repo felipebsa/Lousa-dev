@@ -12,6 +12,8 @@ export interface Resultado<Porta extends string = string, Consulta extends strin
 }
 
 export interface Caminho<Pedido extends Record<string, string> = Record<string, string>, Porta extends string = string, Consulta extends string = string, Final extends string = string> {
+  /** Sem isto a página abre normal, mas fica fora dos buscadores. */
+  revisado_por_felipe?: boolean;
   portas: readonly Porta[];
   /** Cada escolha do pedido. A primeira opção de cada uma forma o pedido que dá certo. */
   opcoes: { [K in keyof Pedido]: readonly Pedido[K][] };

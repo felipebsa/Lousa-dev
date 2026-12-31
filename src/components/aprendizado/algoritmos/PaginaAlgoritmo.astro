@@ -55,7 +55,7 @@ const d = traduz(entrada.data, lang);
 const ligados = (await conteudo()).conceitos.filter((c) => entrada.data.conceitos.includes(c.id));
 const data = new Intl.DateTimeFormat(t.htmlLang, { timeZone: "UTC" });
 ---
-<Aprendizado titulo={d.nome} descricao={d.resumo} lang={lang} enderecos={par((l) => rotas.algoritmo(l, id))}>
+<Aprendizado titulo={d.nome} descricao={d.resumo} lang={lang} enderecos={par((l) => rotas.algoritmo(l, id))} indexar={d.revisao.revisado_por_felipe}>
   <article class="algo-pagina">
     <header class="algo-topo">
       <p class="migalhas"><a href={rotas.algoritmos(lang)}>{a.titulo}</a></p>
