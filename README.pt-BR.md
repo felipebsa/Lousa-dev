@@ -1,10 +1,14 @@
-# concept-lab
+# Lousa Dev
 
 [English](README.md)
+
+![A tela de decisão: duas chaves chegam juntas a um sobrado de papel recortado. Sem trava, dois contratos nascem na raiz; com trava, um.](docs/imagens/decisao.gif)
 
 Uma plataforma bilíngue (inglês e português) para aprender programação por conceitos. Vai cobrir arquitetura, back-end, front-end, design e IA, com prática direto no navegador.
 
 O projeto está no começo.
+
+![A mesma tela com a explicação de “trava” aberta ao lado.](docs/imagens/explicacao.png)
 
 ## Rodar no computador
 

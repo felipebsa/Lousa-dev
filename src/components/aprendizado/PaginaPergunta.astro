@@ -3,6 +3,7 @@
  * Uma pergunta e as que o entrevistador faz em seguida. Com JavaScript, aparece um passo por vez;
  * sem ele, todos ficam na página e cada resposta abre ao tocar.
  */
+import CenaContratos from "./CenaContratos.astro";
 import DeuConta from "./DeuConta.astro";
 import Aprendizado from "../../layouts/Aprendizado.astro";
 import AvisoIA from "./AvisoIA.astro";
@@ -20,6 +21,9 @@ const b = t.banco;
 const { conceitos, perguntas } = await conteudo();
 const p = perguntas.find((x) => x.id === id)!.data;
 const ligados = p.conceitos.map((c) => conceitos.find((x) => x.id === c)).filter((c) => c !== undefined);
+// Sequência sobre um sistema real é uma decisão, e usa o visual de papel. Por enquanto, uma tem cena própria.
+const papel = Boolean(p.sistema);
+const cena = id === "nidaris-contratos-simultaneos";
 const n = p.passos.length;
 const primeira = p.passos[0]!.pergunta[lang];
 const enunciado = p.titulo?.[lang] ?? primeira;
@@ -37,11 +41,13 @@ const passos = await Promise.all(
   })),
 );
 ---
-<Aprendizado titulo={titulo} descricao={`${b.temas[p.tema]}: ${b.sequencia(n)}`} lang={lang} enderecos={par((l) => rotas.pergunta(l, id))}>
-  <div class="banco sequencia" data-sequencia={id} data-lang={lang} data-copiado={b.copiado} data-copiar-manual={b.copiarManual}>
+<Aprendizado titulo={titulo} descricao={`${b.temas[p.tema]}: ${b.sequencia(n)}`} lang={lang} enderecos={par((l) => rotas.pergunta(l, id))} papel={papel}>
+  <div class:list={{ "com-decisao": cena }}>
+  {cena && <CenaContratos lang={lang} titulo={tituloHtml} />}
+  <div class:list={["banco", "sequencia", { folha: cena }]} id="perguntas" data-sequencia={id} data-lang={lang} data-copiado={b.copiado} data-copiar-manual={b.copiarManual}>
     <p class="migalhas"><a href={rotas.perguntas(lang)}>{b.voltar}</a> <span>{[b.temas[p.tema], t.niveis[p.nivel], b.tipos[p.tipo], p.sistema].filter(Boolean).join(" · ")}</span></p>
     <div data-pagefind-body data-pagefind-filter="tipo:pergunta" data-pagefind-meta="tipo[data-tipo], trilha[data-trilha]" data-tipo="pergunta" data-trilha={b.temas[p.tema]}>
-      <h1 class="titulo-conceito" set:html={tituloHtml} />
+      {!cena && <h1 class="titulo-conceito" set:html={tituloHtml} />}
       {abertura && <div class="rico abertura" set:html={abertura} />}
       <ul class="sr-only" aria-hidden="true">{passos.map((s) => <li set:html={s.perguntaHtml} />)}</ul>
     </div>
@@ -119,6 +125,7 @@ const passos = await Promise.all(
       )}
       <Referencias codigo={p.codigo} fontes={p.fontes} lang={lang} nivel={2} />
     </div>
+  </div>
   </div>
   <script>
     import "../../scripts/aprendizado/sequencia";

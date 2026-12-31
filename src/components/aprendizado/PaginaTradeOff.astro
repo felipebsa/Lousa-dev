@@ -21,7 +21,7 @@ const { conceitos } = await conteudo();
 // Conceito citado que ainda não foi escrito não vira link quebrado.
 const ligados = conceitos.filter((c) => d.conceitos.includes(c.id));
 ---
-<Aprendizado titulo={d.pergunta[lang]} descricao={d.resposta[lang]} lang={lang} enderecos={par((l) => rotas.tradeOff(l, id))}>
+<Aprendizado titulo={d.pergunta[lang]} descricao={d.resposta[lang]} lang={lang} enderecos={par((l) => rotas.tradeOff(l, id))} papel>
   <div class="estudo">
     <article class="leitura" data-pagefind-body data-pagefind-filter="tipo:trade-off" data-pagefind-meta="tipo[data-tipo], trilha[data-trilha]" data-tipo="trade-off" data-trilha={to.temas[d.tema]}>
       <p class="migalhas"><a href={rotas.tradeOffs(lang)}>{to.titulo}</a> <span>{to.temas[d.tema]}</span> <span>{t.niveis[d.nivel]}</span></p>
@@ -46,7 +46,7 @@ const ligados = conceitos.filter((c) => d.conceitos.includes(c.id));
 
       <TradeOffDecida id={id} dados={d} lang={lang} />
 
-      <div class="prosa" id="porque"><Content components={{ DuasTransacoes }} /></div>
+      <details class="to-inteiro" id="porque"><summary class="botao">{to.inteiro}</summary><div class="prosa"><Content components={{ DuasTransacoes }} /></div></details>
 
       <section aria-labelledby="fala">
         <h2 class="to-secao" id="fala">{to.fala}</h2>
