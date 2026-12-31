@@ -1,7 +1,6 @@
 ---
 import { getEntry, render } from "astro:content";
 import Aprendizado from "../../../layouts/Aprendizado.astro";
-import AvisoIA from "../AvisoIA.astro";
 import BuscaBinaria from "./BuscaBinaria.astro";
 import Ordenacoes from "./Ordenacoes.astro";
 import DoisPonteiros from "./DoisPonteiros.astro";
@@ -66,7 +65,6 @@ const data = new Intl.DateTimeFormat(t.htmlLang, { timeZone: "UTC" });
     <Animacao lang={lang} />
     <div class="leitura">
       <div class="prosa"><Content /></div>
-      {!d.revisao.revisado_por_felipe && <AvisoIA lang={lang} />}
       <div class="fim">
         <h2>{a.custo}</h2>
         <ul><li>{a.tempo}: <code translate="no">{d.custo.tempo}</code></li><li>{a.memoria}: <code translate="no">{d.custo.memoria}</code></li></ul>
