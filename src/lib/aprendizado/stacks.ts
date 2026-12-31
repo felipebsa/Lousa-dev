@@ -10,6 +10,8 @@ import { validarStacks } from "./validar-stacks";
 
 const nomeDe = (arquivo: string) => arquivo.split("/").pop()!;
 const IMAGENS = Object.keys(import.meta.glob("../../../public/stacks/*.{svg,webp}")).map(nomeDe);
+/** O mesmo logo recortado em papel. Logo novo sem recorte aparece como veio. */
+const RECORTES = new Set(Object.keys(import.meta.glob("../../../public/stacks/recorte/*.webp")).map((a) => nomeDe(a).replace(".webp", "")));
 const CODIGOS = import.meta.glob<string>("../../content/aprendizado/linguagens/exemplos/*", { query: "?raw", import: "default", eager: true });
 
 /** Código da mesma tarefa, em português, e a extensão dele. */
@@ -18,7 +20,7 @@ export const codigos = Object.fromEntries(Object.entries(CODIGOS).map(([arquivo,
   return [id, { texto: texto.replaceAll("\r\n", "\n").trimEnd(), extensao }];
 }));
 
-export const imagem = (id: string) => `/stacks/${IMAGENS.find((i) => i.replace(/\.\w+$/, "") === id)}`;
+export const imagem = (id: string) => RECORTES.has(id) ? `/stacks/recorte/${id}.webp` : `/stacks/${IMAGENS.find((i) => i.replace(/\.\w+$/, "") === id)}`;
 
 let cache: ReturnType<typeof ler> | undefined;
 async function ler() {

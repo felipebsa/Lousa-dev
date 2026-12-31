@@ -24,6 +24,8 @@ O site se chama **Lousa Dev**. O visual é o mesmo em todas as páginas: papel r
 - **Decisão:** as opções primeiro, o texto longo atrás de um botão. Uma sequência tem cena própria.
 - **Conceito:** pergunta e resposta curta na luz, e o texto numa folha clara. O N+1 tem cena com dois lados para comparar; nele, o texto inteiro abre por um botão.
 - **Revisar:** uma pergunta por vez em um cartão. Quem ainda não estudou nada é levado a uma decisão.
+- **Stacks:** a pilha de papel no topo é o mapa da página (`src/scripts/aprendizado/pilha.ts`). Uma folha por camada, na mesma cor da faixa rasgada lá embaixo; as cores ficam em `TONS`, na página. Escolher uma carreira levanta as peças do caminho na pilha e deita as outras no painel, e os passos abrem em sanfona. A pilha monta sozinha uma vez e para; depois só se mexe quando a pessoa escolhe ou aponta algo. Nenhuma folha ou peça atravessa outra. Sem WebGL ficam os nomes das camadas, que levam a cada uma.
+- **Logos:** recortes de papel em `public/stacks/recorte/`, com contorno claro e a cor da marca sem mudar. Logo novo sem recorte aparece como veio.
 - **Listas e textos:** a luz é mais leve e some aos poucos. Listas são linhas com texto grande, não fileiras de cartões iguais.
 
 ## O que cada coisa quer dizer

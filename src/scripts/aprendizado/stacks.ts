@@ -6,6 +6,10 @@ const botoes = [...escolha.querySelectorAll<HTMLButtonElement>("[data-carreira]"
 const pecas = [...painel.querySelectorAll<HTMLElement>("[data-peca]")];
 const caminhos = [...painel.querySelectorAll<HTMLElement>("[data-caminho]")];
 
+const caixaPilha = painel.querySelector<HTMLElement>("[data-pilha]")!;
+const folhas = JSON.parse(caixaPilha.dataset.pilha!) as { id: string; tom: string; pecas: string[] }[];
+let pilha: { acender: (pecas: string[] | undefined) => void } | undefined;
+
 function acender(carreira: string) {
   const passos = mapa[carreira];
   painel.toggleAttribute("data-aceso", Boolean(passos));
@@ -18,10 +22,16 @@ function acender(carreira: string) {
     if (passo >= 0) p.dataset.passo = String(passo + 1);
     else delete p.dataset.passo;
   }
+  const doCaminho = passos?.flatMap(([itens]) => itens);
+  for (const l of caixaPilha.querySelectorAll<HTMLElement>("[data-folha]")) {
+    const folha = folhas.find((f) => f.id === l.dataset.folha)!;
+    l.toggleAttribute("data-fora", Boolean(doCaminho) && !folha.pecas.some((p) => doCaminho!.includes(p)));
+  }
+  pilha?.acender(doCaminho);
 }
 
 // Com JavaScript, os caminhos saem do fim da página e aparecem junto da escolha.
-escolha.after(painel.querySelector(".stacks-caminhos")!);
+painel.querySelector(".stacks-topo")!.after(painel.querySelector(".stacks-caminhos")!);
 escolha.hidden = false;
 escolha.addEventListener("click", (e) => {
   const botao = (e.target as Element).closest<HTMLButtonElement>("[data-carreira]");
@@ -42,3 +52,13 @@ function abrirFicha() {
 }
 addEventListener("hashchange", abrirFicha);
 abrirFicha();
+
+// A pilha de papel vem depois de a página responder. Sem WebGL, ficam os nomes das camadas, que já levam a cada uma.
+const montar = () => import("./pilha").then(({ montarPilha }) => montarPilha(caixaPilha, folhas, (id) => {
+  painel.querySelector<HTMLElement>(`[data-peca="${id}"] :is(a, button)`)?.click();
+})).then((p) => {
+  pilha = p;
+  acender(new URLSearchParams(location.search).get("caminho") ?? "");
+}).catch(() => caixaPilha.setAttribute("data-simples", ""));
+if ("requestIdleCallback" in window) requestIdleCallback(montar, { timeout: 1200 });
+else setTimeout(montar, 200);
