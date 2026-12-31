@@ -52,9 +52,9 @@
     @media (max-width: 1100px) { .batida { gap: 130px; min-height: 560px; } }
     @media (max-width: 760px) {
       .entrada { --chao: 460px; }
-      .batida { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; min-height: 690px; padding: 40px 18px 40px 66px; }
+      .batida { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; min-height: max(590px, 92svh); padding: 30px 18px 30px 66px; }
       .batida:nth-child(odd) .batida-texto { order: 0; }
-      .batida-cena { width: min(272px, 100%); justify-self: auto; }
+      .batida-cena { width: min(262px, 100%); justify-self: auto; }
       .batida h2 { font-size: 29px; }
       .batida p, .batida dd { font-size: 17px; }
       .batida dl { gap: 12px; margin-top: 16px; }
@@ -62,6 +62,11 @@
       .batida dt { font-size: 40px; }
       .batida-fim { min-height: 480px; }
     }
+  }
+  /* No celular, um deslize leva direto à cena seguinte. É o encaixe do próprio navegador: a rolagem continua livre. */
+  @media (pointer: coarse) and (max-width: 760px) {
+    html.js[data-visual="papel"][data-mov="sim"]:has(.apresenta) { scroll-snap-type: y proximity; }
+    [data-visual="papel"] .batida { scroll-snap-align: center; scroll-snap-stop: always; }
   }
 }
 
