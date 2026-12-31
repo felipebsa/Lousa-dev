@@ -21,45 +21,42 @@ const grau = Math.PI / 180;
 /** Chega de vez quando falta quase nada, para a cena poder descansar. */
 const perto = (v: number, alvo: number) => (Math.abs(v - alvo) < 0.004 ? alvo : v);
 
-/** Herói: o livro (sessão) e o bilhete (token). A capa abre pela lombada e o papel verga. */
+/** Herói: o livro (sessão) e o bilhete (token), guardado atrás dele desde o começo. A capa abre pela lombada e o papel verga. */
 export async function livro(): Promise<Cena & { abrir: (sim: boolean) => void }> {
   const [tm, tc, tb] = await Promise.all(["miolo", "capa", "bilhete"].map((n) => textura(n)));
   const grupo = new Group();
   const [L, A] = [292, 369];
   const miolo = folha(tm, L, A);
   const capa = folha(tc, L, A, { colunas: 18, verso: "#7a5838" });
-  const bilhete = folha(tb, 300, 181, { colunas: 18, linhas: 1, verso: "#a9835a" });
+  const bilhete = folha(tb, 300, 181, { colunas: 18, verso: "#a9835a" });
   const lombada = new Group();
   lombada.position.set(-L / 2 + 24, 0, 5);
   lombada.add(capa);
   const corpo = new Group();
+  corpo.position.z = 18;
   corpo.add(miolo, lombada);
-  grupo.add(corpo, bilhete);
+  // O livro e o bilhete se levantam juntos: ninguém chega depois, nem por cima.
+  const conjunto = new Group();
+  conjunto.add(corpo, bilhete);
+  grupo.add(conjunto);
   let quer = false;
   let aberta = 0;
-  let desliza = 0;
-  let chegou = NaN;
   let antes = 0;
   return {
     grupo,
     abrir: (sim) => (quer = sim),
     pose(t, passo) {
-      const pulou = t - antes > 1;
-      if (t < antes) [chegou, aberta, desliza] = [NaN, 0, 0];
+      if (t < antes) aberta = 0;
       antes = t;
-      const deitado = 1 - mola(t - 0.1);
-      corpo.rotation.x = -78 * grau * deitado;
-      corpo.position.z = Math.abs(deitado) * 60;
+      // Levanta do chão pela base, como a página de um livro pop-up.
+      const tomba = 84 * grau * (1 - mola(t - 0.1));
+      conjunto.rotation.x = -tomba;
+      conjunto.position.set(0, (A / 2) * (Math.cos(tomba) - 1), -(A / 2) * Math.sin(tomba));
       treme(corpo, 0, passo, 0, 0, 3 * grau);
-      // Um de cada vez: o bilhete levanta, a capa abre por baixo dele, e ele só pousa com ela fechada.
-      const livre = Number.isNaN(chegou) || desliza > 0.93;
-      aberta = perto(aberta + ((quer && livre ? 1 : 0) - aberta) * 0.32, quer && livre ? 1 : 0);
+      aberta = perto(aberta + ((quer ? 1 : 0) - aberta) * 0.32, quer ? 1 : 0);
       const mostra = entre(0.7, 1.3, t) * (1 - entre(1.8, 2.5, t));
-      const fora = quer || aberta > 0.06 ? 1 : 0;
-      desliza = perto(desliza + (fora - desliza) * 0.42, fora);
-      if (Number.isNaN(chegou) && t > 2.5 && aberta < 0.06) chegou = pulou ? 0 : t;
       const vento = brisa(t, 6);
-      const giro = (3 + vento * 5 + Math.max(mostra * 50, aberta * 42)) * grau;
+      const giro = (3 + vento * 5 + Math.max(mostra, aberta) * 50) * grau;
       const k = 0.0009 + 0.0022 * mostra * Math.sin(t * 5) * 0.5 + 0.0009 * vento + aberta * 0.0005;
       deformar(capa, (x, y) => {
         const u = Math.max(0, x + L / 2 - 24);
@@ -67,12 +64,11 @@ export async function livro(): Promise<Cena & { abrir: (sim: boolean) => void }>
         const lombo = Math.min(0, x + L / 2 - 24);
         return [lombo + r * Math.cos(giro) - z * Math.sin(giro), y, r * Math.sin(giro) + z * Math.cos(giro)];
       }, `${giro} ${k}`);
-      const vem = Number.isNaN(chegou) ? 1 : 1 - mola(t - chegou);
-      bilhete.visible = vem < 1;
-      treme(bilhete, 3, passo, 98 + vem * 330 - desliza * 40, -52 + vem * 90 - desliza * 40, (-7 - vem * 40) * grau);
-      bilhete.position.z = 88 + Math.abs(vem) * 90 + desliza * 165;
-      const pega = 0.0022 + 0.0016 * brisa(t, 9) + Math.abs(vem) * 0.006;
-      deformar(bilhete, (x, y) => { const [r, z] = arco(x + 150, pega); return [r - 150, y + z * 0.06, z]; }, `${pega}`);
+      treme(bilhete, 3, passo, 150, -52, -7 * grau);
+      bilhete.position.z = 4;
+      // Só a ponta que sobra para fora do livro verga; o resto fica rente, preso atrás dele.
+      const pega = 0.0016 + 0.0024 * brisa(t, 9);
+      deformar(bilhete, (x, y) => { const [r, z] = arco(Math.max(0, x - 20), pega); return [Math.min(x, 20) + r, y, z]; }, `${pega}`);
     },
   };
 }
