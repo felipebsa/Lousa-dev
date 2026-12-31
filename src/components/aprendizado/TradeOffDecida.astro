@@ -10,7 +10,7 @@ const t = ui[lang].tradeOff;
 const NOTAS = ["melhor", "serve", "evite"] as const;
 const ICONES = { melhor: "M4 12l5 5L20 6", serve: "M5 9h14M5 15h14", evite: "M6 6l12 12M18 6L6 18" };
 ---
-<section class="to-decida" aria-labelledby="decida" data-decida data-aviso={t.escolhaAntes} data-sua={t.suaEscolha}>
+<section class="to-decida" aria-labelledby="decida" data-decida data-explica-conceitos={dados.conceitos.join(" ")} data-aviso={t.escolhaAntes} data-sua={t.suaEscolha}>
   <h2 class="to-secao" id="decida">{t.decida}</h2>
   <p class="to-dica">{t.decidaResumo}</p>
   {dados.situacoes.map((s, i) => (

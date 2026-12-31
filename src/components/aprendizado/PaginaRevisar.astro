@@ -1,17 +1,20 @@
 ---
 /** Revisão: uma pergunta por vez no cartão de papel, na ordem de scripts/aprendizado/revisao.ts. */
 import Aprendizado from "../../layouts/Aprendizado.astro";
+import Explicacao from "./Explicacao.astro";
 import CopiaProgresso from "./CopiaProgresso.astro";
 import { ui, type Lang } from "../../i18n/aprendizado";
-import { rotas, par } from "../../lib/aprendizado/rotas";
+import { guardados } from "../../i18n/explicacao";
+import { raiz, rotas, par } from "../../lib/aprendizado/rotas";
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const r = t.revisao;
-const textos = { ...r, certo: t.certo, errado: t.errado, conferir: t.conferir, escolha: t.escolha, resposta: t.respostaCurta };
+const g = guardados[lang];
+const textos = { ...r, guardou: g.titulo, tirar: g.tirar, trechosCopiada: g.copiada, trechosNaoCopiou: g.naoCopiou, certo: t.certo, errado: t.errado, conferir: t.conferir, escolha: t.escolha, resposta: t.respostaCurta };
 ---
 <Aprendizado titulo={r.titulo} descricao={r.resumo} lang={lang} enderecos={par(rotas.revisar)}>
-  <div class="revisao com-solo" data-revisao data-dados={`${rotas.revisar(lang)}.json`} data-lang={t.htmlLang} data-textos={JSON.stringify(textos)} data-decisoes={rotas.tradeOffs(lang)}>
+  <div class="revisao com-solo" data-revisao data-dados={`${rotas.revisar(lang)}.json`} data-explicacoes={`${raiz(lang)}/explicacoes.json`} data-lang={t.htmlLang} data-textos={JSON.stringify(textos)} data-decisoes={rotas.tradeOffs(lang)}>
     <h1 class="so-leitor">{r.titulo}</h1>
     <div class="revisao-mesa">
       <div class="cartao">
@@ -24,14 +27,32 @@ const textos = { ...r, certo: t.certo, errado: t.errado, conferir: t.conferir, e
         </div>
       </div>
       <aside class="revisao-depois-desta" aria-labelledby="depois-titulo" hidden>
-        <h2 class="rotulo" id="depois-titulo">{r.depois}</h2>
-        <ul></ul>
+        <div data-proximas>
+          <h2 class="rotulo" id="depois-titulo">{r.depois}</h2>
+          <ul></ul>
+        </div>
+        <div class="guardados" hidden>
+          <h2 class="rotulo" tabindex="-1">{g.titulo}</h2>
+          <ul></ul>
+        </div>
       </aside>
     </div>
     <p class="revisao-guardado">{r.guardado}</p>
+    <section class="copia trechos" data-trechos aria-labelledby="trechos-titulo" hidden>
+      <h2 id="trechos-titulo">{g.trechos}</h2>
+      <p>{g.trechosTexto}</p>
+      <ul tabindex="0" aria-labelledby="trechos-titulo"></ul>
+      <div class="copia-botoes">
+        <button type="button" class="botao" data-copiar-trechos>{g.copiar}</button>
+        <button type="button" class="trechos-limpar" data-limpar-trechos>{g.limpar}</button>
+      </div>
+      <p class="copia-recado" role="status"></p>
+    </section>
     <CopiaProgresso lang={lang} />
   </div>
+  <Explicacao lang={lang} />
   <script>
     import "../../scripts/aprendizado/revisar";
+    import "../../scripts/aprendizado/guardados";
   </script>
 </Aprendizado>

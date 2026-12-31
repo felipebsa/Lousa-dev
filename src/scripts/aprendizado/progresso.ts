@@ -14,6 +14,8 @@ export interface Registro {
   atualizado: number;
 }
 
+const MAXIMO_TRECHOS = 200;
+
 type Armazem = Pick<Storage, "getItem" | "setItem">;
 
 export const CHAVE = "aprendizado:progresso:v1";
@@ -22,6 +24,15 @@ export const CHAVE_LISTA = "aprendizado:lista:v1";
 export const CHAVE_RESPOSTAS = "aprendizado:respostas:v1";
 export const CHAVE_SIMULADOS = "aprendizado:simulados:v1";
 export const CHAVE_VISITA = "aprendizado:visita:v1";
+export const CHAVE_GUARDADOS = "aprendizado:guardados:v1";
+export const CHAVE_TRECHOS = "aprendizado:sem-explicacao:v1";
+
+/** Um trecho que a pessoa selecionou e o site não soube explicar: mostra que nota escrever primeiro. */
+export interface Trecho {
+  trecho: string;
+  pagina: string;
+  quando: number;
+}
 
 /** A última aula em que a pessoa ficou lendo. */
 export interface Visita {
@@ -114,6 +125,15 @@ export function criarProgresso(obterArmazem: () => Armazem, agora: () => number 
     const l = obter(CHAVE_LISTA);
     return Array.isArray(l) ? l.filter((x): x is string => typeof x === "string") : [];
   };
+  /** Microaulas salvas para depois, como "conceito:lock". */
+  const guardados = (): string[] => {
+    const g = obter(CHAVE_GUARDADOS);
+    return Array.isArray(g) ? g.filter((x): x is string => typeof x === "string") : [];
+  };
+  const trechos = (): Trecho[] => {
+    const t = obter(CHAVE_TRECHOS);
+    return Array.isArray(t) ? t.filter((x): x is Trecho => typeof x?.trecho === "string" && typeof x.pagina === "string" && typeof x.quando === "number") : [];
+  };
   const respostas = (): Record<string, string> => {
     const r = obter(CHAVE_RESPOSTAS);
     return r && typeof r === "object" && !Array.isArray(r) ? (r as Record<string, string>) : {};
@@ -158,6 +178,21 @@ export function criarProgresso(obterArmazem: () => Armazem, agora: () => number 
       guardar(CHAVE_LISTA, tem ? atual.filter((x) => x !== id) : [...atual, id]);
       return !tem;
     },
+    guardados,
+    /** Guarda ou tira uma microaula de Revisar. Devolve se ficou guardada. */
+    alternarGuardado(chave: string) {
+      const atual = guardados();
+      const tem = atual.includes(chave);
+      guardar(CHAVE_GUARDADOS, tem ? atual.filter((x) => x !== chave) : [...atual, chave]);
+      return !tem;
+    },
+    trechos,
+    /** O mais novo primeiro. Repetido na mesma página só muda de lugar. */
+    anotarTrecho(trecho: string, pagina: string) {
+      const outros = trechos().filter((t) => t.trecho !== trecho || t.pagina !== pagina);
+      guardar(CHAVE_TRECHOS, [{ trecho, pagina, quando: agora() }, ...outros].slice(0, MAXIMO_TRECHOS));
+    },
+    limparTrechos: () => guardar(CHAVE_TRECHOS, []),
     visita(): Visita | undefined {
       const v = obter(CHAVE_VISITA) as Visita | null | undefined;
       return typeof v?.aula === "string" && typeof v.quando === "number" ? v : undefined;
