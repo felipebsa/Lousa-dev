@@ -73,3 +73,10 @@ O site se chama **Lousa Dev**. O visual é o mesmo em todas as páginas: papel r
 ## Mapa da trilha
 
 No fim de cada trilha, um pedaço por conceito. Aceso continua sendo só o que a pessoa estudou. O escolhido ganha contorno, os ligados a ele ficam nítidos e os outros recuam. Fio cheio é o que vem antes; fio pontilhado é o que ele abre. As ligações saem de `prerequisitos` nos dados do conceito, e um teste recusa conceito solto ou ligação que dá volta.
+
+### Cena de papel: ritmo, camadas e custo
+
+- O tremor e a brisa ficam em `src/scripts/aprendizado/papel/ritmo.ts`. Uma peça se mexe por vez e, no resto do tempo, tudo descansa. Cada peça de uma cena usa uma vaga diferente, de 0 a 7.
+- Papel não atravessa papel. `tests/papel.test.ts` percorre as poses de cada cena, com o ponteiro abrindo e fechando o livro, e aponta onde duas peças se cortam.
+- Passe uma `chave` para `deformar`: a folha só é refeita quando ela muda. O palco só desenha quando algo mudou.
+- Se a rolagem não acompanha, a cena perde nitidez antes de perder fluidez.

@@ -5,7 +5,6 @@
  */
 import { Code } from "astro:components";
 import Aprendizado from "../../../layouts/Aprendizado.astro";
-import AvisoIA from "../AvisoIA.astro";
 import { ui, type Lang } from "../../../i18n/aprendizado";
 import { caminhos } from "../../../lib/aprendizado/caminhos/todos.ts";
 import { comCodigo } from "../../../lib/aprendizado/algoritmos/textos.ts";
@@ -149,7 +148,6 @@ const linguagem = (arquivo: string) => (arquivo.endsWith(".py") ? "python" : arq
     <footer class="ct-fim fim">
       <h2>{t.fontes}</h2>
       <ul>{fontes.map((f) => <li><a href={f.url}>{f.nome}</a> ({t.lidoEm})</li>)}</ul>
-      <AvisoIA lang={lang} />
     </footer>
   </div>
 </Aprendizado>
