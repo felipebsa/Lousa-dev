@@ -1,0 +1,52 @@
+---
+/** Apresentação do site: a raiz desce com a rolagem e cada camada de papel mostra um passo do estudo. */
+import { ui, type Lang } from "../../i18n/aprendizado";
+interface Props { lang: Lang; decisao: string }
+const { lang, decisao } = Astro.props;
+const t = ui[lang].inicio;
+const fala = "fill:none;stroke-linecap:round;stroke-linejoin:round";
+---
+<section class="descida" aria-labelledby="percurso-titulo" data-percurso>
+  <svg width="0" height="0" class="descida-giz" aria-hidden="true">
+    {[3, 11, 27].map((semente, i) => (
+      <filter id={`traco-${i}`} x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed={semente} result="onda" />
+        <feDisplacementMap in="SourceGraphic" in2="onda" scale="5" result="traco" />
+        <feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="8" />
+        <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.4 2.8" />
+        <feComposite in="traco" operator="in" />
+      </filter>
+    ))}
+  </svg>
+  <h2 id="percurso-titulo">{t.percurso}</h2>
+  <ol>
+    {t.passos.map((frase, i) => (
+      <li class="degrau" data-passo>
+        <div class="degrau-desenho" aria-hidden="true">
+          <div class={`cena-${i + 1}`}>
+            {i === 0 && <><img src="/papel/contrato-a.webp" alt="" width="300" height="367" loading="lazy" /><img src="/papel/contrato-b.webp" alt="" width="300" height="367" loading="lazy" /></>}
+            {i === 1 && <><img src="/papel/consulta.webp" alt="" width="300" height="188" loading="lazy" /><img src="/papel/consulta.webp" alt="" width="300" height="188" loading="lazy" />
+              <svg class="giz" viewBox="0 0 380 300" style={fala}><path pathLength="1" d="M300 158C236 118 92 128 66 186C44 240 128 272 214 264C306 256 356 216 320 176C304 158 270 146 232 142" /></svg></>}
+            {i === 2 && <><img src="/papel/imovel.webp" alt="" width="600" height="600" loading="lazy" /><img src="/papel/pedido-a.webp" alt="" width="360" height="171" loading="lazy" /><img src="/papel/pedido-b.webp" alt="" width="360" height="171" loading="lazy" /><img src="/papel/trava.webp" alt="" width="190" height="222" loading="lazy" /></>}
+            {i === 3 && <><img src="/papel/folha.webp" alt="" width="760" height="820" loading="lazy" /><img src="/papel/lista.webp" alt="" width="460" height="613" loading="lazy" />
+              <svg class="giz tinta" viewBox="0 0 380 300" style={fala}><path pathLength="1" d="M232 96H338" /><path pathLength="1" d="M232 124H326" /><path pathLength="1" d="M232 152H340" /><path pathLength="1" d="M232 180H296" /></svg>
+              <svg class="giz seta" viewBox="0 0 380 300" style={fala}><path pathLength="1" d="M118 34C150 -14 226 -16 262 30" /><path pathLength="1" d="M242 20L264 34L272 8" /></svg></>}
+            {i === 4 && <><img src="/papel/folha-oliva.webp" alt="" width="760" height="684" loading="lazy" />
+              <svg class="giz" viewBox="0 0 380 300" style={fala}><path pathLength="1" d="M72 92C82 62 96 62 92 92C98 72 112 74 110 92C120 60 134 66 126 92C142 72 150 78 148 92H166M190 92C196 66 214 66 210 92C222 72 232 78 228 92C244 56 256 68 246 92H300" /><path pathLength="1" d="M72 150C84 122 98 126 92 150C108 128 118 134 114 150H140M160 150C170 118 186 122 178 150C194 130 206 134 200 150C216 126 226 134 222 150H262" /><path pathLength="1" d="M72 208C82 180 96 182 92 208C104 188 116 190 112 208C126 176 140 184 132 208H188" /></svg></>}
+            {i === 5 && <><img src="/papel/livro.webp" alt="" width="600" height="723" loading="lazy" />
+              <svg class="giz seta" viewBox="0 0 380 300" style={fala}><path pathLength="1" d="M262 36C346 82 350 214 258 262C166 306 48 250 48 150C48 84 90 36 144 22" /><path pathLength="1" d="M116 8L148 21L130 50" /></svg></>}
+          </div>
+        </div>
+        <div class="degrau-frase"><p>{frase}</p>{i === t.passos.length - 1 && <a class="botao" href={decisao}>{t.abrir}</a>}</div>
+      </li>
+    ))}
+  </ol>
+</section>
+<div class="raiz-longa" data-raiz-longa aria-hidden="true" hidden>
+  <div class="raiz-corte"><svg></svg></div>
+  <svg class="raiz-ponta" viewBox="-20 0 40 90" width="40" height="90"><path d="M-20 0L-14 22L-9 46L-3 68L2 90L5 64L11 42L15 20L20 0Z" /></svg>
+</div>
+<script>
+  import { ligarPercurso } from "../../scripts/aprendizado/percurso";
+  ligarPercurso();
+</script>

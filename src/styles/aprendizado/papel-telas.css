@@ -7,7 +7,6 @@
     .com-solo { --chao: 402px; position: relative; overflow: clip; }
     .com-solo::before { content: ""; position: absolute; inset: var(--chao) 0 0; background: url("/papel/terra-b.webp") 50% 118px / max(100%, 1500px) 700px no-repeat, linear-gradient(transparent 600px, #464424 600px), url("/papel/terra-a.webp") 50% 0 / max(100%, 1500px) 700px no-repeat; }
     .com-solo > * { position: relative; z-index: 2; }
-    @keyframes sobe { from { opacity: 0; transform: translateY(26px); } }
     :is(.ini-palco, .cons-palco) > * { position: absolute; max-width: none; height: auto; animation: sobe .6s cubic-bezier(.2, .8, .2, 1) backwards; }
 
     /* Início */
@@ -23,6 +22,11 @@
     .i-livro { left: 120px; top: 86px; width: 286px; rotate: -3deg; }
     .ini-palco .i-bilhete { left: 300px; top: 240px; width: 290px; rotate: 7deg; animation-delay: .12s; }
     .ini-palco .i-raiz { left: 24px; top: 432px; width: 470px; clip-path: ellipse(80% 74% at 50% 0); animation-delay: .2s; }
+    /* A raiz aparece, o livro e o bilhete chegam e ficam tremendo de leve, como papel segurado na mão. */
+    .ini-palco .i-raiz { animation: raiz-cresce 1.6s .3s cubic-bezier(.3, .6, .2, 1) backwards; }
+    .ini-palco .i-livro { animation: cai .8s cubic-bezier(.3, 1.2, .5, 1) backwards, treme 2.6s .8s ease-in-out infinite; }
+    .ini-palco .i-bilhete { animation: chega 1s .35s cubic-bezier(.3, 1.1, .5, 1) backwards, treme 2.1s 1.35s ease-in-out infinite reverse; }
+
     .ini .continuar { position: absolute; left: max(48px, calc(50% - 552px)); bottom: 30px; width: min(470px, 44%); color: var(--claro); }
     .continuar .rotulo { color: #fbe6b8; }
 
@@ -40,6 +44,17 @@
     .cons-palco .c-2 { left: -75px; top: 346px; rotate: -2deg; animation-delay: .22s; }
     .cons-palco .c-3 { left: 105px; top: 334px; rotate: 4deg; animation-delay: .28s; }
     .cons-palco .c-4 { left: 280px; top: 310px; rotate: -3deg; animation-delay: .34s; }
+    /* As consultas saem da lista, uma de cada vez: é o N+1 acontecendo. */
+    .cons-palco .c-consulta { animation: consulta .7s cubic-bezier(.3, .8, .3, 1) backwards; }
+    .cons-palco .c-0 { --de: 355px; animation-delay: .5s; }
+    .cons-palco .c-1 { --de: 180px; animation-delay: .8s; }
+    .cons-palco .c-2 { --de: 0px; animation-delay: 1.1s; }
+    .cons-palco .c-3 { --de: -180px; animation-delay: 1.4s; }
+    .cons-palco .c-4 { --de: -355px; animation-delay: 1.7s; }
+    [data-lado="com"] .c-1 { transition-delay: .15s; }
+    [data-lado="com"] .c-2 { transition-delay: .3s; }
+    [data-lado="com"] .c-3 { transition-delay: .45s; }
+    [data-lado="com"] .c-4 { transition-delay: .6s; }
     [data-lado="sem"] :is(.c-0, .c-1, .c-3, .c-4) { opacity: 0; rotate: 0deg; }
     [data-lado="sem"] .c-0 { translate: 355px 36px; }
     [data-lado="sem"] .c-1 { translate: 180px 12px; }
@@ -65,6 +80,9 @@
     .cartao > img { position: absolute; inset: -3%; width: 106%; height: 106%; max-width: none; animation: sobe .5s backwards; }
     .cartao > img:first-child { rotate: 3.4deg; translate: 10px 6px; }
     .cartao > img:nth-child(2) { rotate: -3deg; translate: -8px 8px; }
+    /* A cada pergunta, as folhas de baixo se ajeitam. Alternar o nome recomeça a animação. */
+    .cartao[data-vez="0"] > img { animation: ajeita-a .7s cubic-bezier(.3, 1.2, .5, 1) backwards; }
+    .cartao[data-vez="1"] > img { animation: ajeita-b .7s cubic-bezier(.3, 1.2, .5, 1) backwards; }
     .cartao-texto { position: relative; min-height: 330px; padding: clamp(1.4rem, 5vw, 3rem); border: 3px solid #fffaf0; border-radius: 3px; background: #fbf5e4 url("/papel/papel.webp") 0 0 / 420px; box-shadow: 3px 5px 12px rgb(41 30 10 / .32); }
     .revisao .quiz { margin: 0; }
     .revisao-assunto { margin-bottom: 1rem; color: var(--ink-muted); font-size: 15px; }
@@ -134,3 +152,20 @@
   }
   html:not(.js)[data-visual="papel"] .cons-troca { display: none; }
 }
+
+/* Fora do seletor: @keyframes aninhado é ignorado pelo navegador, sem aviso. */
+@keyframes sobe { from { opacity: 0; transform: translateY(26px); } }
+@keyframes cai { from { opacity: 0; translate: 0 -90px; rotate: -12deg; } }
+@keyframes chega { from { opacity: 0; translate: 180px -60px; rotate: 32deg; } }
+@keyframes treme {
+  0%, 100% { transform: none; }
+  14% { transform: translate(1.5px, -1px) rotate(.9deg); }
+  29% { transform: translate(-1px, 1.5px) rotate(-.7deg); }
+  43% { transform: translate(1px, 1px) rotate(.6deg); }
+  58% { transform: translate(-1.5px, -1px) rotate(-1deg); }
+  72% { transform: translate(1px, -1.5px) rotate(.5deg); }
+  86% { transform: translate(-1px, 1px) rotate(-.6deg); }
+}
+@keyframes consulta { from { opacity: 0; translate: var(--de) -170px; rotate: 0deg; scale: .7; } }
+@keyframes ajeita-a { from { rotate: 0deg; translate: 0 0; } }
+@keyframes ajeita-b { from { rotate: 0deg; translate: 0 0; } }

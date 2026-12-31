@@ -1,0 +1,101 @@
+/* A abertura em giz e a raiz que desce com a rolagem, no Início. */
+@layer components {
+  [data-visual="papel"] {
+    .lousa-abre { display: none; }
+    &[data-abertura] .lousa-abre, .lousa-abre[data-saindo] { display: grid; place-items: center; position: fixed; inset: 0; z-index: 40; background: radial-gradient(60% 40% at 30% 62%, #fbf5e414, transparent), radial-gradient(50% 30% at 72% 30%, #fbf5e40f, transparent), #3b3a20; color: #fbf0cf; }
+    .lousa-abre svg { width: min(340px, 66vw); height: auto; }
+    .lousa-abre path { stroke-dasharray: 1 2; animation: escreve .3s cubic-bezier(.45, .1, .4, 1) backwards; }
+    .lousa-abre[data-saindo] { translate: 0 -104%; transition: translate .6s cubic-bezier(.6, 0, .8, .4); box-shadow: 0 6px 18px rgb(41 30 10 / .5); pointer-events: none; }
+    /* O livro, o bilhete e a raiz esperam a lousa sair. */
+    &[data-abertura] :is(.ini-palco > *, .raiz-longa) { animation-play-state: paused; }
+
+    .entrada { position: relative; overflow: clip; }
+    .descida { position: relative; background: #464424; color: var(--claro); }
+    .descida-giz { position: absolute; }
+    .descida h2 { position: relative; z-index: 3; margin: 0; padding: 90px max(48px, calc(50% - 552px)) 110px; font-size: clamp(29px, 3.4vw, 44px); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; }
+    .descida ol { list-style: none; margin: 0; padding: 0; }
+    .degrau { --camada: #3b3a1d; --borda: #dcb06c; position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 200px; align-items: center; min-height: 470px; padding: 40px max(48px, calc(50% - 552px)); }
+    .degrau:nth-child(2) { --camada: #573a22; --borda: #efe3bd; }
+    .degrau:nth-child(3) { --camada: #45301d; --borda: #c98d4c; }
+    .degrau:nth-child(4) { --camada: #4b4a27; --borda: #efe3bd; }
+    .degrau:nth-child(5) { --camada: #38371c; --borda: #dcb06c; }
+    .degrau:nth-child(6) { --camada: #252414; --borda: #c98d4c; }
+    /* Cada camada é um papel rasgado: a borda clara e, um pouco abaixo, a folha. */
+    .degrau::before, .degrau::after { content: ""; position: absolute; inset: -26px 0 0; z-index: 0; background: var(--borda); mask: url("/papel/terra-b.webp") 50% 0 / max(100%, 1500px) 200px no-repeat, linear-gradient(#000, #000) 0 100% / 100% calc(100% - 190px) no-repeat; }
+    .degrau::after { top: -20px; background: var(--camada) url("/papel/papel.webp") 0 0 / 420px; background-blend-mode: multiply; mask-image: url("/papel/terra-a.webp"), linear-gradient(#000, #000); }
+    .degrau:nth-child(even)::before { mask-image: url("/papel/terra-a.webp"), linear-gradient(#000, #000); }
+    .degrau:nth-child(even)::after { mask-image: url("/papel/terra-b.webp"), linear-gradient(#000, #000); }
+    .degrau > * { position: relative; z-index: 3; }
+    .degrau:nth-child(odd) .degrau-desenho { order: 2; }
+    .degrau-frase p { max-width: 13em; margin: 0; font: 500 clamp(27px, 2.8vw, 38px)/1.14 var(--titulo); letter-spacing: -.03em; text-wrap: balance; }
+    .degrau-frase .botao { margin-top: 22px; min-height: 50px; padding: 0 22px; border-color: transparent; background: var(--claro); color: var(--ink); font-size: 17px; }
+
+    /* O tronco e os galhos */
+    .raiz-longa { position: absolute; inset: 0; z-index: 2; pointer-events: none; fill: #f3edcb; animation: aparece .1s 1.8s backwards; }
+    .raiz-longa .sombra { fill: rgb(20 15 5 / .38); translate: 3px 5px; }
+    .raiz-corte { position: absolute; left: 0; right: 0; overflow: hidden; will-change: transform; }
+    .raiz-corte svg { display: block; will-change: transform; }
+    .raiz-ponta { position: absolute; left: -20px; top: 0; transform-origin: 50% 0; will-change: transform; }
+    .raiz-galho { position: absolute; transition: clip-path .8s cubic-bezier(.3, .6, .2, 1); clip-path: inset(0); }
+
+    /* As cenas: 380 x 300, com as peças no lugar final. */
+    .degrau-desenho { justify-self: center; width: 380px; height: 300px; }
+    .degrau-desenho > div { position: relative; width: 380px; height: 300px; }
+    .degrau-desenho :is(img, svg) { position: absolute; max-width: none; height: auto; transition: translate .8s cubic-bezier(.3, 1.1, .4, 1), rotate .8s cubic-bezier(.3, 1.1, .4, 1), opacity .4s; }
+    .degrau-desenho .giz { inset: 0; width: 380px; height: 300px; overflow: visible; stroke: #fbf0cf; stroke-width: 6; filter: url(#traco-0); }
+    .giz path { stroke-dasharray: 1 2; transition: stroke-dashoffset .9s .5s cubic-bezier(.45, .1, .4, 1), opacity .01s .5s; }
+    .giz path:nth-child(2) { transition-delay: 1.2s; }
+    .giz path:nth-child(3) { transition-delay: 1.9s; }
+    .giz path:nth-child(4) { transition-delay: 2.4s; }
+    .cena-1 img { width: 168px; }
+    .cena-1 img:first-of-type { left: 34px; top: 42px; rotate: -6deg; --vem: -70px -60px; --gira: -22deg; }
+    .cena-1 img:last-of-type { left: 186px; top: 52px; rotate: 5deg; --vem: 80px -50px; --gira: 24deg; transition-delay: .15s; }
+    .cena-2 img { width: 206px; }
+    .cena-2 img:first-of-type { left: 60px; top: 12px; rotate: -3deg; --vem: -90px 0; --gira: -14deg; }
+    .cena-2 img:last-of-type { left: 94px; top: 136px; rotate: 2deg; --vem: 90px 0; --gira: 14deg; transition-delay: .15s; }
+    .cena-3 img:nth-of-type(1) { left: 92px; top: 6px; width: 258px; --vem: 0 50px; --gira: 0deg; }
+    .cena-3 img:nth-of-type(2) { left: -6px; top: 112px; width: 128px; rotate: -8deg; --vem: -120px -30px; --gira: -30deg; transition-delay: .35s; }
+    .cena-3 img:nth-of-type(3) { left: 0; top: 196px; width: 128px; rotate: 7deg; --vem: -120px 40px; --gira: 30deg; transition-delay: .55s; }
+    .cena-3 img:nth-of-type(4) { left: 180px; top: 190px; width: 82px; rotate: 3deg; --vem: 0 -90px; --gira: -16deg; transition-delay: 1s; }
+    .cena-4 img:nth-of-type(1) { left: 200px; top: 48px; width: 178px; rotate: 2deg; --vem: -150px 0; --gira: 0deg; transition-delay: .4s; }
+    .cena-4 img:nth-of-type(2) { left: 16px; top: 32px; width: 188px; rotate: -3deg; --vem: -40px 30px; --gira: -10deg; }
+    .degrau-desenho .tinta { stroke: #54341a; stroke-width: 5; rotate: 2deg; }
+    .cena-4 .tinta path { transition-duration: .4s, .01s; transition-delay: calc(1s + var(--i, 0) * .25s); }
+    .cena-4 .tinta path:nth-child(2) { --i: 1; }
+    .cena-4 .tinta path:nth-child(3) { --i: 2; }
+    .cena-4 .tinta path:nth-child(4) { --i: 3; }
+    .cena-5 img { left: 10px; top: 0; width: 344px; rotate: -2deg; --vem: 60px 40px; --gira: 8deg; }
+    .cena-6 img { left: 116px; top: 48px; width: 162px; rotate: 4deg; --vem: 0 -70px; --gira: -14deg; }
+
+    /* Antes de a raiz chegar. O texto fica sempre pronto. */
+    &.js[data-mov="sim"] {
+      .degrau:not([data-visto]) .degrau-desenho img { opacity: 0; translate: var(--vem); rotate: var(--gira); }
+      .degrau:not([data-visto]) .giz path { stroke-dashoffset: 1.02; opacity: 0; transition: none; }
+      .raiz-galho:not([data-visto])[data-lado="direita"] { clip-path: inset(0 100% 0 0); }
+      .raiz-galho:not([data-visto])[data-lado="esquerda"] { clip-path: inset(0 0 0 100%); }
+      /* Só o passo atual treme: as peças e o giz, nunca a frase. */
+      .degrau[data-agora] .degrau-desenho img { animation: treme 2.6s .8s ease-in-out infinite; }
+      .degrau[data-agora] .degrau-desenho img:nth-of-type(even) { animation-duration: 2.1s; animation-direction: reverse; }
+      .degrau[data-agora] .seta { animation: giz-treme .9s steps(1) infinite; }
+    }
+
+    @media (max-width: 1000px) { .degrau { gap: 110px; } .degrau-desenho { zoom: .8; } }
+    @media (max-width: 760px) {
+      .descida h2 { padding: 56px 18px 70px 74px; }
+      .degrau { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px; min-height: max(430px, 72svh); padding: 34px 18px 34px 74px; }
+      .degrau:nth-child(odd) .degrau-desenho { order: 0; }
+      .degrau-desenho { zoom: .7; justify-self: auto; }
+      .degrau-frase p { font-size: 27px; }
+    }
+  }
+  /* No celular, um deslize leva direto ao passo seguinte. É o encaixe do próprio navegador: a rolagem continua livre. */
+  @media (pointer: coarse) and (max-width: 760px) {
+    html.js[data-visual="papel"][data-mov="sim"]:has(.descida) { scroll-snap-type: y proximity; }
+    [data-visual="papel"] .degrau { scroll-snap-align: center; scroll-snap-stop: always; }
+  }
+}
+
+/* Fora do seletor: @keyframes aninhado é ignorado pelo navegador, sem aviso. */
+@keyframes escreve { from { stroke-dashoffset: 1.02; opacity: 0; } 1% { opacity: 1; } }
+@keyframes giz-treme { 0% { filter: url(#traco-0); } 33% { filter: url(#traco-1); } 66% { filter: url(#traco-2); } }
+@keyframes aparece { from { opacity: 0; } }

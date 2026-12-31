@@ -31,6 +31,7 @@
 @import "./video.css";
 @import "./papel.css";
 @import "./papel-telas.css";
+@import "./descida.css";
 
 @layer base {
   :root { color-scheme: light; --m: clamp(1rem, 1.7vw, 1.75rem); --mono: "JetBrains Mono Variable", ui-monospace, monospace; --titulo: "Familjen Grotesk Variable", system-ui, sans-serif; }
@@ -76,6 +77,9 @@
   .botao[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); }
 }
 
+/* Quem decide é data-mov, posto no <head>: a escolha da pessoa ou, sem ela, o que o sistema pede. */
+:root[data-mov="nao"] * { animation: none !important; transition: none !important; }
+:root[data-mov="nao"] *::before, :root[data-mov="nao"] *::after { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  :root:not([data-mov]) *, :root:not([data-mov]) *::before, :root:not([data-mov]) *::after { animation: none !important; transition: none !important; }
 }

@@ -1,4 +1,5 @@
 /** Liga uma peça à tela: controles, pergunta, código aceso, teclado e formulário. Não sabe qual é o algoritmo. */
+import { parado } from "../movimento";
 import type { Lang } from "../../../i18n/aprendizado";
 import { criarTocador, type Passo, type Peca, type Situacao, type Tocador } from "../../../lib/aprendizado/algoritmos/motor.ts";
 import { comCodigo, textos } from "../../../lib/aprendizado/algoritmos/textos.ts";
@@ -169,7 +170,7 @@ function ligarUma<E, Entrada>(raiz: HTMLElement, peca: Peca<E, Entrada>, montar:
     casos.forEach((x) => x.setAttribute("aria-pressed", "false"));
     carregar(r.entrada);
     // O desenho fica acima do formulário: sem isto, no celular, nada parece acontecer.
-    const suave = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const suave = !parado.matches;
     palco.scrollIntoView({ block: "nearest", behavior: suave ? "smooth" : "auto" });
   });
 

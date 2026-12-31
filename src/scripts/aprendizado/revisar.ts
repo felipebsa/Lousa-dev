@@ -52,6 +52,7 @@ function rodada(todas: PerguntaRevisao[]) {
 
   function mostrar() {
     const p = fila[i]!;
+    pagina.querySelector<HTMLElement>(".cartao")!.dataset.vez = String(i % 2);
     const primeira = !repetidas.has(p.chave);
     estado.textContent = preencher(textos.pergunta!, { i: i + 1, n: fila.length });
 

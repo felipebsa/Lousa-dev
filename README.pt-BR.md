@@ -10,7 +10,7 @@ O projeto está no começo.
 
 ![A mesma tela com a explicação de “trava” aberta ao lado.](docs/imagens/explicacao.png)
 
-![O Início: a decisão em destaque, com um livro e um bilhete de papel recortado sobre a terra e a raiz.](docs/imagens/inicio.png)
+![O Início: a logo se escreve em giz e, ao rolar, a raiz desce pelas camadas de papel, com um passo do estudo em cada uma.](docs/imagens/inicio.gif)
 
 ## Rodar no computador
 

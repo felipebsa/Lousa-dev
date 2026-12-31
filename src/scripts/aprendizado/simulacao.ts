@@ -1,5 +1,5 @@
 /** Troca o quadro à vista e leva cada peça do lugar antigo ao novo. */
-const calmo = matchMedia("(prefers-reduced-motion: reduce)");
+import { parado as calmo } from "./movimento";
 
 document.querySelectorAll<HTMLElement>("[data-sim]").forEach((figura) => {
   const botoes = [...figura.querySelectorAll<HTMLButtonElement>("[data-modo]")];
