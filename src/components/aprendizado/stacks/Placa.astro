@@ -1,6 +1,7 @@
 ---
-/** Logo de uma tecnologia numa placa clara, sem mudar a cor da marca. O nome vai ao lado, em texto. */
+/** Logo de uma tecnologia recortado em papel, sem mudar a cor da marca. O nome vai ao lado, em texto. */
 import { imagem } from "../../../lib/aprendizado/stacks";
 const { id, tamanho = 32, preguica = true } = Astro.props as { id: string; tamanho?: number; preguica?: boolean };
+const lado = tamanho * 1.5;
 ---
-<span class="placa" style={`--t:${tamanho}px`}><img src={imagem(id)} alt="" width={tamanho} height={tamanho} loading={preguica ? "lazy" : "eager"} decoding="async" /></span>
+<span class="placa" style={`--t:${tamanho}px`}><img src={imagem(id)} alt="" width={lado} height={lado} loading={preguica ? "lazy" : "eager"} decoding="async" /></span>

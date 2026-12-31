@@ -18,23 +18,41 @@ const t = uiStacks[lang];
 const { linguagens, tecnologias, caminhos, carreiras, pagina } = await stacks();
 /** Para o painel acender: em que passo cada peça entra, e quais são trocas. */
 const mapa = Object.fromEntries(caminhos.map((c) => [c.id, c.data.passos.map((p) => [p.itens, p.ou])]));
+/** Cada grupo é uma folha da pilha e, mais abaixo, a faixa da mesma cor. */
+const TONS = { linguagens: "#faf0d2", tela: "#625d33", servidor: "#cfa066", dados: "#5a3c24", ia: "#f7ebc8", apps: "#474525", "no-ar": "#cfa066", qualidade: "#74482a" } as const;
+const ESCUROS = new Set<string>(["tela", "dados", "apps", "qualidade"]);
+const pilha = [
+  { id: "linguagens", nome: t.linguagens[0]!, pecas: linguagens.map((l) => l.id) },
+  ...GRUPOS.map((g) => ({ id: g, nome: t.grupos[g][0]!, pecas: tecnologias.filter((x) => x.data.grupo === g).map((x) => x.id) })),
+].map((g) => ({ ...g, tom: TONS[g.id as keyof typeof TONS] }));
+const faixa = (id: keyof typeof TONS) => ({ style: `--tom:${TONS[id]}`, "data-escuro": ESCUROS.has(id) || undefined });
 ---
 <Aprendizado titulo={t.menu} descricao={t.resumo} lang={lang} enderecos={par(rotas.stacks)}>
   <div class="stacks" data-stacks={JSON.stringify(mapa)}>
-    <header class="stacks-topo">
-      <h1 class="titulo-pagina">{t.titulo}</h1>
-      <p class="resumo">{t.resumo}</p>
-    </header>
+    <div class="stacks-topo">
+      <header>
+        <h1 class="titulo-pagina">{t.titulo}</h1>
+        <p class="resumo">{t.resumo}</p>
+      </header>
 
-    <div class="stacks-escolha" role="group" aria-label={t.acender} hidden>
-      <span aria-hidden="true">{t.acender}</span>
-      <div>
-        {carreiras.map((c) => <button type="button" class="botao" aria-pressed="false" data-carreira={c.id}>{c.data.nome[lang]}</button>)}
-        <button type="button" class="botao" aria-pressed="true" data-carreira="">{t.tudo}</button>
+      <div class="stacks-escolha" role="group" aria-label={t.acender} hidden>
+        <span aria-hidden="true">{t.acender}</span>
+        <div>
+          {carreiras.map((c) => <button type="button" class="botao" aria-pressed="false" data-carreira={c.id}>{c.data.nome[lang]}</button>)}
+          <button type="button" class="botao" aria-pressed="true" data-carreira="">{t.tudo}</button>
+        </div>
+      </div>
+
+      <div class="pilha" data-pilha={JSON.stringify(pilha.map(({ id, tom, pecas }) => ({ id, tom, pecas })))}>
+        <canvas aria-hidden="true"></canvas>
+        <nav aria-label={t.camadas}>
+          <ol>{pilha.map((g, i) => <li style={`--i:${i}`}><a href={`#g-${g.id}`} data-folha={g.id}>{g.nome}</a></li>)}</ol>
+        </nav>
       </div>
     </div>
 
-    <section class="camada camada-linguagens" aria-labelledby="g-linguagens">
+    <section class="camada" aria-labelledby="g-linguagens" {...faixa("linguagens")}>
+      <i class="camada-papel" aria-hidden="true"></i>
       <div class="camada-nome"><h2 id="g-linguagens">{t.linguagens[0]}</h2><p>{t.linguagens[1]}</p><p><a href={rotas.compararLinguagens(lang)}>{t.compararChamada}</a></p></div>
       <ul class="mural">
         {linguagens.map((l) => <li data-peca={l.id}><a href={rotas.linguagem(lang, l.id)}><Placa id={l.id} tamanho={64} preguica={false} /><strong translate="no">{l.data.nome}</strong></a></li>)}
@@ -42,7 +60,8 @@ const mapa = Object.fromEntries(caminhos.map((c) => [c.id, c.data.passos.map((p)
     </section>
 
     {GRUPOS.map((g) => (
-      <section class="camada" aria-labelledby={`g-${g}`}>
+      <section class="camada" aria-labelledby={`g-${g}`} {...faixa(g)}>
+        <i class="camada-papel" aria-hidden="true"></i>
         <div class="camada-nome"><h2 id={`g-${g}`}>{t.grupos[g][0]}</h2><p>{t.grupos[g][1]}</p></div>
         <ul class="mural">
           {tecnologias.filter((x) => x.data.grupo === g).map((x) => (
@@ -79,7 +98,10 @@ const mapa = Object.fromEntries(caminhos.map((c) => [c.id, c.data.passos.map((p)
         <p><a class="botao" href={x.data.url}>{t.oficial}</a></p>
       </div>
     ))}
-    <p class="nota-stack">{t.logos} <a href="https://devicon.dev">Devicon</a>.</p>
+    <div class="camada camada-fim" style="--tom:#fffbea">
+      <i class="camada-papel" aria-hidden="true"></i>
+      <p class="nota-stack">{t.logos} <a href="https://devicon.dev">Devicon</a>.</p>
+    </div>
   </div>
 </Aprendizado>
 <script>

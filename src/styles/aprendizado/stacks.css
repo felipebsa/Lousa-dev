@@ -6,11 +6,34 @@
   .stacks code { font: 500 .88em var(--mono); font-variant-ligatures: none; }
   .stacks .nota-stack { max-width: 90ch; margin-top: 1.5rem; font-size: .9rem; line-height: 1.5; color: var(--ink-muted); }
 
-  /* A placa é clara: o logo fica com a cor da marca e sempre dá para ver. */
-  .placa { flex: none; display: grid; place-items: center; width: calc(var(--t) * 1.5); height: calc(var(--t) * 1.5); border-radius: 22%; background: #fff; }
-  .placa img { width: var(--t); height: var(--t); object-fit: contain; }
+  /* O logo é um recorte de papel: contorno claro e a cor da marca sem mudar. */
+  .placa { flex: none; display: block; width: calc(var(--t) * 1.5); height: calc(var(--t) * 1.5); }
+  .placa img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(1px 2px 1.5px rgb(41 30 10 / .42)); }
 
-  .stacks-topo .titulo-pagina { max-width: 16ch; font-size: clamp(2.6rem, 6.4vw, 5.5rem); }
+  /* O topo: a pilha de papel ao lado do título. Ela é o mapa da página, e a cor de cada folha é a da faixa. */
+  .stacks-topo { display: grid; gap: 0 3rem; }
+  .stacks-topo .titulo-pagina { max-width: 12ch; font-size: clamp(2.6rem, 5.2vw, 4.9rem); }
+  .pilha { position: relative; height: 26rem; margin: 1.5rem calc(-1 * var(--m)) 0; }
+  .pilha canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; touch-action: pan-y; }
+  .pilha[data-viva] canvas { opacity: 1; }
+  .pilha ol { list-style: none; margin: 0; padding: 0; }
+  .pilha li { position: absolute; right: var(--m); top: var(--y, calc(6% + var(--i) * 11%)); translate: 0 -50%; width: 7.4rem; }
+  .pilha a { display: flex; align-items: center; min-height: 2.75rem; font-weight: 500; line-height: 1.1; text-decoration: none; }
+  .pilha a::before { content: ""; flex: none; width: 1rem; margin-right: .5rem; border-top: 2px solid var(--border-strong); }
+  .pilha a:is(:hover, :focus-visible) { text-decoration: underline; text-decoration-color: var(--focus); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .pilha a[data-fora] { color: var(--ink-muted); font-weight: 400; }
+  .pilha a[data-fora]::before { visibility: hidden; }
+  .pilha:is([data-simples], html:not(.js) *) { height: auto; margin-inline: 0; }
+  .pilha:is([data-simples], html:not(.js) *) canvas { display: none; }
+  .pilha:is([data-simples], html:not(.js) *) ol { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .pilha:is([data-simples], html:not(.js) *) li { position: static; width: auto; translate: 0; }
+  @media (min-width: 640px) and (max-width: 1023px) { .pilha { max-width: 36rem; margin-inline: auto; } }
+  @media (max-width: 1023px) { .pilha li { width: 7.9rem; font-size: .95rem; white-space: nowrap; } }
+  @media (min-width: 1024px) {
+    .stacks-topo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto 1fr; }
+    .pilha { grid-column: 2; grid-row: 1 / 3; height: 39rem; margin: -1.5rem 0 0; }
+    .pilha li { right: 0; width: 9.5rem; }
+  }
 
   .stacks-escolha { display: grid; gap: .75rem; margin-top: 2.5rem; }
   .stacks-escolha[hidden], .stacks-caminho[hidden] { display: none; }
@@ -22,26 +45,31 @@
     .stacks-escolha .botao { flex: none; scroll-snap-align: center; }
   }
 
-  /* O caminho aceso: passos ligados por uma linha. */
-  .stacks-caminho { margin-top: 1.5rem; padding: 1.5rem; background: var(--surface-sunken); }
-  @media (min-width: 900px) { .stacks-caminho { padding: 2rem; } }
-  .js .stacks-caminho { animation: abrir-caminho .5s var(--porta); }
-  @keyframes abrir-caminho { from { opacity: 0; transform: translateY(10px); } }
+  /* O caminho aceso: uma tira de papel dobrada em sanfona, um passo por dobra. */
+  .stacks-caminho { margin: 1.5rem 0 3.5rem; }
   .stacks-caminho-topo { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.5rem; }
   .stacks-caminho h2 { font-size: 1.9rem; line-height: 1.1; letter-spacing: -.035em; font-weight: 600; }
   .stacks-caminho-topo p { color: var(--ink-muted); }
-  .passos { counter-reset: passo; display: grid; gap: 1.75rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
-  .passos > li { position: relative; counter-increment: passo; min-width: 0; padding-left: 3.25rem; }
-  .passos > li::before { content: counter(passo); position: absolute; z-index: 1; left: 0; top: 0; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--primary); color: var(--on-primary); font: 600 .95rem var(--titulo); }
-  .passos > li:not(:last-child)::after { content: ""; position: absolute; left: calc(1.05rem - 1px); top: 2.1rem; bottom: -1.75rem; width: 2px; background: var(--primary); }
+  .passos:is(.stacks-caminho *, .passos-carreira *) { counter-reset: passo; display: grid; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  .passos:is(.stacks-caminho *, .passos-carreira *) > li { position: relative; z-index: 0; counter-increment: passo; min-width: 0; padding: 1.5rem 1.25rem 1.5rem 4.25rem; }
+  .passos:is(.stacks-caminho *, .passos-carreira *) > li::before { content: counter(passo); position: absolute; left: 1.1rem; top: 1.45rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 47% 53% 45% 55% / 54% 46% 55% 45%; background: var(--amber); color: var(--on-amber); font: 700 1rem var(--titulo); }
+  /* Cada dobra pega a luz de um lado e faz sombra do outro. */
+  .passos:is(.stacks-caminho *, .passos-carreira *) > li::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(var(--dobra, 90deg), rgb(84 52 26 / .2), rgb(84 52 26 / 0) 32%, rgb(255 250 235 / .5) 92%), #fbf5e4 url("/papel/papel.webp") 0 0 / 420px; box-shadow: 0 7px 9px -3px rgb(41 30 10 / .34); }
   .passos > li > h3 { margin-top: 0; min-height: 2.1rem; display: flex; align-items: center; margin-bottom: .6rem; font-size: 1.1rem; line-height: 1.2; font-weight: 600; }
   .passos-ou { margin-top: .8rem; }
   .passos-ou > span { display: block; margin-bottom: .3rem; font-size: .9rem; color: var(--ink-muted); }
   .passos-ou .pecas { font-size: .9rem; }
+  .js .stacks-caminho .passos > li { animation: desdobra .34s steps(4, end) calc(var(--v, 0) * 60ms) backwards; transform-origin: 50% 0; }
+  .passos > li:nth-child(2) { --v: 1; } .passos > li:nth-child(3) { --v: 2; } .passos > li:nth-child(4) { --v: 3; } .passos > li:nth-child(5) { --v: 4; } .passos > li:nth-child(6) { --v: 5; } .passos > li:nth-child(n + 7) { --v: 6; }
+  @media (max-width: 999px) { .passos > li { --dobra: 180deg; --de: rotateX(-84deg); } }
   @media (min-width: 1000px) {
-    .passos { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.25rem; }
-    .passos > li { padding: 3rem 0 0; }
-    .passos > li:not(:last-child)::after { left: 2.1rem; right: -1.25rem; top: calc(1.05rem - 1px); bottom: auto; width: auto; height: 2px; }
+    .passos:is(.stacks-caminho *, .passos-carreira *) { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    .passos:is(.stacks-caminho *, .passos-carreira *) > li { padding: 4.4rem 1.1rem 1.75rem; }
+    .passos > li { --de: rotateY(84deg); }
+    .js .stacks-caminho .passos > li { transform-origin: 0 50%; }
+    .passos > li:nth-child(odd)::after { transform: skewY(1.4deg); }
+    .passos > li:nth-child(even) { --dobra: -90deg; }
+    .passos > li:nth-child(even)::after { transform: skewY(-1.4deg); }
   }
 
   .pecas { display: flex; flex-wrap: wrap; gap: .5rem .9rem; list-style: none; margin: 0; padding: 0; }
@@ -49,27 +77,44 @@
   .peca:hover span:last-child { color: var(--primary); text-decoration: underline; }
   .pecas .peca-texto { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; color: var(--ink-muted); }
 
-  /* As camadas do painel. */
-  .camada { display: grid; gap: 1.25rem 3rem; padding: 2.5rem 0; border-top: 1px solid var(--border); }
-  .camada-linguagens { margin-top: 2.5rem; }
-  .camada-nome h2 { font-size: 1.7rem; line-height: 1.1; letter-spacing: -.03em; font-weight: 600; }
+  /* As camadas do painel: folhas rasgadas, uma por cima da outra, na cor da folha da pilha. */
+  .camada { position: relative; display: grid; gap: 1.25rem 3rem; padding: 3.75rem 0 5rem; margin-bottom: -2.5rem; scroll-margin-top: 1rem; }
+  .stacks-topo ~ .camada { z-index: 1; }
+  .camada-papel { position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); filter: drop-shadow(0 -3px 5px rgb(41 30 10 / .3)); pointer-events: none; }
+  .camada-papel::before, .camada-papel::after { content: ""; position: absolute; inset: 0; background: var(--tom) url("/papel/papel.webp") 0 0 / 420px; background-blend-mode: multiply; mask: url("/papel/rasgo.webp") var(--rasgo, 0) 0 / 1600px 44px repeat-x, linear-gradient(#000 0 0) 0 43px / 100% calc(100% - 43px) no-repeat; }
+  .camada-papel::before { inset: -6px 0 0; --tom: #fff6dc; mask-position: calc(var(--rasgo, 0px) + 9px) 0, 0 43px; }
+  .camada:nth-of-type(even) { --rasgo: -730px; }
+  .camada:nth-of-type(3n) { --rasgo: -260px; }
+  .camada[data-escuro] { --ink: #fbf5e4; --ink-muted: #ecdfbd; --primary: #fbf0cf; --focus: #f0c987; color: var(--ink); }
+  .camada:not([data-escuro]) { --ink-muted: #3b341f; }
+  /* A última folha é a do rodapé e passa por baixo da terra dele. */
+  .stacks .camada-fim { display: block; margin: 0; padding: 3.5rem 0 0; }
+  .camada-fim .camada-papel { bottom: -12rem; }
+  .camada-fim .nota-stack { margin: 0; }
+  .stacks:has(.camada-fim) { padding-bottom: 0; }
+  .camada-nome h2 { font-size: 1.9rem; line-height: 1.1; letter-spacing: -.03em; font-weight: 500; }
   .camada-nome p { max-width: 34ch; margin-top: .5rem; line-height: 1.5; color: var(--ink-muted); }
   @media (min-width: 1000px) { .camada { grid-template-columns: 14rem minmax(0, 1fr); } }
-  .mural { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); gap: 1.5rem .5rem; list-style: none; margin: 0; padding: 0; }
+  .mural { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr)); gap: 1.5rem .5rem; list-style: none; margin: 0; padding: 0; }
   @media (min-width: 768px) { .mural { grid-template-columns: repeat(auto-fill, minmax(7.6rem, 1fr)); gap: 1.75rem 1rem; } }
-  .mural > li { position: relative; scroll-margin-top: 2rem; transition: opacity .3s; }
-  .mural :is(a, button) { display: grid; justify-items: center; align-content: start; gap: .7rem; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; text-decoration: none; cursor: pointer; }
-  .mural .placa { transition: transform .16s; }
-  .mural :is(a, button):hover .placa { transform: translateY(-4px); }
-  .mural :is(a, button):active .placa { transform: scale(.97); }
-  .mural strong { font-size: 1rem; line-height: 1.25; font-weight: 600; }
-  .mural :is(a, button):hover strong { color: var(--primary); }
+  .mural > li { position: relative; scroll-margin-top: 2rem; }
+  .mural :is(a, button) { display: grid; justify-items: center; align-content: start; gap: .6rem; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; text-decoration: none; cursor: pointer; }
+  .mural strong { font-size: 1rem; line-height: 1.25; font-weight: 500; }
 
-  [data-aceso] .mural > li[data-papel=""] { opacity: .28; }
-  [data-aceso] .mural > li[data-papel=""]:is(:hover, :focus-within) { opacity: 1; }
-  .mural [data-papel="passo"] .placa { box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--primary); }
-  .mural [data-papel="troca"] .placa { outline: 2px dashed var(--primary); outline-offset: 4px; }
-  .mural [data-passo]::before { content: attr(data-passo); position: absolute; z-index: 1; left: calc(50% + 1.6rem); top: -.8rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 3px solid var(--bg); border-radius: 50%; background: var(--primary); color: var(--on-primary); font: 600 .9rem var(--titulo); }
+  /* O recorte está preso por baixo: descola quando a pessoa chega perto e deita quando fica fora do caminho. */
+  .mural .placa { transform-origin: 50% 96%; transform: perspective(420px) rotate(var(--torto, 0deg)); transition: transform .22s steps(3, end); }
+  .mural .placa img { transition: filter .22s steps(3, end), opacity .22s; }
+  .mural > li:nth-child(3n + 1) { --torto: -2.5deg; }
+  .mural > li:nth-child(4n + 2) { --torto: 2deg; }
+  .mural > li:nth-child(5n + 3) { --torto: -1.2deg; }
+  .mural :is(a, button):is(:hover, :focus-visible) .placa { transform: perspective(420px) rotateX(-24deg) rotateY(9deg) rotate(var(--torto, 0deg)); }
+  .mural :is(a, button):is(:hover, :focus-visible) img { filter: drop-shadow(5px 12px 5px rgb(41 30 10 / .38)); }
+  .mural :is(a, button):hover strong { text-decoration: underline; text-decoration-color: var(--focus); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  [data-aceso] .mural > li[data-papel=""] :is(a, button):not(:hover, :focus-visible) .placa { transform: perspective(420px) rotateX(66deg); }
+  [data-aceso] .mural > li[data-papel=""] :is(a, button):not(:hover, :focus-visible) img { opacity: .6; filter: none; }
+  [data-aceso] .mural > li[data-papel=""] strong { font-weight: 400; color: var(--ink-muted); }
+  .mural [data-papel="troca"] .placa { outline: 2px dashed currentColor; outline-offset: 2px; border-radius: 8px; }
+  .mural [data-passo]::before { content: attr(data-passo); position: absolute; z-index: 1; left: calc(50% + 1.5rem); top: -.7rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 47% 53% 45% 55% / 54% 46% 55% 45%; background: var(--amber); color: var(--on-amber); box-shadow: 1px 2px 3px rgb(41 30 10 / .4); font: 700 .95rem var(--titulo); }
 
   /* Em outras páginas: abertura, trilha e carreira. */
   .inicio-stacks-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.5rem; font: 500 1.35rem/1.35 var(--titulo); letter-spacing: -.015em; }
@@ -83,9 +128,10 @@
   .passos-carreira { margin: 1.5rem 0; }
 
   /* A ficha de cada ferramenta. */
-  .ficha-stack { width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: 1.75rem; border: 0; border-radius: 4px; background: var(--surface); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
-  .ficha-stack::backdrop { background: rgb(20 24 12 / .72); }
-  .ficha-stack:popover-open { animation: abrir-caminho .2s ease-out; }
+  .ficha-stack { width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: 1.75rem; border: 4px solid #fffaf0; border-radius: 3px; background: var(--claro) url("/papel/papel.webp") 0 0 / 420px; color: var(--ink); box-shadow: 6px 14px 30px rgb(20 14 4 / .5); overflow: auto; overscroll-behavior: contain; }
+  .ficha-stack::backdrop { background: rgb(37 30 14 / .62); }
+  .ficha-stack:popover-open { --de: rotateX(-62deg); animation: desdobra .26s steps(4, end); transform-origin: 50% 0; }
+  .ficha-topo .placa { rotate: -4deg; }
   .ficha-topo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; }
   .ficha-topo h2 { font-size: 1.9rem; line-height: 1.1; letter-spacing: -.03em; font-weight: 600; }
   .ficha-topo .botao-topo { align-self: start; }
@@ -176,3 +222,6 @@
   .tarefas h2 a { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none; }
   .tarefas h2 a:hover { color: var(--primary); }
 }
+
+@keyframes desdobra { from { transform: perspective(900px) var(--de); } }
+@keyframes abrir-caminho { from { opacity: 0; transform: translateY(10px); } }
