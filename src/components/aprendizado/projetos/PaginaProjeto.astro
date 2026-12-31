@@ -16,7 +16,7 @@ const { conceitos } = await conteudo();
 // Conceito citado que ainda não foi escrito não vira link quebrado.
 const ligados = d.conceitos.flatMap((c) => conceitos.filter((x) => x.id === c));
 ---
-<Aprendizado titulo={d.titulo[lang]} descricao={d.resumo[lang]} lang={lang} enderecos={par((l) => rotas.projeto(l, id))}>
+<Aprendizado titulo={d.titulo[lang]} descricao={d.resumo[lang]} lang={lang} enderecos={par((l) => rotas.projeto(l, id))} indexar={d.revisao.revisado_por_felipe}>
   <div class="estudo">
     <article class="leitura">
       <div data-pagefind-body data-pagefind-filter="tipo:projeto" data-pagefind-meta="tipo[data-tipo]" data-tipo="projeto">

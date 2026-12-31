@@ -13,6 +13,7 @@ interface Props {
   lang: Lang;
   /** Endereço desta página em cada idioma. */
   enderecos: Record<Lang, string>;
+  /** Falso deixa a página fora dos buscadores, sem nada visível. Página de conteúdo passa `revisado_por_felipe`. */
   indexar?: boolean;
 }
 const { titulo, descricao, lang, enderecos, indexar = true } = Astro.props;

@@ -22,7 +22,7 @@ const { conceitos, perguntas } = await conteudo();
 const ligados = conceitos.filter((c) => d.conceitos.includes(c.id));
 const sequencias = perguntas.filter((p) => p.data.sistema === d.nome);
 ---
-<Aprendizado titulo={`${d.nome}: ${d.pergunta[lang]}`} descricao={d.resposta[lang]} lang={lang} enderecos={par((l) => rotas.sistema(l, id))}>
+<Aprendizado titulo={`${d.nome}: ${d.pergunta[lang]}`} descricao={d.resposta[lang]} lang={lang} enderecos={par((l) => rotas.sistema(l, id))} indexar={d.revisao.revisado_por_felipe}>
   <div class="estudo">
     <article class="leitura">
       <div data-pagefind-body data-pagefind-filter="tipo:sistema" data-pagefind-meta="tipo[data-tipo], trilha[data-trilha]" data-tipo="sistema" data-trilha={d.nome}>
