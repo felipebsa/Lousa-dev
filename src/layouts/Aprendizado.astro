@@ -50,7 +50,14 @@ const alternativas = Astro.site && indexar
     <link rel="apple-touch-icon" href="/icone-180.png" />
     <link rel="preload" href="/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Antes de a página aparecer: o que só funciona com JavaScript se mostra sem piscar. -->
-    <script is:inline>document.documentElement.classList.add("js");</script>
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      (function () {
+        var mov;
+        try { mov = localStorage.getItem("movimento"); } catch (e) {}
+        document.documentElement.dataset.mov = mov || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "nao" : "sim");
+      })();
+    </script>
   </head>
   <body>
     <i class="luz" aria-hidden="true"></i>
@@ -88,15 +95,22 @@ const alternativas = Astro.site && indexar
         <Marca tipo="dev" />
         <nav aria-label={secoes}><ul>{grupos.map((g) => <li><a href={g.href}>{g.nome}</a></li>)}</ul></nav>
         <p>{t.lema}</p>
+        <button type="button" class="rodape-movimento" data-movimento data-ligar={t.movimento.ligar} data-desligar={t.movimento.desligar} hidden></button>
         <a href="https://felipebsa.com.br"><img src="/favicon.png" alt="" width="44" height="44" loading="lazy" />{t.assinatura}</a>
       </div>
     </footer>
+    <aside class="recado-movimento" data-recado-movimento aria-label={t.movimento.titulo} hidden>
+      <p>{t.movimento.recado}</p>
+      <div><button type="button" class="botao botao-forte" data-ligar>{t.movimento.ligar}</button><button type="button" class="botao" data-manter>{t.movimento.manter}</button></div>
+    </aside>
     <Busca lang={lang} />
     <script>
       import "../scripts/aprendizado/menu-topo";
+      import { ligarMovimento } from "../scripts/aprendizado/movimento";
       import "../scripts/aprendizado/idioma";
       import "../scripts/aprendizado/progresso-tela";
       import "../scripts/aprendizado/tabelas";
+      ligarMovimento();
     </script>
   </body>
 </html>

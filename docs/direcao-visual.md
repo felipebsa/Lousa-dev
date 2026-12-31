@@ -11,14 +11,14 @@ O site se chama **Lousa Dev**. O visual é o mesmo em todas as páginas: papel r
 - **Luz:** um gradiente que multiplica as cores da primeira tela. As folhas de leitura e a explicação ficam acima dele, para o papel continuar claro.
 - **Letra:** Familjen Grotesk, de 400 a 700. Código continua em JetBrains Mono.
 - **Logo:** `components/aprendizado/Marca.astro`, sempre com textura de giz e de uma cor só. Traço grosso no topo; a versão com "dev" só de 80px de altura para cima.
-- **Movimento:** só os desenhos se movem (700 a 800ms; a raiz, 1,1s). O texto aparece pronto, nunca letra por letra. Com movimento reduzido, aparece o estado final.
+- **Movimento:** só os desenhos se movem (700 a 800ms). Peça parada pode tremer de leve, devagar; texto nunca. O texto aparece pronto, nunca letra por letra. Quem decide é `data-mov` no `<html>`: a escolha da pessoa no rodapé ou, sem ela, o que o sistema pede. Parado, aparece o estado final. `@keyframes` fica sempre fora de seletor: aninhado, o navegador ignora sem avisar (`tests/estilos.test.ts` confere).
 - **Peças:** o mesmo objeto quer dizer sempre a mesma coisa. Chave é pedido, casa é imóvel, cadeado é trava. No máximo cinco tipos por cena.
 - **Tela limpa:** um botão principal por tela, o essencial primeiro e o texto longo atrás de "Ler a explicação inteira".
 - **Explicação ao lado:** o termo marcado abre uma folha à direita, ou por baixo no celular. O texto principal não sai do lugar, e Esc fecha.
 
 ## Telas
 
-- **Início:** uma decisão em destaque, a busca e, para quem já estudou, onde parou. Nada mais. As trilhas e as stacks ficam em Estudar, e o sistema aberto em Explorar.
+- **Início:** uma decisão em destaque, a busca e, para quem já estudou, onde parou. Ao entrar, a logo se escreve em giz, uma vez por visita, e clique, tecla ou rolagem pula. Rolando, a raiz desce por seis camadas de papel e cada uma mostra um passo do estudo: no computador ela segue a rolagem; no toque, cada passo dispara o trecho inteiro e um deslize leva ao seguinte, com o encaixe do próprio navegador. As trilhas e as stacks ficam em Estudar, e o sistema aberto em Explorar.
 - **Menu:** no topo, abre uma folha com tudo que existe, nos quatro grupos de `src/lib/aprendizado/menu.ts`. Página nova entra ali.
 - **Decisão:** as opções primeiro, o texto longo atrás de um botão. Uma sequência tem cena própria.
 - **Conceito:** pergunta e resposta curta na luz, e o texto numa folha clara. O N+1 tem cena com dois lados para comparar; nele, o texto inteiro abre por um botão.

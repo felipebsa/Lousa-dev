@@ -138,6 +138,20 @@
     .p-trava { left: 384px; top: 176px; width: 92px; opacity: 0; translate: 0 -46px; scale: 1.2; }
     [data-passo="3"] .p-trava { opacity: 1; translate: 0 0; scale: 1; }
 
+    /* Enquanto espera o primeiro toque, as peças assentam e as chaves balançam de leve. */
+    .p-imovel { animation: sobe .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+    .p-raiz { animation: raiz-cresce 1.4s .5s cubic-bezier(.3, .6, .2, 1) backwards; }
+    :is([data-passo="0"], [data-passo="1"]) .p-pedido-a { animation: balanca 3.2s ease-in-out infinite alternate; }
+    :is([data-passo="0"], [data-passo="1"]) .p-pedido-b { animation: balanca 3.6s -1.2s ease-in-out infinite alternate-reverse; }
+
+    .to-recibo { transition: rotate .4s var(--porta), translate .4s var(--porta); }
+    .to-recibo:hover { rotate: 0deg; translate: 0 -4px; }
+
+    .rodape-movimento { min-height: 44px; color: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    .recado-movimento { position: fixed; right: 16px; bottom: 16px; z-index: 25; width: min(360px, 100% - 32px); padding: 16px 18px; border: 3px solid #fffaf0; border-radius: 3px; background: #fbf5e4 url("/papel/papel.webp") 0 0 / 420px; box-shadow: 3px 5px 12px rgb(41 30 10 / .32); font-size: 16px; line-height: 1.4; }
+    .recado-movimento[hidden], .rodape-movimento[hidden] { display: none; }
+    .recado-movimento div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
     .dec-pe { position: absolute; left: clamp(1.125rem, 3.75vw, 3rem); right: clamp(1.125rem, 3.75vw, 3rem); bottom: 26px; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
     .dec-abas { display: flex; gap: 14px; }
     .dec-abas button { min-width: 78px; min-height: 44px; border-top: 2px solid rgb(251 245 228 / .25); color: var(--claro); font-weight: 500; font-size: 15px; text-align: left; cursor: pointer; }
@@ -166,7 +180,6 @@
     .explica-menos { min-height: 44px; margin-top: 10px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
     .explica-fundo, [data-nivel="fundo"] .explica-mais { display: none; }
     [data-nivel="fundo"] .explica-fundo { display: block; animation: explica-abre .4s .08s backwards; }
-    @keyframes explica-abre { from { opacity: 0; transform: translateY(14px); } }
     .explica-fechar { position: absolute; right: 14px; top: 12px; z-index: 2; width: 44px; height: 44px; cursor: pointer; }
     .explica-fechar::before, .explica-fechar::after { content: ""; position: absolute; left: 14px; top: 21px; width: 16px; height: 2px; background: var(--brown); rotate: 45deg; }
     .explica-fechar::after { rotate: -45deg; }
@@ -200,7 +213,6 @@
       .dec-acoes { justify-items: stretch; }
       .dec-acoes :is(button, a) { flex: 1; padding: 0 8px; }
     }
-    @media (prefers-reduced-motion: reduce) { .p-contrato-b { transition: none; } }
   }
 
   /* Sem JavaScript: as quatro frases em lista, sem cena para avançar. */
@@ -210,3 +222,8 @@
     :is(.dec-palco, .dec-pe, .explica) { display: none; }
   }
 }
+
+/* Fora do seletor: @keyframes aninhado é ignorado pelo navegador, sem aviso. */
+@keyframes balanca { from { rotate: -3deg; } to { rotate: 3deg; } }
+@keyframes raiz-cresce { from { clip-path: ellipse(6% 0% at 50% 0); } }
+@keyframes explica-abre { from { opacity: 0; transform: translateY(14px); } }

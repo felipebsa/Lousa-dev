@@ -1,0 +1,59 @@
+---
+/**
+ * Abertura: a logo se escreve em giz enquanto a página termina de carregar, uma vez por visita.
+ * Clique, tecla ou rolagem pula. Sem JavaScript ou com os desenhos parados, não aparece.
+ * O giz já vem pronto na imagem e o traço só a revela: filtro de SVG a cada quadro pesaria no celular.
+ */
+/** Cada traço, quando começa e quanto dura, em segundos: a pessoa vê L, O, U, S, A e depois "dev". */
+const tracos: [string, number, number][] = [
+  ["M0 0V230H258", 0, 0.35],
+  ["M30 115V56Q30 34 52 34H64Q86 34 86 56V174Q86 196 64 196H52Q30 196 30 174V115", 0.3, 0.35],
+  ["M116 34V174Q116 196 138 196H150Q172 196 172 174V34", 0.6, 0.3],
+  ["M258 68V51Q258 34 238 34H222Q202 34 202 54V95Q202 115 222 115H238Q258 115 258 135V176Q258 196 238 196H222Q202 196 202 179V162", 0.85, 0.4],
+  ["M288 322V0", 1.35, 0.25],
+  ["M26 0H328Q344 0 344 16V322", 1.15, 0.35],
+  ["M288 115H344", 1.45, 0.12],
+  ["M58 230V322", 1.5, 0.12],
+  ["M136 280H114Q100 280 100 294V308Q100 322 114 322H136", 1.6, 0.2],
+  ["M136 254V322", 1.75, 0.12],
+  ["M155 301H178Q191 301 191 290.5Q191 280 178 280H168Q155 280 155 293V309Q155 322 168 322H188", 1.8, 0.25],
+  ["M210 280L228 322L246 280", 2.0, 0.18],
+];
+---
+<div class="lousa-abre" aria-hidden="true">
+  <svg viewBox="-20 -14 384 350" width="384" height="350">
+    <mask id="abre-traco" maskUnits="userSpaceOnUse" x="-20" y="-14" width="384" height="350">
+      <g fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+        {tracos.map(([d, comeca, dura]) => <path pathLength="1" d={d} style={`animation-delay:${comeca}s;animation-duration:${dura}s`} />)}
+      </g>
+    </mask>
+    <image href="/papel/lousa-giz.webp" x="-20" y="-14" width="384" height="350" mask="url(#abre-traco)" />
+  </svg>
+</div>
+<script is:inline>
+  (function () {
+    var raiz = document.documentElement;
+    if (raiz.dataset.mov === "nao") return;
+    try {
+      if (sessionStorage.getItem("abertura")) return;
+      sessionStorage.setItem("abertura", "1");
+    } catch (e) { return; }
+    raiz.dataset.abertura = "";
+    var tela = document.querySelector(".lousa-abre");
+    var gestos = ["pointerdown", "keydown", "wheel", "touchmove"];
+    var falta = 2;
+    function sair() {
+      if ("saindo" in tela.dataset) return;
+      tela.dataset.saindo = "";
+      delete raiz.dataset.abertura;
+      gestos.forEach(function (g) { removeEventListener(g, sair); });
+      setTimeout(function () { tela.remove(); }, 700);
+    }
+    function pronto() { if (--falta === 0) setTimeout(sair, 250); }
+    gestos.forEach(function (g) { addEventListener(g, sair, { passive: true }); });
+    // Sai quando a logo acaba de se escrever e a página carregou, sem passar de 5 segundos.
+    tela.querySelector("path:last-of-type").addEventListener("animationend", pronto);
+    addEventListener("load", pronto);
+    setTimeout(sair, 5000);
+  })();
+</script>

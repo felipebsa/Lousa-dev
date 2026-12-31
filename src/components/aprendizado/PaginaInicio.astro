@@ -1,7 +1,9 @@
 ---
-/** Abertura: uma decisão em destaque, a busca e, para quem já estudou, onde parou. O resto do site está no menu. */
+/** Início: uma decisão em destaque, a busca e onde a pessoa parou. Rolando, a raiz desce e apresenta o site. */
 import Aprendizado from "../../layouts/Aprendizado.astro";
 import Continuar from "./Continuar.astro";
+import Abertura from "./Abertura.astro";
+import Percurso from "./Percurso.astro";
 import { ui, type Lang } from "../../i18n/aprendizado";
 import { rotas, par } from "../../lib/aprendizado/rotas";
 import { tradeOffs } from "../../lib/aprendizado/trade-offs";
@@ -12,6 +14,8 @@ const t = ui[lang].inicio;
 const d = (await tradeOffs()).find((x) => x.id === "sessao-ou-jwt")!;
 ---
 <Aprendizado lang={lang} enderecos={par(rotas.inicio)}>
+  <Abertura />
+  <div class="entrada">
   <div class="ini com-solo">
     <button class="ini-busca" type="button" data-abrir-busca hidden aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.8-3.8" /></svg>
@@ -29,5 +33,7 @@ const d = (await tradeOffs()).find((x) => x.id === "sessao-ou-jwt")!;
       <img class="i-bilhete" src="/papel/bilhete.webp" alt={t.bilhete} width="600" height="363" />
     </div>
     <Continuar lang={lang} />
+  </div>
+  <Percurso lang={lang} decisao={rotas.tradeOff(lang, d.id)} />
   </div>
 </Aprendizado>

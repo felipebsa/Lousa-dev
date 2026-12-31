@@ -1,9 +1,10 @@
 /** Liga um caminho do sistema aberto: monta o pedido, anda pelas portas e guarda as respostas achadas. */
+import { parado } from "./movimento.ts";
 import { comCodigo } from "../../lib/aprendizado/algoritmos/textos.ts";
 import type { TextosCaminho } from "../../lib/aprendizado/caminhos/comum.ts";
 import { estadoDa, primeiro, type Caminho, type Resultado } from "../../lib/aprendizado/caminhos/tipos.ts";
 
-export const parado = matchMedia("(prefers-reduced-motion: reduce)");
+export { parado };
 
 interface Cena<P> {
   /** Milissegundos entre uma porta e outra. */

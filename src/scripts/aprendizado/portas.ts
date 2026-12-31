@@ -1,11 +1,11 @@
 /** Leva um pedido pelas portas (components/aprendizado/Portas.astro). O desenho do vidro fica em vidro.ts. */
+import { parado } from "./movimento";
 import { criarVidro } from "./vidro";
 
 document.querySelectorAll<HTMLElement>("[data-sistema]").forEach((raiz) => {
   const portas = [...raiz.querySelectorAll<HTMLElement>("[data-porta]")];
   const botoes = [...raiz.querySelectorAll<HTMLButtonElement>("[data-pedido]")];
   const aviso = raiz.querySelector<HTMLElement>("[data-aviso]")!;
-  const parado = matchMedia("(prefers-reduced-motion: reduce)");
   const vidro = criarVidro(raiz.querySelector("canvas")!, portas, parado.matches);
   let relogio = 0;
 

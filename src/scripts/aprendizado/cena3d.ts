@@ -2,11 +2,12 @@
  * Liga as cenas 3D. A biblioteca só é baixada quando a cena vai aparecer: sozinha no computador,
  * e só com um toque no celular, com pouca rede ou com movimento reduzido.
  */
+import { parado } from "./movimento";
 import type { Cena, Montar, Valores, Controle } from "./cenas/tipos";
 
 const cenas = import.meta.glob<{ default: Montar }>(["./cenas/*.ts", "!./cenas/tipos.ts", "!./cenas/comum.ts"]);
 
-const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calmo = parado.matches;
 const folgado = matchMedia("(min-width: 50rem) and (pointer: fine)").matches
   && !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 
