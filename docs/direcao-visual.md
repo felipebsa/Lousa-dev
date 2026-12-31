@@ -1,5 +1,23 @@
 # Direção visual
 
+O site se chama **Lousa Dev** e está mudando de visual, tela por tela. Já no visual novo: **Decisão** (os trade-offs e as sequências sobre um sistema real). Faltam Conceito, Início, Revisar e as listas, que seguem a parte antiga deste documento até mudarem.
+
+## Visual de papel (novo)
+
+**Ideia central:** a decisão fica na superfície e a raiz mostra o que está por baixo. Papel recortado sob uma luz âmbar.
+
+- Uma página entra no visual novo com `papel` no layout (`<Aprendizado papel>`). Tudo está em `src/styles/aprendizado/papel.css`, e as peças em `public/papel/`.
+- **Cores:** papel `#f2e6c4`, tinta `#292817`, oliva escuro `#3b3a20` (botão principal), marrom `#54341a` (rótulos), caramelo `#b8652a` (termo marcado e foco), âmbar `#eaa04e` (trecho aberto). Não há tema escuro.
+- **Luz:** um gradiente que multiplica as cores da primeira tela. As folhas de leitura e a explicação ficam acima dele, para o papel continuar claro.
+- **Letra:** Familjen Grotesk, de 400 a 700. Código continua em JetBrains Mono.
+- **Logo:** `components/aprendizado/Marca.astro`, sempre com textura de giz e de uma cor só. Traço grosso no topo; a versão com "dev" só de 80px de altura para cima.
+- **Movimento:** só os desenhos se movem (700 a 800ms; a raiz, 1,1s). O texto aparece pronto, nunca letra por letra. Com movimento reduzido, aparece o estado final.
+- **Peças:** o mesmo objeto quer dizer sempre a mesma coisa. Chave é pedido, casa é imóvel, cadeado é trava. No máximo cinco tipos por cena.
+- **Tela limpa:** um botão principal por tela, o essencial primeiro e o texto longo atrás de "Ler a explicação inteira".
+- **Explicação ao lado:** o termo marcado abre uma folha à direita, ou por baixo no celular. O texto principal não sai do lugar, e Esc fecha.
+
+# Visual antigo
+
 **Ideia central:** abra o sistema. Um pedido real atravessa as portas de um sistema de aluguel, e cada porta esconde um conceito. As portas são o vidro canelado do quadro "Estudo" da home do site: lá ele está fechado, aqui ele abre.
 
 Três propostas foram feitas e criticadas por outra conversa. Ficou a A na abertura; na tela de aula, a coluna da B e a escrita da C. Imagens, arquivos e crítica estão guardados na pasta do projeto, em `direcao-visual/`.
@@ -20,8 +38,7 @@ Vidro sobre algo que não abre é erro. Se o conteúdo já está à vista, não 
 
 ## Letras
 
-- **Sofia Sans Extra Condensed 800**, maiúscula: só o título da abertura e o nome das portas. É a letra da home do site e do nome Radicis.
-- **O nome Radicis** é um desenho pronto, `components/aprendizado/Marca.astro`: não escreva com outra letra nem corte as raízes. No topo vai sozinho; a assinatura "por Felipe BSA" fica no rodapé.
+- **Sofia Sans Extra Condensed 800**, maiúscula: só o título da abertura e o nome das portas. É a letra da home do site.
 - **Space Grotesk 600**: títulos e perguntas. Quanto maior, mais apertada, até -0,05em. Em 500, a resposta curta.
 - **Inter**: texto corrido, 17 a 18px, até 68 caracteres por linha.
 - **JetBrains Mono**: código e dados. Não use para dar cara técnica a um rótulo.

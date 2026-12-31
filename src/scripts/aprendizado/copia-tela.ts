@@ -19,7 +19,7 @@ bloco.querySelector("[data-baixar]")!.addEventListener("click", () => {
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([escrever(tudo, agora)], { type: "application/json" }));
     const dia = [agora.getFullYear(), agora.getMonth() + 1, agora.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
-    link.download = `radicis-${textos.nomeArquivo}-${dia}.json`;
+    link.download = `lousa-dev-${textos.nomeArquivo}-${dia}.json`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
     avisar(textos.baixou!.replace("{arquivo}", link.download));

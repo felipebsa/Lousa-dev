@@ -1,0 +1,71 @@
+---
+/**
+ * A decisão na superfície: quatro passos de papel (pedidos, palpite, sem trava, com trava).
+ * Só as peças se movem; o texto aparece pronto. Sem JavaScript, as quatro frases ficam em lista.
+ * "trava" abre a explicação ao lado, sem sair do lugar.
+ */
+import type { Lang } from "../../i18n/aprendizado";
+import { cenaContratos } from "../../i18n/cena-contratos";
+import { conteudo } from "../../lib/aprendizado/conteudo";
+import { rotas } from "../../lib/aprendizado/rotas";
+import { tradeOffs } from "../../lib/aprendizado/trade-offs";
+
+const { lang, titulo } = Astro.props as { lang: Lang; titulo: string };
+const t = cenaContratos[lang];
+const e = t.explica;
+const regra = (await tradeOffs()).find((x) => x.id === "onde-garantir-uma-regra")!;
+const conceito = (await conteudo()).conceitos.find((c) => c.id === "lock")!;
+const aulas = [
+  { href: rotas.tradeOff(lang, regra.id), nome: regra.data.pergunta[lang] },
+  { href: rotas.conceito(lang, conceito.id), nome: conceito.data.pergunta[lang] },
+];
+---
+<section class="dec" data-cena data-passo="0" aria-label={titulo}>
+  <h1 class="dec-titulo" data-pagefind-body data-pagefind-meta="title" set:html={titulo} />
+  <div class="dec-frases" aria-live="polite">
+    {t.frases.map((f, i) => (
+      <div data-em={i}>
+        <p class="dec-frase">{f.antes}{f.termo && <button type="button" class="termo" data-termo aria-expanded="false" aria-controls="explica-trava">{f.termo}</button>}{f.depois}</p>
+        <p>{f.apoio}</p>
+      </div>
+    ))}
+  </div>
+  <div class="dec-palco">
+    <img class="p-raiz" src="/papel/raiz.webp" alt="" width="820" height="820" />
+    <img class="p-imovel" src="/papel/imovel.webp" alt={t.imovel} width="600" height="600" />
+    <img class="p-pedido-a" src="/papel/pedido-a.webp" alt="" width="360" height="171" />
+    <div class="p-pedido-b"><img src="/papel/pedido-b.webp" alt="" width="360" height="171" /></div>
+    <img class="p-contrato-a" src="/papel/contrato-a.webp" alt="" width="300" height="367" />
+    <img class="p-contrato-b" src="/papel/contrato-b.webp" alt="" width="300" height="367" />
+    <img class="p-trava" src="/papel/trava.webp" alt="" width="190" height="222" />
+  </div>
+  <div class="dec-pe">
+    <div class="dec-abas" role="group" aria-label={t.navegacao}>
+      {t.passos.map((p, i) => <button type="button" data-ir={i} aria-current={i === 0 ? "step" : undefined}>{p}</button>)}
+    </div>
+    <div class="dec-acoes">
+      <div data-em="0"><button type="button" data-ir="1">{t.avancar}</button></div>
+      <div data-em="1" role="group" aria-label={t.palpite}><button type="button" data-ir="2">{t.um}</button><button type="button" data-ir="2">{t.dois}</button></div>
+      <div data-em="2"><button type="button" data-ir="3">{t.comTrava}</button></div>
+      <div data-em="3"><button type="button" class="quieto" data-ir="0">{t.deNovo}</button><a href="#perguntas">{t.perguntas}</a></div>
+    </div>
+  </div>
+  <aside class="explica" id="explica-trava" aria-label={e.rotulo} data-nivel="">
+    <img src="/papel/folha.webp" alt="" width="760" height="820" />
+    <button type="button" class="explica-fechar" data-fechar aria-label={e.fechar}></button>
+    <div class="explica-texto" tabindex="-1">
+      <h2>{e.titulo}</h2>
+      <p>{e.curta}</p>
+      <button type="button" class="botao botao-forte explica-mais" data-nivel-para="fundo">{e.aprofundar}</button>
+      <div class="explica-fundo">
+        {e.partes.map(([nome, texto]) => <><h3>{nome}</h3><p>{texto}</p></>)}
+        <h3>{e.microaulas}</h3>
+        <ul>{aulas.map((a) => <li><a href={a.href}>{a.nome}</a></li>)}</ul>
+        <button type="button" class="explica-menos" data-nivel-para="rapido">{e.menos}</button>
+      </div>
+    </div>
+  </aside>
+</section>
+<script>
+  import "../../scripts/aprendizado/cena-decisao";
+</script>

@@ -1,10 +1,14 @@
-# Radicis (concept-lab)
+# Lousa Dev
 
 [Português](README.pt-BR.md)
+
+![The decision screen: two keys reach a cut-paper townhouse at the same time. Without a lock, two contracts grow from its roots; with a lock, one.](docs/imagens/decisao.gif)
 
 A bilingual (English and Portuguese) platform for learning programming through concepts. It will cover architecture, back-end, front-end, design and AI, with hands-on practice in the browser.
 
 The project is at an early stage.
+
+![The same screen with the short explanation of “lock” open beside the scene.](docs/imagens/explicacao.png)
 
 ## Run it on your computer
 
