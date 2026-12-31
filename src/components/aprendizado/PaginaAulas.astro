@@ -1,0 +1,68 @@
+---
+/** Todas as aulas em quadradinhos de papel, uma faixa por trilha. Sai pronta do build; o script só filtra. */
+import Aprendizado from "../../layouts/Aprendizado.astro";
+import Recorte from "./Recorte.astro";
+import { ui, type Lang } from "../../i18n/aprendizado";
+import { uiAulas } from "../../i18n/aprendizado-aulas";
+import { conteudo } from "../../lib/aprendizado/conteudo";
+import { dadosComecar } from "../../lib/aprendizado/dadosComecar";
+import { rotas, par } from "../../lib/aprendizado/rotas";
+import { traduz } from "../../lib/aprendizado/traduz";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const a = uiAulas[lang];
+const { trilhas, aulas } = await conteudo();
+const TIPOS = [["aula", t.busca.aulas], ["conceito", t.busca.conceitos], ["pergunta", t.busca.perguntas], ["trade-off", t.tradeOff.titulo], ["algoritmo", a.algoritmos], ["sistema", t.sistemas.titulo], ["projeto", t.busca.projetos], ["", t.busca.tudo]] as const;
+const itens = (await dadosComecar(lang)).filter((i) => TIPOS.some(([v]) => v === i.tipo));
+const grupos = [
+  ...trilhas.map((x) => ({ id: x.id, nome: traduz(x.data, lang).nome, href: rotas.trilha(lang, x.id), itens: itens.filter((i) => i.grupo === x.id) })),
+  { id: "outros", nome: a.fora, href: undefined, itens: itens.filter((i) => !i.grupo) },
+].filter((g) => g.itens.length);
+const TONS = ["#faf0d2", "#625d33", "#cfa066", "#5a3c24"];
+/** Conceitos de cada item, para o canto virar quando já foi estudado. */
+const estuda = new Map([
+  ...aulas.map((x) => [rotas.aula(lang, x.id), x.data.conceitos.join(" ")] as const),
+  ...aulas.flatMap((x) => x.data.conceitos.map((c) => [rotas.conceito(lang, c), c] as const)),
+]);
+const total = itens.filter((i) => i.tipo === "aula").length;
+---
+<Aprendizado titulo={a.titulo} descricao={a.resumo} lang={lang} enderecos={par(rotas.aulas)}>
+  <div class="aulas" data-aulas data-um={a.um} data-varios={a.varios}>
+    <header class="aulas-topo">
+      <h1 class="titulo-pagina">{a.titulo}</h1>
+      <p class="resumo">{a.resumo}</p>
+      <form hidden>
+        <button class="ini-busca" type="button" data-abrir-busca hidden aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.8-3.8" /></svg>
+          {t.inicio.busca}
+          <kbd aria-hidden="true">/</kbd>
+        </button>
+        <fieldset class="chips">
+          <legend>{a.mostrar}</legend>
+          {TIPOS.map(([v, nome], i) => <label><input type="radio" name="tipo" value={v} checked={i === 0} /><span>{nome}</span></label>)}
+        </fieldset>
+        <label class="aulas-assunto"><span>{a.assunto}</span>
+          <select name="assunto"><option value="">{a.todos}</option>{grupos.map((g) => <option value={g.id}>{g.nome}</option>)}</select>
+        </label>
+      </form>
+      <p class="banco-contagem" role="status">{a.varios.replace("{n}", String(total))}</p>
+      <p class="aulas-nada" hidden>{a.nada} <button type="button" class="botao" data-limpar>{a.limpar}</button></p>
+    </header>
+    {grupos.map((g, i) => (
+      <section class="tira" data-assunto={g.id} aria-labelledby={`a-${g.id}`} style={`--tom:${TONS[i % 4]}`} data-escuro={i % 2 === 1 || undefined}>
+        <i class="tira-papel" aria-hidden="true"></i>
+        <h2 id={`a-${g.id}`}>{g.href ? <a href={g.href}>{g.nome}</a> : g.nome}</h2>
+        <ul class="recortes">
+          {g.itens.map((x) => (
+            <Recorte href={x.url} titulo={x.titulo} desenho={x.desenho} pe={t.comecar.tipos[x.tipo]} data-tipo={x.tipo} data-conceitos={estuda.get(x.url)} />
+          ))}
+        </ul>
+      </section>
+    ))}
+    <div class="tira tira-fim" style="--tom:#fffbea"><i class="tira-papel" aria-hidden="true"></i></div>
+  </div>
+</Aprendizado>
+<script>
+  import "../../scripts/aprendizado/aulas";
+</script>

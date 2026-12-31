@@ -5,7 +5,7 @@
   .botao-busca kbd { font: 500 .75rem var(--mono); color: var(--ink-muted); border: 1px solid var(--border); border-radius: 5px; padding: 0 .4rem; }
   @media (max-width: 639px) { .botao-busca span, .botao-busca kbd { position: absolute; left: -9999px; } }
 
-  .busca { width: min(40rem, calc(100% - 1.5rem)); max-height: min(44rem, calc(100svh - 1.5rem)); margin: 8svh auto auto; padding: 1.25rem; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+  .busca { width: min(66rem, calc(100% - 1.5rem)); max-height: calc(100svh - 1.5rem); margin: max(.75rem, 4svh) auto auto; padding: 1.25rem; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
   @media (max-width: 639px) { .busca { margin-top: .75rem; } }
   .busca::backdrop { background: rgb(10 13 5 / .72); }
   .busca-topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
@@ -21,13 +21,7 @@
   .busca fieldset input:checked + span { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
   .busca fieldset input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
   .busca-estado { margin: 1rem 0 .5rem; font-size: .9rem; line-height: 1.5; color: var(--ink-muted); }
-  .busca-lista { list-style: none; margin: 0; padding: 0; }
-  .busca-lista a { display: grid; gap: .15rem; padding: .75rem .8rem; border-top: 1px solid var(--border); border-radius: 8px; text-decoration: none; overflow-wrap: break-word; }
-  .busca-lista a:hover, .busca-lista a:focus-visible { background: var(--primary-soft); }
-  .busca-tipo { font: 500 .75rem var(--mono); color: var(--primary); }
-  .busca-lista b { font-family: var(--titulo); font-size: 1.1rem; font-weight: 650; line-height: 1.3; }
-  .busca-trecho { font-size: .9rem; line-height: 1.5; color: var(--ink-muted); }
-  .busca-trecho mark { background: none; color: var(--ink); font-weight: 650; text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: .2em; }
+  .busca-lista mark { background: none; color: var(--ink); font-weight: 650; text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: .2em; }
   .busca-trilhas[hidden] { display: none; }
-  .busca-trilhas { margin-top: .5rem; }
+  .busca-aulas, .busca-trilhas { margin: 1.25rem .5rem 0 0; }
 }

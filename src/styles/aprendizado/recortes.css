@@ -1,0 +1,106 @@
+/*
+ * Quadradinhos e faixas de papel, usados em Stacks, Estudar, nas listas, em Todas as aulas e na busca.
+ * O papel do quadradinho é um pedaço atrás do texto: o corte e a dobra mexem nele, e o texto fica parado.
+ */
+@property --dobra { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+@layer components {
+  [data-visual="papel"] {
+    /* Faixa: folha rasgada de fora a fora, por cima da anterior. */
+    .tira { position: relative; z-index: 1; padding: 3.75rem 0 5rem; margin-bottom: -2.5rem; scroll-margin-top: 1rem; }
+    .tira[hidden] { display: none; }
+    .tira-papel { position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); filter: drop-shadow(0 -3px 5px rgb(41 30 10 / .3)); pointer-events: none; }
+    .tira-papel::before, .tira-papel::after { content: ""; position: absolute; inset: 0; background: var(--tom) url("/papel/papel.webp") 0 0 / 420px; background-blend-mode: multiply; mask: url("/papel/rasgo.webp") var(--rasgo, 0) 0 / 1600px 44px repeat-x, linear-gradient(#000 0 0) 0 43px / 100% calc(100% - 43px) no-repeat; }
+    .tira-papel::before { inset: -6px 0 0; --tom: #fff6dc; mask-position: calc(var(--rasgo, 0px) + 9px) 0, 0 43px; }
+    .tira:nth-of-type(even) { --rasgo: -730px; }
+    .tira:nth-of-type(3n) { --rasgo: -260px; }
+    .tira[data-escuro] { --ink: #fbf5e4; --ink-muted: #ecdfbd; --primary: #fbf0cf; --focus: #f0c987; color: var(--ink); }
+    .tira:not([data-escuro]) { --ink-muted: #3b341f; }
+    /* A última folha é a do rodapé e passa por baixo da terra dele. */
+    .tira-fim { margin: 0; padding: 3.5rem 0 0; }
+    .tira-fim .tira-papel { bottom: -12rem; }
+    .tira > h2 { font: 500 clamp(1.7rem, 3vw, 2.3rem)/1.1 var(--titulo); letter-spacing: -.035em; }
+    .tira > h2 a { text-decoration: none; }
+    .tira > h2 a:hover { text-decoration: underline; text-decoration-color: var(--focus); text-decoration-thickness: 2px; }
+
+    /* Quadradinho. As listas que já existiam viram quadradinhos sem mudar o que há dentro. */
+    .recortes, .banco-lista, .to-tema ul, .sis-grupo > ul, .linhas, .algo-lista, .projetos, .secao-menu > .indice > ul, .biblioteca section > ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--lado, 17rem), 100%), 1fr)); gap: 1.2rem; margin: 1.5rem 0 0; padding: 0; border: 0; list-style: none; }
+    :is(.recortes, .banco-lista, .to-tema ul, .sis-grupo > ul, .linhas, .algo-lista, .projetos, .secao-menu > .indice > ul, .biblioteca section > ul) > li { --ink: #292817; --ink-muted: #51482f; --primary: #3b3a20; --focus: #b8652a; position: relative; z-index: 0; min-width: 0; margin: 0; padding: 1.25rem 1.2rem 1.3rem; border: 0; color: var(--ink); filter: drop-shadow(2px 4px 3.5px rgb(41 30 10 / .34)); transition: --dobra .2s steps(4, end); }
+    :is(.recortes, .banco-lista, .to-tema ul, .sis-grupo > ul, .linhas, .algo-lista, .projetos, .secao-menu > .indice > ul, .biblioteca section > ul) > li[hidden] { display: none; }
+    :is(.recortes, .banco-lista, .to-tema ul, .sis-grupo > ul, .linhas, .algo-lista, .projetos, .secao-menu > .indice > ul, .biblioteca section > ul) > li::before { content: ""; position: absolute; z-index: -1; inset: 0; border: 3px solid #fffaf0; background: #fbf5e4 url("/papel/papel.webp") 0 0 / 420px; clip-path: polygon(0 3px, 31% 0, 64% 2px, 100% 0, calc(100% - 2px) 38%, 100% calc(100% - max(2px, var(--dobra))), calc(100% - max(2px, var(--dobra))) 100%, 58% calc(100% - 2px), 24% 100%, 1px calc(100% - 2px), 2px 61%, 0 27%); }
+    :is(.recortes, .banco-lista, .to-tema ul, .sis-grupo > ul, .linhas, .algo-lista, .projetos, .secao-menu > .indice > ul, .biblioteca section > ul) > li:nth-child(even)::before { clip-path: polygon(2px 0, 27% 2px, 71% 0, calc(100% - 1px) 3px, 100% 44%, calc(100% - 2px) calc(100% - max(2px, var(--dobra))), calc(100% - max(2px, var(--dobra))) calc(100% - 1px), 66% 100%, 33% calc(100% - 3px), 0 100%, 1px 55%, 3px 22%); background-position: -170px -90px; }
+    /* O canto vira para cima quando a pessoa chega perto. */
+    :is(.recortes, .banco-lista, .to-tema ul, .sis-grupo > ul, .linhas, .algo-lista, .projetos, .secao-menu > .indice > ul):not(.fixa) > li::after { content: ""; position: absolute; right: 0; bottom: 0; width: var(--dobra); height: var(--dobra); background: linear-gradient(135deg, #cdb47c, #f3e3b6 46%, #d9c48f 52%); clip-path: polygon(0 0, 100% 0, 0 100%); pointer-events: none; }
+    :is(.recortes, .banco-lista, .to-tema ul, .sis-grupo > ul, .linhas, .algo-lista, .projetos, .secao-menu > .indice > ul) > li:is(:hover, :focus-within) { --dobra: 28px; }
+    /* Já estudado: o canto fica virado, com o verso oliva. */
+    .recorte[data-feito] { --dobra: 22px; }
+    .recorte[data-feito]::after { background: linear-gradient(135deg, #3b3a20, #6d6a3a 46%, #55522c 52%); }
+
+    .recortes { --lado: 12rem; }
+    .recorte > a { display: flex; flex-direction: column; gap: .55rem; height: 100%; min-height: 9.6rem; text-decoration: none; }
+    .recorte > a::after { content: ""; position: absolute; inset: 0; }
+    .recorte > a:focus-visible { outline: none; }
+    .recorte > a:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .recorte img { width: 4.5rem; height: 4.5rem; margin: -.35rem 0 0 -.35rem; filter: drop-shadow(1px 2px 1.5px rgb(41 30 10 / .4)); }
+    .recorte strong { font: 500 1.08rem/1.22 var(--titulo); letter-spacing: -.015em; overflow-wrap: break-word; hyphens: auto; }
+    .recorte > a:hover strong { text-decoration: underline; text-decoration-color: var(--focus); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .recorte span { font-size: .95rem; line-height: 1.4; color: var(--ink-muted); }
+    .recorte small { margin-top: auto; padding-right: 1.4rem; font: 500 .85rem/1.3 var(--titulo); color: var(--brown); }
+    .recortes-paginas { --lado: 17rem; }
+    .recortes-paginas .recorte > a { min-height: 11.5rem; }
+    .recortes-paginas .recorte img { width: 5.5rem; height: 5.5rem; }
+    .recortes-paginas .recorte strong { font-size: 1.5rem; line-height: 1.1; letter-spacing: -.03em; }
+    .recorte small .ripas { height: 1.1rem; margin-bottom: .4rem; }
+    .recorte .ripas i { --ripa: .7rem; }
+    .busca-lista .recorte span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+    /* No celular são duas colunas, para a página não virar uma fila comprida. */
+    @media (max-width: 480px) {
+      .recortes { --lado: 8.4rem; gap: .8rem; }
+      .recortes > li { padding: .95rem .85rem 1rem; }
+      .recortes .recorte img { width: 3.4rem; height: 3.4rem; }
+      .recortes .recorte strong { font-size: 1rem; }
+      .recortes .recorte span { font-size: .875rem; }
+      .recortes-paginas .recorte > a { min-height: 9.6rem; }
+      .recortes-paginas .recorte img { width: 4.2rem; height: 4.2rem; }
+      .recortes-paginas .recorte strong { font-size: 1.15rem; line-height: 1.15; }
+      .recorte .ripas i { --ripa: .42rem; }
+    }
+
+    /* Todas as aulas. */
+    .aulas { max-width: 82rem; margin: 0 auto; padding: 2rem var(--m) 0; }
+    .aulas-topo { padding-bottom: 2.5rem; }
+    .aulas-topo .titulo-pagina { font-size: clamp(2.4rem, 5vw, 4.2rem); }
+    .aulas form { display: grid; gap: 1.1rem; margin-top: 1.5rem; }
+    .aulas form[hidden] { display: none; }
+    .aulas .ini-busca { position: static; justify-self: start; translate: none; margin: 0; }
+    .aulas-assunto { display: grid; gap: .3rem; width: min(100%, 22rem); font-weight: 500; }
+    .aulas-assunto select { min-height: 2.75rem; padding: 0 .7rem; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--claro); color: var(--ink); font: inherit; }
+    .aulas-nada { margin-top: 1.5rem; }
+    .aulas-nada .botao { margin-left: .5rem; }
+    /* Centenas de quadradinhos: só os que estão perto da tela são desenhados. A folga é para a sombra não ser cortada. */
+    .aulas .recortes { margin: .9rem -12px 0; padding: 12px; content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+    /* Listas que viraram quadradinhos. */
+    .banco:has(> .banco-lista), .biblioteca { max-width: 76rem; }
+    .banco:has(> .banco-lista) > p { max-width: 62ch; }
+    .banco-lista > li { display: flex; flex-direction: column; gap: .5rem; }
+    .banco-lista h2, .to-tema h3, .linha strong { font-size: 1.2rem; line-height: 1.25; margin: 0; letter-spacing: -.02em; }
+    .banco-lista > li > p { line-height: 1.5; }
+    .banco-lista .banco-meta { font-size: .85rem; line-height: 1.3; }
+    .banco-pe { margin-top: auto; }
+    .estudo:has(> .leitura > :is(.to-tema, .sis-grupo, .projetos)) { max-width: 76rem; }
+    .leitura > section:is(.to-tema, .sis-grupo) { max-width: none; }
+    .to-tema > h2, .sis-grupo > h2 { margin-bottom: 0; }
+    .sis-grupo h3, .projetos h2, .algo-lista h2 { font-size: 1.6rem; line-height: 1.1; }
+    .secao-menu:has(> .recortes, > .indice) { max-width: 82rem; }
+    .secao-menu > .recortes { margin-top: 2rem; }
+    .secao-menu > .indice a { display: flex; flex-direction: column; gap: .6rem; padding: 0; border: 0; }
+    .secao-menu > .indice strong { font-size: 1.4rem; line-height: 1.12; }
+    .secao-menu:has(> .tira) { padding-bottom: 0; }
+    .secao-menu > .recortes + .tira { margin-top: 3.5rem; }
+    .linhas { --lado: 18rem; }
+    .linha { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; height: 100%; padding: 0; }
+    .algo-lista > li { grid-template-columns: none; align-content: start; gap: 1.1rem; }
+    .biblioteca section > ul { --lado: 20rem; }
+  }
+}

@@ -9,7 +9,8 @@ import { traduz } from "./traduz";
 import { rotasCarreira } from "./rotas-carreira";
 import { projetos } from "./projetos";
 import { sistemas } from "./sistemas";
-import { stacks } from "./stacks";
+import { imagem, stacks } from "./stacks";
+import { assunto, trilhaDoTema } from "./desenhos";
 import { INICIO, type Item, type Stack } from "./sugerir";
 
 // Tema da pergunta ou do trade-off, e trilha do conceito, para as stacks da tela.
@@ -57,9 +58,18 @@ const tambem = (chave: string) => {
 export async function dadosComecar(lang: Lang): Promise<Item[]> {
   const { trilhas, conceitos, aulas, perguntas } = await conteudo();
   const { linguagens, tecnologias, carreiras } = await stacks();
+  // Título que cita uma tecnologia leva o logo dela; os outros levam o desenho da trilha. O nome mais comprido ganha (GitHub Actions antes de GitHub).
+  const logos = [...linguagens, ...tecnologias]
+    .filter((p) => p.data.nome.length > 2)
+    .sort((a, b) => b.data.nome.length - a.data.nome.length)
+    .map((p) => ({ id: p.id, nome: new RegExp(`(?<![\\w.])${p.data.nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\w)`) }));
+  const desenho = (titulo: string, tema: string) => {
+    const logo = logos.find((l) => l.nome.test(titulo));
+    return logo ? imagem(logo.id) : assunto(tema);
+  };
   const semCrase = (t: string) => t.replaceAll("`", "");
   const itens: Item[] = [
-    { url: `${rotas.comecar(lang)}#base`, tipo: "base", titulo: base[lang].titulo, resumo: base[lang].pede, termos: INICIO, stacks: [], nivel: 1 },
+    { url: `${rotas.comecar(lang)}#base`, tipo: "base", titulo: base[lang].titulo, resumo: base[lang].pede, termos: INICIO, stacks: [], nivel: 1, desenho: assunto("fundamentos") },
     ...trilhas
       .filter((x) => x.data.aulas.length)
       .map((x) => ({
@@ -70,6 +80,8 @@ export async function dadosComecar(lang: Lang): Promise<Item[]> {
         termos: tambem(`trilha/${x.id}`),
         stacks: DE[x.id] ?? [],
         nivel: 1,
+        grupo: x.id,
+        desenho: assunto(x.id),
       })),
     ...trilhas.flatMap((x) => x.data.aulas.map((nome) => aulas.find((a) => a.id === `${x.id}/${nome}`)!)).map(({ id, data: a }) => ({
       url: rotas.aula(lang, id),
@@ -79,6 +91,8 @@ export async function dadosComecar(lang: Lang): Promise<Item[]> {
       termos: tambem(`aula/${id}`),
       stacks: DE[id.split("/")[0]!] ?? [],
       nivel: 1,
+      grupo: id.split("/")[0]!,
+      desenho: desenho(traduz(a, lang).titulo, id.split("/")[0]!),
     })),
     ...conceitos.map(({ id, data: c }) => ({
       url: rotas.conceito(lang, id),
@@ -88,6 +102,8 @@ export async function dadosComecar(lang: Lang): Promise<Item[]> {
       termos: `${c.apelidos[lang].join(" ")} ${tambem(`conceito/${id}`)}`,
       stacks: DE[c.trilha] ?? [],
       nivel: c.nivel,
+      grupo: c.trilha,
+      desenho: desenho(c.pergunta[lang], c.trilha),
     })),
     ...perguntas.map(({ id, data: p }) => ({
       url: rotas.pergunta(lang, id),
@@ -99,6 +115,8 @@ export async function dadosComecar(lang: Lang): Promise<Item[]> {
       // As perguntas de Python e as de back-end do banco usam Python.
       stacks: [...(DE[p.tema] ?? []), ...(/^(py|be)-/.test(id) ? (["python"] as const) : [])],
       nivel: p.nivel,
+      grupo: trilhaDoTema(p.tema),
+      desenho: desenho(semCrase((p.titulo ?? p.passos[0]!.pergunta)[lang]), p.tema),
     })),
     ...(await tradeOffs()).map(({ id, data: d }) => ({
       url: rotas.tradeOff(lang, id),
@@ -108,6 +126,8 @@ export async function dadosComecar(lang: Lang): Promise<Item[]> {
       termos: d.opcoes.map((o) => o.nome[lang]).join(" "),
       stacks: DE[d.tema] ?? [],
       nivel: d.nivel,
+      grupo: trilhaDoTema(d.tema),
+      desenho: assunto("trade-offs"),
     })),
     ...(await getCollection("algoritmos")).map(({ id, data: a }) => ({
       url: rotas.algoritmo(lang, id),
@@ -117,6 +137,8 @@ export async function dadosComecar(lang: Lang): Promise<Item[]> {
       termos: lang === "pt" ? "algoritmo" : "algorithm",
       stacks: ["logica" as const],
       nivel: 1,
+      grupo: "logica",
+      desenho: assunto("algoritmos"),
     })),
     ...(await sistemas()).map(({ id, data: d }) => ({
       url: rotas.sistema(lang, id),
@@ -126,6 +148,7 @@ export async function dadosComecar(lang: Lang): Promise<Item[]> {
       termos: "",
       stacks: [],
       nivel: 2,
+      desenho: assunto("sistemas"),
     })),
     ...(await projetos()).map(({ id, data: p }) => ({
       url: rotas.projeto(lang, id),
@@ -135,6 +158,7 @@ export async function dadosComecar(lang: Lang): Promise<Item[]> {
       termos: lang === "pt" ? "projeto pratico guiado" : "guided project",
       stacks: [],
       nivel: 2,
+      desenho: assunto("projetos"),
     })),
     ...linguagens.map(({ id, data: l }) => ({
       url: rotas.linguagem(lang, id),
@@ -145,6 +169,7 @@ export async function dadosComecar(lang: Lang): Promise<Item[]> {
       cobre: l.areas.map((a) => a.nome[lang]).join(" "),
       stacks: [],
       nivel: 1,
+      desenho: imagem(id),
     })),
     ...tecnologias.map(({ id, data: x }) => ({
       url: rotas.tecnologia(lang, id),
@@ -154,6 +179,7 @@ export async function dadosComecar(lang: Lang): Promise<Item[]> {
       termos: `${id} ${tambem(`ferramenta/${id}`)}`,
       stacks: [],
       nivel: 1,
+      desenho: imagem(id),
     })),
     ...carreiras.map(({ id, data: c }) => ({
       url: rotasCarreira.carreira(lang, id),
@@ -163,6 +189,7 @@ export async function dadosComecar(lang: Lang): Promise<Item[]> {
       termos: `${lang === "pt" ? "carreira" : "career"} ${tambem(`carreira/${id}`)}`,
       stacks: [],
       nivel: 1,
+      desenho: assunto("carreiras"),
     })),
   ];
   const sobrou = Object.keys(TAMBEM).filter((chave) => !usados.has(chave));
