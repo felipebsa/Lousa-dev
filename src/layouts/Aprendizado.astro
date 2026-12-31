@@ -4,7 +4,9 @@ import "../styles/aprendizado/aprendizado.css";
 import { outro, ui, type Lang } from "../i18n/aprendizado";
 import { rotas } from "../lib/aprendizado/rotas";
 import Marca from "../components/aprendizado/Marca.astro";
+import Explicacao from "../components/aprendizado/Explicacao.astro";
 import Busca from "../components/aprendizado/Busca.astro";
+import type { Nota } from "../lib/aprendizado/nota";
 import { menu, grupoDe } from "../lib/aprendizado/menu";
 
 interface Props {
@@ -15,8 +17,10 @@ interface Props {
   enderecos: Record<Lang, string>;
   /** Falso deixa a página fora dos buscadores, sem nada visível. Página de conteúdo passa `revisado_por_felipe`. */
   indexar?: boolean;
+  /** Explicações escritas só para esta página. */
+  notas?: Nota[];
 }
-const { titulo, descricao, lang, enderecos, indexar = true } = Astro.props;
+const { titulo, descricao, lang, enderecos, indexar = true, notas } = Astro.props;
 const t = ui[lang];
 // Contas desligadas por padrão: sem o endereço da api no build, nada disto entra no site (api/README.md).
 const Conta = import.meta.env.PUBLIC_API_URL ? (await import("../components/aprendizado/Conta.astro")).default : undefined;
@@ -91,6 +95,7 @@ const alternativas = Astro.site && indexar
     <main id="conteudo" tabindex="-1">
       <slot />
     </main>
+    <Explicacao lang={lang} notas={notas} />
     <footer class="rodape">
       <div>
         <Marca tipo="dev" />

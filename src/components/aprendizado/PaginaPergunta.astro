@@ -4,7 +4,6 @@
  * sem ele, todos ficam na página e cada resposta abre ao tocar.
  */
 import CenaContratos from "./CenaContratos.astro";
-import Explicacao from "./Explicacao.astro";
 import DeuConta from "./DeuConta.astro";
 import Aprendizado from "../../layouts/Aprendizado.astro";
 import DuasTransacoes from "./DuasTransacoes.astro";
@@ -41,7 +40,7 @@ const passos = await Promise.all(
   })),
 );
 ---
-<Aprendizado titulo={titulo} descricao={`${b.temas[p.tema]}: ${b.sequencia(n)}`} lang={lang} enderecos={par((l) => rotas.pergunta(l, id))} indexar={p.revisao.revisado_por_felipe}>
+<Aprendizado notas={cena ? [cenaContratos[lang].explica] : []} titulo={titulo} descricao={`${b.temas[p.tema]}: ${b.sequencia(n)}`} lang={lang} enderecos={par((l) => rotas.pergunta(l, id))} indexar={p.revisao.revisado_por_felipe}>
   <div class:list={{ "com-decisao": cena }}>
   {cena && <CenaContratos lang={lang} titulo={tituloHtml} />}
   <div class:list={["banco", "sequencia", { folha: cena }]} id="perguntas" data-sequencia={id} data-lang={lang} data-explica-conceitos={p.conceitos.join(" ")} data-copiado={b.copiado} data-copiar-manual={b.copiarManual}>
@@ -126,7 +125,6 @@ const passos = await Promise.all(
     </div>
   </div>
   </div>
-  <Explicacao lang={lang} notas={cena ? [cenaContratos[lang].explica] : []} />
   <script>
     import "../../scripts/aprendizado/sequencia";
   </script>

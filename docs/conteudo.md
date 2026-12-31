@@ -43,7 +43,7 @@ Em SQL é igual: os blocos ` ```sql roda ` de um `.mdx` dividem um banco vazio (
 
 Tudo sai do que já existe. O nível rápido usa `resposta`; Aprofundar usa a abertura, a primeira seção, a seção com o termo no título e "Quando não..." do texto do conceito. O termo é achado pelo `id` e pelos `apelidos`: para um termo novo abrir um conceito, acrescente o apelido.
 
-Um termo que precisa ser explicado no contexto de uma página ganha uma nota (`src/lib/aprendizado/nota.ts`), passada em `<Explicacao notas={[...]} />`. A nota vence o conceito. O exemplo é "trava", em `src/i18n/cena-contratos.ts`.
+Um termo que precisa ser explicado no contexto de uma página ganha uma nota (`src/lib/aprendizado/nota.ts`), passada em `<Aprendizado notas={[...]}>`. A nota vence o conceito. O exemplo é "trava", em `src/i18n/cena-contratos.ts`.
 
 O que a pessoa seleciona e o site não sabe explicar fica em Revisar, em "Trechos sem explicação". Essa lista mostra que nota ou apelido escrever primeiro. Palavra comum que é termo em um conceito só (como `with`) entra em `COMUNS`, em `termos.ts`, para não ser marcada nos textos.
 
