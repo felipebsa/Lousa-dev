@@ -13,7 +13,7 @@ function filtrar() {
     const certa = !assunto || el.dataset.assunto === assunto;
     let aqui = 0;
     for (const item of itens) {
-      item.hidden = Boolean(tipo) && item.dataset.tipo !== tipo;
+      item.hidden = tipo !== "tudo" && item.dataset.tipo !== tipo;
       if (!item.hidden) aqui++;
     }
     el.hidden = !certa || !aqui;
@@ -23,7 +23,7 @@ function filtrar() {
   contagem.hidden = !n;
   nada.hidden = n > 0;
   const url = new URL(location.href);
-  for (const [nome, valor, padrao] of [["tipo", tipo || "tudo", "aula"], ["assunto", assunto, ""]] as const) {
+  for (const [nome, valor, padrao] of [["tipo", tipo, "aula"], ["assunto", assunto, ""]] as const) {
     if (valor === padrao) url.searchParams.delete(nome);
     else url.searchParams.set(nome, valor);
   }
@@ -33,7 +33,7 @@ function filtrar() {
 const campo = (nome: string) => form.elements.namedItem(nome) as RadioNodeList | HTMLSelectElement;
 const escolher = (nome: string, valor: string | null) => {
   if (valor === null) return;
-  campo(nome).value = valor === "tudo" ? "" : valor;
+  campo(nome).value = valor;
 };
 const pedido = new URL(location.href).searchParams;
 escolher("tipo", pedido.get("tipo"));

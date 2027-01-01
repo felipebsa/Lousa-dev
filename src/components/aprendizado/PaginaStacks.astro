@@ -51,7 +51,7 @@ const faixa = (id: keyof typeof TONS) => ({ style: `--tom:${TONS[id]}`, "data-es
       </div>
     </div>
 
-    <section class="camada tira" aria-labelledby="g-linguagens" {...tira("linguagens")}>
+    <section class="camada tira" aria-labelledby="g-linguagens" {...faixa("linguagens")}>
       <i class="tira-papel" aria-hidden="true"></i>
       <div class="camada-nome"><h2 id="g-linguagens">{t.linguagens[0]}</h2><p>{t.linguagens[1]}</p><p><a href={rotas.compararLinguagens(lang)}>{t.compararChamada}</a></p></div>
       <ul class="mural">
@@ -60,7 +60,7 @@ const faixa = (id: keyof typeof TONS) => ({ style: `--tom:${TONS[id]}`, "data-es
     </section>
 
     {GRUPOS.map((g) => (
-      <section class="camada tira" aria-labelledby={`g-${g}`} {...tira(g)}>
+      <section class="camada tira" aria-labelledby={`g-${g}`} {...faixa(g)}>
         <i class="tira-papel" aria-hidden="true"></i>
         <div class="camada-nome"><h2 id={`g-${g}`}>{t.grupos[g][0]}</h2><p>{t.grupos[g][1]}</p></div>
         <ul class="mural">
