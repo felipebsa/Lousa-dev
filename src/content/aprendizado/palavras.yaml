@@ -1,0 +1,687 @@
+# Palavras curtas que a explicação ao lado sabe explicar e que não têm aula própria.
+# Formato e cuidados em docs/conteudo.md. Palavra que já é nome ou apelido de um conceito não entra aqui: o build para.
+# Nenhuma foi revisada ainda; ao revisar, acrescente `revisado_por_felipe: true` na palavra.
+banco:
+  nomes: { pt: ["banco", "BD"], en: ["DB"] }
+  texto: { pt: "O programa que guarda os dados e responde perguntas sobre eles. Ele continua com tudo mesmo quando o site cai ou reinicia.", en: "The program that stores the data and answers questions about it. It keeps everything even when the site goes down or restarts." }
+  conceito: arquivo-ou-banco
+tabela:
+  nomes: { pt: ["tabela"], en: ["table"] }
+  texto: { pt: "Onde o banco guarda um tipo de coisa, como clientes. Cada linha é um cliente e cada coluna é um dado dele.", en: "Where the database keeps one kind of thing, such as customers. Each row is one customer and each column is one fact about them." }
+  conceito: chaves-e-restricoes
+linha:
+  nomes: { pt: ["linha", "linha da tabela", "registro"], en: ["row", "record", "line"] }
+  texto: { pt: "Na tabela do banco, é um item: um cliente, um pedido. No código, é uma linha do arquivo.", en: "In a database table, a row is one item: a customer, an order. In code, a line is one line of the file." }
+  conceito: chaves-e-restricoes
+coluna:
+  nomes: { pt: ["coluna", "coluna da tabela", "campo"], en: ["column", "table column", "field"] }
+  texto: { pt: "Um dado que todo item tem, como nome ou preço. Na tabela, é a coluna. No formulário, é a caixa onde você escreve.", en: "One fact every item has, such as name or price. In a table it is the column. In a form it is the box you type in." }
+consulta:
+  nomes: { pt: ["consulta", "query"], en: ["query"] }
+  texto: { pt: "Uma pergunta feita ao banco, quase sempre em SQL: “quais contratos vencem este mês?”. O banco responde com linhas.", en: "A question you ask the database, usually in SQL: “which contracts end this month?”. The database answers with rows." }
+  conceito: ordem-logica-do-select
+sql:
+  nomes: { pt: ["comando SQL", "banco relacional"], en: ["SQL statement", "relational database"] }
+  texto: { pt: "SQL é a linguagem para falar com bancos organizados em tabelas. Você diz o que quer, e o banco decide como buscar.", en: "SQL is the language for talking to databases organised in tables. You say what you want, and the database decides how to fetch it." }
+  conceito: ordem-logica-do-select
+select:
+  nomes: { pt: ["SELECT"], en: ["SELECT"] }
+  texto: { pt: "O comando do SQL que lê dados. Ele não muda nada: só diz quais colunas você quer e de qual tabela.", en: "The SQL command that reads data. It changes nothing: it only says which columns you want and from which table." }
+  conceito: ordem-logica-do-select
+where:
+  nomes: { pt: ["WHERE"], en: ["WHERE"] }
+  texto: { pt: "A parte da consulta que escolhe quais linhas entram. Em um UPDATE ou DELETE sem WHERE, entram todas.", en: "The part of a query that picks which rows count. In an UPDATE or DELETE without WHERE, every row counts." }
+  conceito: ordem-logica-do-select
+insert:
+  nomes: { pt: ["INSERT", "INSERT INTO"], en: ["INSERT", "INSERT INTO"] }
+  texto: { pt: "O comando do SQL que cria linhas novas em uma tabela.", en: "The SQL command that creates new rows in a table." }
+update:
+  nomes: { pt: ["UPDATE"], en: ["UPDATE"] }
+  texto: { pt: "O comando do SQL que muda linhas que já existem. O WHERE diz quais. Sem ele, muda a tabela inteira.", en: "The SQL command that changes rows that already exist. WHERE says which ones. Without it, the whole table changes." }
+  conceito: lock
+delete:
+  nomes: { pt: ["DELETE"], en: ["DELETE"] }
+  texto: { pt: "No SQL, apaga linhas de uma tabela. No HTTP, é o pedido para apagar alguma coisa no servidor.", en: "In SQL, it removes rows from a table. In HTTP, it is the request to delete something on the server." }
+  conceito: metodos-http
+having:
+  nomes: { pt: ["HAVING"], en: ["HAVING"] }
+  texto: { pt: "Filtra os grupos depois do GROUP BY. O WHERE filtra as linhas antes de agrupar.", en: "Filters the groups after GROUP BY. WHERE filters the rows before grouping." }
+  conceito: group-by
+distinct:
+  nomes: { pt: ["DISTINCT"], en: ["DISTINCT"] }
+  texto: { pt: "Tira as linhas repetidas do resultado. Se você precisou dele para esconder repetição, confira antes se um JOIN está multiplicando linhas.", en: "Removes repeated rows from the result. If you needed it to hide duplicates, first check whether a JOIN is multiplying rows." }
+  conceito: join-que-multiplica
+chave-primaria:
+  nomes: { pt: ["chave primária"], en: ["table key"] }
+  texto: { pt: "A coluna que identifica cada linha, sem repetir e sem ficar vazia. Quase sempre é o id.", en: "The column that identifies each row, never repeated and never empty. It is usually the id." }
+  conceito: chaves-e-restricoes
+id:
+  nomes: { pt: ["id", "identificador"], en: ["id", "identifier"] }
+  texto: { pt: "O número ou código que diz exatamente de qual item se fala. Nome pode repetir; id, não.", en: "The number or code that says exactly which item is meant. Names can repeat; ids cannot." }
+  conceito: chaves-e-restricoes
+restricao:
+  nomes: { pt: ["restrição"], en: ["database rule"] }
+  texto: { pt: "Uma regra que o próprio banco cobra, como “e-mail não repete”. Ela vale até quando o código esquece de conferir.", en: "A rule the database itself enforces, such as “emails cannot repeat”. It holds even when the code forgets to check." }
+  conceito: restricoes-no-banco
+esquema:
+  nomes: { pt: ["esquema", "schema"], en: ["schema"] }
+  texto: { pt: "O desenho dos dados: quais tabelas ou campos existem, de que tipo são e quais regras seguem.", en: "The shape of the data: which tables or fields exist, their types and the rules they follow." }
+  conceito: migracao-de-banco
+orm:
+  nomes: { pt: ["ORM"], en: ["ORM"] }
+  texto: { pt: "Uma biblioteca que deixa você usar objetos no código, e ela escreve o SQL. Ajuda no dia a dia, mas pode fazer consultas demais sem você ver.", en: "A library that lets you use objects in your code while it writes the SQL. It helps day to day, but it can run too many queries without you noticing." }
+  conceito: n-mais-um
+conexao:
+  nomes: { pt: ["conexão"], en: ["connection"] }
+  texto: { pt: "O canal aberto entre dois programas, como o servidor e o banco. Abrir uma custa tempo, por isso os programas reaproveitam.", en: "The open channel between two programs, such as the server and the database. Opening one takes time, so programs reuse them." }
+pool:
+  nomes: { pt: ["pool", "pool de conexões"], en: ["pool", "connection pool"] }
+  texto: { pt: "Um grupo de conexões já abertas. Cada pedido pega uma emprestada e devolve. Se todas estão em uso, o próximo espera.", en: "A set of connections already open. Each request borrows one and gives it back. If all are in use, the next one waits." }
+subconsulta:
+  nomes: { pt: ["subquery"], en: ["nested query"] }
+  texto: { pt: "Uma consulta dentro de outra. O resultado da de dentro serve para a de fora.", en: "A query inside another. The outer one uses the result of the inner one." }
+  conceito: subquery-e-exists
+snapshot:
+  nomes: { pt: ["snapshot", "foto do banco"], en: ["snapshot"] }
+  texto: { pt: "Uma foto dos dados em um instante. Quem lê a foto não vê o que mudou depois.", en: "A picture of the data at one moment. Whoever reads the picture does not see later changes." }
+  conceito: mvcc
+replica:
+  nomes: { pt: ["réplica"], en: ["replica"] }
+  texto: { pt: "Uma cópia do banco que acompanha o principal. Serve para dividir as leituras, mas pode estar um pouco atrasada.", en: "A copy of the database that follows the main one. It helps share the reads, but it can be slightly behind." }
+  conceito: replicas-de-leitura
+alter-table:
+  nomes: { pt: ["ALTER TABLE"], en: ["ALTER TABLE"] }
+  texto: { pt: "O comando que muda o desenho de uma tabela que já existe, como criar uma coluna. Dependendo da mudança, trava a tabela enquanto roda.", en: "The command that changes the shape of an existing table, such as adding a column. Depending on the change, it locks the table while it runs." }
+  conceito: migracao-sem-perder-dados
+skip-locked:
+  nomes: { pt: ["SKIP LOCKED"], en: ["SKIP LOCKED"] }
+  texto: { pt: "Diz ao banco para pular as linhas que outro já está usando, sem esperar. É o que deixa vários trabalhadores dividirem a mesma fila.", en: "Tells the database to skip rows someone else is already using instead of waiting. It lets several workers share one queue." }
+  conceito: fila-no-banco
+cache:
+  nomes: { pt: ["cache"], en: ["cache"] }
+  texto: { pt: "Uma resposta guardada para não calcular de novo. Fica rápido, mas pode mostrar um dado que já mudou.", en: "A saved answer, so it does not have to be worked out again. It is fast, but it can show data that has since changed." }
+  conceito: cache-e-dado-velho
+servidor:
+  nomes: { pt: ["servidor", "servidores"], en: ["server", "servers"] }
+  texto: { pt: "O computador ou programa que fica esperando pedidos e responde. Quando você abre um site, é ele que manda a página.", en: "The computer or program that waits for requests and answers them. When you open a site, it sends the page." }
+  conceito: cliente-e-servidor
+navegador:
+  nomes: { pt: ["navegador", "browser", "navegadores"], en: ["browser"] }
+  texto: { pt: "O programa que abre sites, como Chrome, Firefox e Safari. Ele baixa a página, desenha a tela e roda o JavaScript.", en: "The program that opens sites, such as Chrome, Firefox and Safari. It downloads the page, draws the screen and runs the JavaScript." }
+  conceito: do-endereco-a-tela
+api:
+  nomes: { pt: ["API"], en: ["API"] }
+  texto: { pt: "A lista do que um programa aceita que outros peçam a ele, e como pedir. Um site usa uma API para buscar dados no servidor.", en: "The list of what one program lets others ask of it, and how to ask. A site uses an API to fetch data from the server." }
+  conceito: o-que-e-uma-api
+front-end:
+  nomes: { pt: ["front-end", "front end"], en: ["front end", "front-end"] }
+  texto: { pt: "A parte que roda na frente da pessoa: a tela, os botões, o que acontece ao clicar. Tudo nela pode ser visto e mudado por quem usa.", en: "The part that runs in front of the person: the screen, the buttons, what happens on click. Whoever uses it can see and change all of it." }
+  conceito: onde-o-codigo-roda
+back-end:
+  nomes: { pt: ["back end"], en: ["back end"] }
+  texto: { pt: "A parte que roda no servidor, longe da pessoa. É onde ficam as regras, os segredos e a conversa com o banco.", en: "The part that runs on the server, away from the person. Rules, secrets and the talk with the database live there." }
+  conceito: onde-o-codigo-roda
+http:
+  nomes: { pt: ["HTTP"], en: ["HTTP"] }
+  texto: { pt: "O jeito combinado de navegador e servidor conversarem: um pede, o outro responde.", en: "The agreed way for browsers and servers to talk: one asks, the other answers." }
+  conceito: pedido-http
+url:
+  nomes: { pt: ["URL", "link"], en: ["URL", "link"] }
+  texto: { pt: "O endereço de uma página ou de um dado na internet. Diz em qual servidor ir e o que pedir lá.", en: "The address of a page or piece of data on the internet. It says which server to go to and what to ask for there." }
+  conceito: rotas-e-url
+get:
+  nomes: { pt: ["GET", "método GET"], en: ["GET method"] }
+  texto: { pt: "O pedido HTTP que só lê. Abrir uma página é um GET. Ele não deve mudar nada no servidor.", en: "The HTTP request that only reads. Opening a page is a GET. It should not change anything on the server." }
+  conceito: metodos-http
+post:
+  nomes: { pt: ["POST", "método POST"], en: ["POST method"] }
+  texto: { pt: "O pedido HTTP que manda dados para o servidor fazer algo, como criar um contrato. Repetir pode criar dois.", en: "The HTTP request that sends data for the server to act on, such as creating a contract. Repeating it may create two." }
+  conceito: metodos-http
+put:
+  nomes: { pt: ["PUT"], en: ["PUT"] }
+  texto: { pt: "O pedido HTTP que troca um item inteiro pelo que você mandou. Repetir dá o mesmo resultado.", en: "The HTTP request that replaces a whole item with what you sent. Repeating it gives the same result." }
+  conceito: metodos-http
+patch:
+  nomes: { pt: ["PATCH"], en: ["PATCH"] }
+  texto: { pt: "O pedido HTTP que muda só uma parte de um item, como apenas o telefone.", en: "The HTTP request that changes only part of an item, such as just the phone number." }
+  conceito: metodos-http
+fetch:
+  nomes: { pt: ["fetch"], en: ["fetch"] }
+  texto: { pt: "A função do JavaScript que faz pedidos a um servidor. Ela não trata resposta 404 ou 500 como erro: você precisa conferir.", en: "The JavaScript function that sends requests to a server. It does not treat a 404 or 500 as an error: you have to check." }
+  conceito: fetch-e-erros-http
+cookie:
+  nomes: { pt: ["cookie"], en: ["cookie"] }
+  texto: { pt: "Um texto pequeno que o site guarda no navegador e que volta junto em cada pedido. É assim que o site lembra que você entrou.", en: "A small text a site stores in the browser and that comes back with each request. It is how the site remembers you signed in." }
+  conceito: sessao-e-token
+localstorage:
+  nomes: { pt: ["localStorage"], en: ["localStorage"] }
+  texto: { pt: "Um espaço do navegador onde o site guarda textos que continuam lá depois de fechar. Qualquer JavaScript da página consegue ler, então não é lugar de segredo.", en: "A space in the browser where a site keeps text that stays after you close it. Any JavaScript on the page can read it, so it is no place for secrets." }
+  conceito: segredo-no-navegador
+autenticacao:
+  nomes: { pt: ["autenticação"], en: ["authentication"] }
+  texto: { pt: "Conferir quem a pessoa é, como no login. Autorização é outra coisa: conferir o que ela pode fazer.", en: "Checking who someone is, as in a login. Authorisation is different: checking what they may do." }
+  conceito: sessao-e-token
+autorizacao:
+  nomes: { pt: ["autorização"], en: ["authorization", "authorisation"] }
+  texto: { pt: "Conferir se a pessoa pode fazer aquilo. Ela já entrou, mas este contrato é dela?", en: "Checking whether the person may do this. They are signed in, but is this contract theirs?" }
+  conceito: autorizacao-por-dono
+login:
+  nomes: { pt: ["login"], en: ["login", "sign-in"] }
+  texto: { pt: "A hora em que a pessoa prova quem é, com senha ou por outra conta. Depois disso, o site precisa lembrar dela a cada pedido.", en: "The moment a person proves who they are, with a password or another account. After that, the site has to remember them on every request." }
+  conceito: sessao-e-token
+hash:
+  nomes: { pt: ["hash"], en: ["hash"] }
+  texto: { pt: "Um código curto calculado a partir de um dado. O mesmo dado dá sempre o mesmo código, e do código não se volta ao dado.", en: "A short code worked out from some data. The same data always gives the same code, and you cannot go back from the code to the data." }
+  conceito: guardar-senha
+sha-256:
+  nomes: { pt: ["SHA-256"], en: ["SHA-256"] }
+  texto: { pt: "Um cálculo de hash muito usado. É rápido, e por isso é ruim para guardar senha: quem roubar os códigos testa milhões por segundo.", en: "A widely used hash. It is fast, which makes it bad for passwords: a thief can try millions per second." }
+  conceito: guardar-senha
+localhost:
+  nomes: { pt: ["localhost"], en: ["localhost"] }
+  texto: { pt: "O nome que o seu computador usa para falar com ele mesmo. Um site em localhost só abre na sua máquina.", en: "The name your computer uses to talk to itself. A site on localhost only opens on your machine." }
+  conceito: ip-e-dns
+porta:
+  nomes: { pt: ["porta do servidor", "porta 443", "porta 80"], en: ["server port", "port 443", "port 80"] }
+  texto: { pt: "Um número que separa os programas dentro do mesmo computador. O endereço acha a máquina; a porta acha o programa.", en: "A number that tells programs apart on the same computer. The address finds the machine; the port finds the program." }
+  conceito: tcp-e-pacotes
+websocket:
+  nomes: { pt: ["WebSocket"], en: ["WebSocket"] }
+  texto: { pt: "Uma conexão que fica aberta para os dois lados falarem quando quiserem. Serve para chat e jogo.", en: "A connection that stays open so both sides can talk whenever they want. Good for chat and games." }
+  conceito: mensagens-e-streaming
+webhook:
+  nomes: { pt: ["webhook", "aviso do provedor"], en: ["webhook"] }
+  texto: { pt: "Um aviso que outro sistema manda para o seu quando algo acontece, como “o pagamento caiu”. Pode chegar repetido ou atrasado.", en: "A notice another system sends yours when something happens, such as “the payment arrived”. It can come twice or late." }
+  conceito: webhook-confiavel
+framework:
+  nomes: { pt: ["framework"], en: ["framework"] }
+  texto: { pt: "Um conjunto de peças e regras prontas para montar um programa. Você escreve as partes, e ele chama cada uma na hora certa.", en: "A set of ready-made parts and rules for building a program. You write the pieces, and it calls each one at the right time." }
+  conceito: inversao-de-controle
+biblioteca:
+  nomes: { pt: ["biblioteca"], en: ["library"] }
+  texto: { pt: "Código pronto que você chama quando precisa. No framework é o contrário: ele chama o seu.", en: "Ready-made code you call when you need it. A framework is the reverse: it calls yours." }
+  conceito: inversao-de-controle
+dependencia:
+  nomes: { pt: ["dependência", "dependências do projeto"], en: ["dependency", "dependencies"] }
+  texto: { pt: "Algo de que uma parte do código precisa para funcionar: outra peça dele ou uma biblioteca instalada.", en: "Something a piece of code needs in order to work: another part of it or an installed library." }
+  conceito: fluxo-de-dependencia
+npm-e-pip:
+  nomes: { pt: ["pacote npm", "npm", "pip"], en: ["npm", "pip"] }
+  texto: { pt: "npm e pip instalam bibliotecas prontas: npm para JavaScript, pip para Python.", en: "npm and pip install ready-made libraries: npm for JavaScript, pip for Python." }
+  conceito: conferir-a-fonte
+endpoint:
+  nomes: { pt: ["rota da API"], en: ["API route"] }
+  texto: { pt: "Um endereço que o servidor atende, como “listar contratos”. Cada um faz uma coisa.", en: "One address the server answers, such as “list contracts”. Each does one thing." }
+  conceito: recursos-e-rotas
+fila:
+  nomes: { pt: ["fila", "fila de tarefas no servidor"], en: ["queue of jobs"] }
+  texto: { pt: "Uma lista de espera: quem entra primeiro sai primeiro. No servidor, guarda trabalho para fazer depois, sem deixar a pessoa esperando.", en: "A waiting line: first in, first out. On a server, it holds work to do later so the person does not wait." }
+  conceito: pilha-e-fila
+trabalhador:
+  nomes: { pt: ["trabalhador", "trabalhadores", "worker"], en: ["worker"] }
+  texto: { pt: "Um programa que pega tarefas de uma fila e faz uma por vez. Dá para ligar vários para andar mais rápido.", en: "A program that takes jobs from a queue and does them one at a time. You can run several to go faster." }
+  conceito: fila-no-banco
+segundo-plano:
+  nomes: { pt: ["segundo plano", "background"], en: ["background job"] }
+  texto: { pt: "Trabalho que acontece sem a pessoa esperar na tela, como mandar um e-mail depois do cadastro.", en: "Work that happens without the person waiting on screen, such as sending an email after sign-up." }
+  conceito: depois-da-resposta
+gargalo:
+  nomes: { pt: ["gargalo"], en: ["bottleneck"] }
+  texto: { pt: "A parte mais lenta, que segura todo o resto. Melhorar outra coisa não adianta enquanto ela estiver lá.", en: "The slowest part, which holds everything else back. Improving something else does not help while it is there." }
+  conceito: achar-o-gargalo
+escala:
+  nomes: { pt: ["escalar", "escalabilidade"], en: ["scaling", "scalability"] }
+  texto: { pt: "Aguentar mais gente ou mais dados sem ficar lento. Dá para usar uma máquina maior ou dividir entre várias.", en: "Handling more people or data without getting slow. You can use a bigger machine or split the work across several." }
+  conceito: varias-instancias
+balanceador:
+  nomes: { pt: ["carga do servidor", "balanceador", "balanceador de carga"], en: ["load balancer", "server load"] }
+  texto: { pt: "O balanceador recebe os pedidos e divide entre vários servidores, para nenhum ficar com tudo.", en: "The load balancer receives requests and shares them across several servers, so none gets everything." }
+  conceito: varias-instancias
+instancia:
+  nomes: { pt: ["instância", "instâncias do servidor"], en: ["instance"] }
+  texto: { pt: "Uma cópia do programa rodando. Com várias, um pedido pode cair em qualquer uma, e elas não dividem a memória.", en: "One running copy of the program. With several, a request can land on any of them, and they do not share memory." }
+  conceito: varias-instancias
+deploy:
+  nomes: { pt: ["deploy", "publicação"], en: ["deploy", "deployment"] }
+  texto: { pt: "Colocar uma versão nova do programa para rodar onde as pessoas usam.", en: "Putting a new version of the program where people use it." }
+  conceito: publicar-nao-e-liberar
+producao:
+  nomes: { pt: ["produção", "em produção"], en: ["production", "in production"] }
+  texto: { pt: "O lugar onde o sistema roda de verdade, com gente usando. Um erro ali atinge pessoas.", en: "Where the system really runs, with people using it. A mistake there affects them." }
+  conceito: publicacao-canario
+build:
+  nomes: { pt: ["build", "compilar o site"], en: ["build"] }
+  texto: { pt: "A etapa que transforma o código que você escreve nos arquivos que vão rodar ou ser publicados.", en: "The step that turns the code you write into the files that will run or be published." }
+  conceito: integracao-continua
+compilador:
+  nomes: { pt: ["compilador", "compilar"], en: ["compiler", "compile"] }
+  texto: { pt: "Um programa que traduz o código todo antes de rodar. Ele já acusa vários erros nessa hora.", en: "A program that translates all the code before it runs. It catches many mistakes at that point." }
+  conceito: erros-de-memoria
+interpretador:
+  nomes: { pt: ["interpretador"], en: ["interpreter"] }
+  texto: { pt: "Um programa que lê o código e executa na hora. Muitos erros só aparecem quando aquela linha roda.", en: "A program that reads code and runs it right away. Many mistakes only show when that line runs." }
+ambiente:
+  nomes: { pt: ["ambiente", "ambiente de teste"], en: ["environment", "test environment"] }
+  texto: { pt: "O conjunto onde o programa roda: a máquina, as configurações e os dados. O de teste serve para errar sem atingir ninguém.", en: "The setup where a program runs: the machine, the settings and the data. The test one is for making mistakes without hurting anyone." }
+  conceito: variaveis-de-ambiente
+terminal:
+  nomes: { pt: ["terminal", "linha de comando"], en: ["terminal", "command line"] }
+  texto: { pt: "A janela onde você conversa com o computador escrevendo comandos.", en: "The window where you talk to the computer by typing commands." }
+  conceito: pipes-e-filtros
+curl:
+  nomes: { pt: ["curl"], en: ["curl"] }
+  texto: { pt: "Um comando que faz pedidos HTTP pelo terminal. Bom para testar uma API sem abrir o navegador.", en: "A command that sends HTTP requests from the terminal. Handy for testing an API without a browser." }
+  conceito: pedido-http
+sistema-operacional:
+  nomes: { pt: ["sistema operacional"], en: ["operating system"] }
+  texto: { pt: "O programa que cuida da máquina e deixa os outros rodarem: Windows, Linux, macOS, Android.", en: "The program that runs the machine and lets others run: Windows, Linux, macOS, Android." }
+  conceito: processo-e-thread
+repositorio:
+  nomes: { pt: ["repositório", "repositório do Git"], en: ["git repository", "repo"] }
+  texto: { pt: "A pasta do projeto com todo o histórico de mudanças guardado pelo Git.", en: "The project folder with its whole history of changes, kept by Git." }
+  conceito: git-commit-ramo-e-head
+git-push:
+  nomes: { pt: ["push", "git push"], en: ["push", "git push"] }
+  texto: { pt: "Manda os seus commits para o repositório que fica no servidor, como o GitHub.", en: "Sends your commits to the repository on the server, such as GitHub." }
+  conceito: git-commit-ramo-e-head
+git-pull:
+  nomes: { pt: ["git pull"], en: ["git pull"] }
+  texto: { pt: "Busca os commits novos do servidor e junta aos seus.", en: "Fetches new commits from the server and joins them with yours." }
+  conceito: git-merge-e-rebase
+diff:
+  nomes: { pt: ["diff"], en: ["diff"] }
+  texto: { pt: "A lista do que mudou entre duas versões: linhas que entraram e linhas que saíram.", en: "The list of what changed between two versions: lines added and lines removed." }
+  conceito: revisao-de-codigo
+conflito:
+  nomes: { pt: ["conflito de merge", "conflito no Git"], en: ["merge conflict"] }
+  texto: { pt: "Duas pessoas mudaram a mesma linha, e o Git não sabe qual vale. Alguém precisa escolher.", en: "Two people changed the same line, and Git does not know which one counts. Someone has to choose." }
+  conceito: git-merge-e-rebase
+bug:
+  nomes: { pt: ["bug", "defeito"], en: ["bug"] }
+  texto: { pt: "O programa faz algo diferente do que deveria. Antes de consertar, ache um jeito de repetir.", en: "The program does something it should not. Before fixing it, find a way to make it happen again." }
+  conceito: depurar-com-metodo
+excecao:
+  nomes: { pt: ["exceção", "except", "try", "catch"], en: ["exception", "except", "try", "catch"] }
+  texto: { pt: "O aviso de que algo deu errado no meio do código. Se ninguém trata, o programa para ali. O try tenta, e o except ou catch diz o que fazer se falhar.", en: "The signal that something went wrong midway. If nobody handles it, the program stops there. try attempts it, and except or catch says what to do if it fails." }
+  conceito: erro-engolido
+raise:
+  nomes: { pt: ["raise", "throw"], en: ["raise", "throw"] }
+  texto: { pt: "O comando que avisa um erro de propósito e interrompe a função. É raise no Python e throw no JavaScript.", en: "The command that signals an error on purpose and stops the function. It is raise in Python and throw in JavaScript." }
+  conceito: erros-no-contrato
+teste:
+  nomes: { pt: ["teste automático", "teste de unidade", "testes automatizados"], en: ["automated test", "unit test"] }
+  texto: { pt: "Um código que roda outro código e confere o resultado. Você muda algo e descobre em segundos se quebrou.", en: "Code that runs other code and checks the result. You change something and know in seconds whether it broke." }
+  conceito: o-que-testar
+mock:
+  nomes: { pt: ["mock", "dublê"], en: ["mock", "test double"] }
+  texto: { pt: "Uma peça falsa usada no teste no lugar da verdadeira, como um e-mail que não é enviado.", en: "A fake part used in a test instead of the real one, such as an email that is never sent." }
+  conceito: teste-de-troca
+refatorar:
+  nomes: { pt: ["refatorar", "refatoração"], en: ["refactor", "refactoring"] }
+  texto: { pt: "Melhorar o código por dentro sem mudar o que ele faz.", en: "Improving code on the inside without changing what it does." }
+  conceito: o-que-testar
+funcao:
+  nomes: { pt: ["função", "método"], en: ["function", "method"] }
+  texto: { pt: "Um pedaço de código com nome. Você entrega valores, ela faz o trabalho e pode devolver um resultado. Método é a função que pertence a um objeto.", en: "A named piece of code. You give it values, it does the work and may return a result. A method is a function that belongs to an object." }
+argumento:
+  nomes: { pt: ["argumento", "parâmetro"], en: ["argument", "parameter"] }
+  texto: { pt: "O valor que você entrega para a função. Parâmetro é o nome do espaço; argumento é o que você põe nele.", en: "The value you give a function. The parameter is the name of the slot; the argument is what you put in it." }
+return:
+  nomes: { pt: ["return"], en: ["return"] }
+  texto: { pt: "Encerra a função e devolve um valor para quem chamou.", en: "Ends the function and hands a value back to whoever called it." }
+  conceito: pilha-de-chamadas
+variavel:
+  nomes: { pt: ["variável", "variáveis"], en: ["variable"] }
+  texto: { pt: "Um nome que guarda um valor para usar depois.", en: "A name that holds a value for later use." }
+  conceito: valor-e-referencia
+constante:
+  nomes: { pt: ["constante", "const"], en: ["constant", "const"] }
+  texto: { pt: "Um nome que não pode receber outro valor. No JavaScript, const não impede mudar o que há dentro do objeto.", en: "A name that cannot be given another value. In JavaScript, const does not stop you changing what is inside an object." }
+  conceito: escopo-em-js
+variavel-global:
+  nomes: { pt: ["variável global"], en: ["global variable"] }
+  texto: { pt: "Uma variável que o programa inteiro enxerga e pode mudar. Por isso fica difícil saber quem mudou.", en: "A variable the whole program can see and change. That makes it hard to know who changed it." }
+  conceito: escopo-em-js
+escopo:
+  nomes: { pt: ["escopo"], en: ["scope"] }
+  texto: { pt: "A parte do código onde um nome existe. Fora dela, ele não pode ser usado.", en: "The part of the code where a name exists. Outside it, the name cannot be used." }
+  conceito: escopo-em-js
+laco:
+  nomes: { pt: ["laço", "loop", "while"], en: ["loop", "while"] }
+  texto: { pt: "Um trecho que se repete, uma vez para cada item ou enquanto uma condição vale.", en: "A stretch of code that repeats, once per item or while a condition holds." }
+  conceito: o-que-e-big-o
+laco-duplo:
+  nomes: { pt: ["laço duplo", "laço dentro de laço", "n²"], en: ["nested loop", "n²"] }
+  texto: { pt: "Um laço dentro do outro. Com 1.000 itens, são até 1 milhão de voltas. Fica lento rápido.", en: "A loop inside another. With 1,000 items, that is up to 1 million turns. It gets slow quickly." }
+  conceito: o-que-e-big-o
+condicao:
+  nomes: { pt: ["condição", "if"], en: ["condition", "if"] }
+  texto: { pt: "Uma pergunta de sim ou não no código. Se a resposta é sim, ele faz uma coisa; se não, outra.", en: "A yes-or-no question in code. If yes, it does one thing; if not, another." }
+booleano:
+  nomes: { pt: ["booleano", "true", "false"], en: ["boolean", "true", "false"] }
+  texto: { pt: "Um valor que só pode ser verdadeiro ou falso.", en: "A value that can only be true or false." }
+objeto:
+  nomes: { pt: ["objeto"], en: ["object"] }
+  texto: { pt: "Um pacote de dados com nomes, como { nome: \"Ana\", idade: 30 }. Também pode levar funções junto.", en: "A bundle of named data, such as { name: \"Ana\", age: 30 }. It can carry functions too." }
+  conceito: valor-e-referencia
+classe:
+  nomes: { pt: ["classe"], en: ["class of objects"] }
+  texto: { pt: "Um molde para criar objetos do mesmo tipo, com os mesmos dados e funções. No CSS, é o nome que liga um estilo a um elemento.", en: "A mould for making objects of the same kind, with the same data and functions. In CSS, it is the name that links a style to an element." }
+  conceito: classes-em-js
+lista:
+  nomes: { pt: ["lista", "list"], en: ["list"] }
+  texto: { pt: "Uma sequência de itens em ordem. Dá para pegar pela posição, que quase sempre começa em 0.", en: "A sequence of items in order. You can pick one by position, which usually starts at 0." }
+  conceito: lista-por-dentro
+append:
+  nomes: { pt: ["append"], en: ["append"] }
+  texto: { pt: "Põe um item no fim da lista no Python. Costuma ser rápido, mesmo em lista grande.", en: "Adds an item to the end of a list in Python. It is usually fast, even on a big list." }
+  conceito: lista-por-dentro
+tupla:
+  nomes: { pt: ["tupla", "tuple"], en: ["tuple"] }
+  texto: { pt: "Uma lista que não muda depois de criada, no Python.", en: "A list that cannot change once created, in Python." }
+  conceito: dict-e-set-por-dentro
+dicionario:
+  nomes: { pt: ["dicionário", "dict", "hash map", "hashmap"], en: ["dictionary", "dict", "hash map", "hashmap"] }
+  texto: { pt: "Guarda pares de nome e valor, como uma agenda: pelo nome, acha o telefone na hora, sem percorrer tudo.", en: "Stores pairs of name and value, like a phone book: from the name you get the number at once, without going through it all." }
+  conceito: dict-e-set-por-dentro
+set:
+  nomes: { pt: ["set", "conjunto"], en: ["set"] }
+  texto: { pt: "Uma coleção sem repetidos. É rápida para responder “isto já apareceu?”.", en: "A collection with no repeats. It is fast at answering “have I seen this before?”." }
+  conceito: guardar-o-que-ja-viu
+deque:
+  nomes: { pt: ["deque"], en: ["deque"] }
+  texto: { pt: "Uma fila do Python em que é rápido pôr e tirar dos dois lados. Na lista comum, tirar do começo empurra todo o resto.", en: "A Python queue where adding and removing is fast at both ends. In a plain list, removing from the start shifts everything else." }
+  conceito: deque-e-heap
+arvore:
+  nomes: { pt: ["árvore"], en: ["tree"] }
+  texto: { pt: "Dados em galhos: cada item pode ter filhos, a partir de uma raiz. Uma pasta com pastas dentro é uma árvore.", en: "Data in branches: each item can have children, starting from a root. A folder with folders inside is a tree." }
+  conceito: percorrer-arvore
+grafo:
+  nomes: { pt: ["grafo"], en: ["graph"] }
+  texto: { pt: "Pontos ligados entre si, como cidades e estradas. Diferente da árvore, pode dar voltas.", en: "Points linked to each other, such as cities and roads. Unlike a tree, it can loop back." }
+  conceito: bfs-em-largura
+algoritmo:
+  nomes: { pt: ["algoritmo"], en: ["algorithm"] }
+  texto: { pt: "Uma receita passo a passo para resolver um problema. Para o mesmo problema, umas são muito mais rápidas.", en: "A step-by-step recipe for solving a problem. For the same problem, some are far faster." }
+  conceito: o-que-e-big-o
+busca-binaria:
+  nomes: { pt: ["busca binária"], en: ["binary search"] }
+  texto: { pt: "Procura em uma lista já ordenada olhando o meio e jogando metade fora. Em 1 milhão de itens, bastam uns 20 passos.", en: "Searches a sorted list by looking at the middle and throwing half away. In 1 million items, about 20 steps are enough." }
+  conceito: busca-binaria-na-resposta
+ordenacao:
+  nomes: { pt: ["ordenação", "sort", "sorted"], en: ["sorted"] }
+  texto: { pt: "Pôr os itens em ordem, do menor para o maior ou por outra regra.", en: "Putting items in order, smallest to largest or by another rule." }
+  conceito: ordenar-por-chave
+pior-caso:
+  nomes: { pt: ["pior caso"], en: ["worst case"] }
+  texto: { pt: "A situação em que o código trabalha mais. Você planeja por ela porque uma hora ela acontece.", en: "The situation where the code works hardest. You plan for it because sooner or later it happens." }
+  conceito: o-que-e-big-o
+memoria:
+  nomes: { pt: ["memória", "memória RAM"], en: ["memory", "RAM"] }
+  texto: { pt: "No computador, é onde fica o que está em uso agora. É rápida e some quando o programa fecha. O disco continua.", en: "In a computer, it is where whatever is in use right now is kept. It is fast and gone when the program closes. The disk stays." }
+  conceito: pilha-e-heap
+cpu:
+  nomes: { pt: ["CPU", "processador"], en: ["CPU", "processor"] }
+  texto: { pt: "A parte do computador que faz as contas e executa as instruções.", en: "The part of the computer that does the maths and runs the instructions." }
+  conceito: esperar-ou-calcular
+gpu:
+  nomes: { pt: ["GPU", "placa de vídeo"], en: ["GPU", "graphics card"] }
+  texto: { pt: "Um processador que faz milhares de contas iguais ao mesmo tempo. Desenha o 3D e treina modelos de IA.", en: "A processor that does thousands of similar sums at once. It draws 3D and trains AI models." }
+  conceito: orcamento-de-quadro
+bytes:
+  nomes: { pt: ["byte", "KB", "MB", "GB", "kB"], en: ["byte", "KB", "MB", "GB", "kB"] }
+  texto: { pt: "Medidas de tamanho de dado. Uma letra simples ocupa 1 byte. 1 KB tem cerca de mil, 1 MB um milhão e 1 GB um bilhão.", en: "Sizes of data. A plain letter takes 1 byte. 1 KB is about a thousand, 1 MB a million and 1 GB a billion." }
+  conceito: texto-e-bytes
+milissegundo:
+  nomes: { pt: ["ms", "milissegundo"], en: ["ms", "millisecond"] }
+  texto: { pt: "A milésima parte de um segundo. 100 ms parece instantâneo; 1 segundo já se percebe.", en: "A thousandth of a second. 100 ms feels instant; 1 second is noticeable." }
+  conceito: metricas-e-percentis
+inteiro:
+  nomes: { pt: ["número inteiro", "int", "integer"], en: ["whole number", "int", "integer"] }
+  texto: { pt: "Um número sem vírgula. int é o nome desse tipo em muitas linguagens.", en: "A number with no decimal part. int is the name of that type in many languages." }
+  conceito: dinheiro-exato
+nulo:
+  nomes: { pt: ["nulo", "None", "undefined", "valor nulo"], en: ["None", "undefined", "null value"] }
+  texto: { pt: "A marca de “não tem valor aqui”. Não é zero nem texto vazio. É None no Python, null no JavaScript e no SQL. O JavaScript ainda tem undefined, para o que nunca recebeu valor.", en: "The mark for “no value here”. It is not zero or empty text. It is None in Python, null in JavaScript and SQL. JavaScript also has undefined, for what was never given a value." }
+  conceito: agregacao-e-null
+nan:
+  nomes: { pt: ["NaN"], en: ["NaN"] }
+  texto: { pt: "“Isto não é um número”: o resultado de uma conta sem sentido, como converter “abc” em número. Ele não é igual nem a ele mesmo.", en: "“Not a number”: what you get from a meaningless sum, such as turning “abc” into a number. It is not even equal to itself." }
+  conceito: numeros-com-virgula
+script:
+  nomes: { pt: ["script"], en: ["script"] }
+  texto: { pt: "Um programa pequeno, feito para uma tarefa. Na página, é o arquivo de JavaScript.", en: "A small program made for one task. On a page, it is the JavaScript file." }
+componente:
+  nomes: { pt: ["componente"], en: ["component"] }
+  texto: { pt: "Um pedaço da tela com nome, que você monta e reaproveita, como um botão ou um cartão.", en: "A named piece of the screen that you build and reuse, such as a button or a card." }
+  conceito: props
+estado:
+  nomes: { pt: ["estado", "state", "useState"], en: ["state", "useState"] }
+  texto: { pt: "O que a tela precisa lembrar agora: o texto digitado, o filtro marcado. Quando ele muda, a tela se redesenha.", en: "What the screen must remember right now: the typed text, the chosen filter. When it changes, the screen redraws." }
+  conceito: estado-e-render
+renderizar:
+  nomes: { pt: ["renderizar", "renderização", "render"], en: ["render", "rendering"] }
+  texto: { pt: "Transformar dados em tela. No React, é chamar o componente de novo para saber como a tela deve ficar.", en: "Turning data into a screen. In React, it means calling the component again to learn what the screen should look like." }
+  conceito: quando-renderiza-de-novo
+hook:
+  nomes: { pt: ["hook", "hooks"], en: ["hook"] }
+  texto: { pt: "No React, uma função que começa com use e dá memória ou efeitos ao componente. Em outras ferramentas, é um ponto onde o seu código entra.", en: "In React, a function starting with use that gives a component memory or effects. In other tools, it is a point where your code plugs in." }
+  conceito: hooks-proprios
+useeffect:
+  nomes: { pt: ["useEffect"], en: ["useEffect"] }
+  texto: { pt: "O hook que liga o componente a algo de fora do React, como um relógio ou uma conexão. Para calcular um valor da tela, não precisa dele.", en: "The hook that connects a component to something outside React, such as a timer or a connection. You do not need it to work out a value for the screen." }
+  conceito: quando-usar-efeito
+usememo:
+  nomes: { pt: ["useMemo", "useCallback", "memo"], en: ["useMemo", "useCallback", "memo"] }
+  texto: { pt: "Jeitos do React de guardar um resultado e não refazer o trabalho. Só ajudam quando refazer custa caro: meça antes.", en: "React’s ways of keeping a result instead of redoing the work. They only help when redoing is expensive: measure first." }
+  conceito: memo-e-compilador
+evento:
+  nomes: { pt: ["onclick", "evento de clique", "ouvinte"], en: ["onclick", "click event", "listener"] }
+  texto: { pt: "O aviso de que algo aconteceu na tela, como um clique. O ouvinte é a função que você deixa esperando por ele.", en: "The signal that something happened on screen, such as a click. The listener is the function you leave waiting for it." }
+  conceito: propagacao-de-eventos
+callback:
+  nomes: { pt: ["callback"], en: ["callback"] }
+  texto: { pt: "Uma função que você entrega para outra chamar depois, quando o trabalho terminar.", en: "A function you hand to another one to call later, when the work is done." }
+  conceito: promises
+settimeout:
+  nomes: { pt: ["setTimeout"], en: ["setTimeout"] }
+  texto: { pt: "Pede ao navegador para rodar uma função depois de um tempo. É o tempo mínimo: se ele estiver ocupado, demora mais.", en: "Asks the browser to run a function after some time. It is the minimum wait: if the browser is busy, it takes longer." }
+  conceito: event-loop
+formulario:
+  nomes: { pt: ["formulário"], en: ["form"] }
+  texto: { pt: "A parte da página onde a pessoa preenche e envia dados. O servidor precisa conferir tudo de novo.", en: "The part of a page where a person fills in and sends data. The server has to check all of it again." }
+  conceito: envio-de-formulario
+div:
+  nomes: { pt: ["div"], en: ["div"] }
+  texto: { pt: "Uma caixa do HTML sem significado nenhum. Serve para agrupar. Para botão ou título, use a tag própria.", en: "An HTML box with no meaning. It is for grouping. For a button or heading, use the proper tag." }
+  conceito: html-semantico
+button:
+  nomes: { pt: ["tag button"], en: ["button tag"] }
+  texto: { pt: "O botão do HTML. Já vem funcionando com teclado e leitor de tela, o que uma div não faz.", en: "The HTML button. It works with keyboard and screen reader out of the box, which a div does not." }
+  conceito: html-semantico
+leitor-de-tela:
+  nomes: { pt: ["leitor de tela"], en: ["screen reader"] }
+  texto: { pt: "Um programa que lê a página em voz alta para quem não enxerga. Ele depende das tags certas do HTML.", en: "A program that reads the page aloud for people who cannot see it. It relies on the right HTML tags." }
+  conceito: html-semantico
+layout:
+  nomes: { pt: ["layout"], en: ["layout"] }
+  texto: { pt: "O lugar de cada coisa na tela: o que fica em cima, ao lado, e quanto espaço há entre elas.", en: "Where each thing sits on the screen: what goes above, beside, and how much space is between." }
+  conceito: flex-ou-grid
+flex:
+  nomes: { pt: ["flex", "flexbox"], en: ["flex", "flexbox"] }
+  texto: { pt: "O jeito do CSS de pôr itens em uma linha ou coluna e dividir o espaço entre eles.", en: "The CSS way to place items in a row or column and share the space between them." }
+  conceito: flex-ou-grid
+grid:
+  nomes: { pt: ["grid"], en: ["grid"] }
+  texto: { pt: "O jeito do CSS de montar uma grade com linhas e colunas ao mesmo tempo.", en: "The CSS way to build a grid with rows and columns at once." }
+  conceito: flex-ou-grid
+contraste:
+  nomes: { pt: ["contraste"], en: ["contrast"] }
+  texto: { pt: "A diferença entre a cor do texto e a do fundo. Pouca diferença cansa e some no sol.", en: "The difference between the text colour and the background. Too little is tiring and vanishes in sunlight." }
+  conceito: contraste-de-texto
+pixel:
+  nomes: { pt: ["pixel", "px"], en: ["pixel", "px"] }
+  texto: { pt: "Um pontinho da tela. No CSS, px é uma medida que o navegador ajusta a cada aparelho.", en: "A tiny dot on the screen. In CSS, px is a unit the browser adapts to each device." }
+  conceito: texto-que-acompanha-o-zoom
+lcp:
+  nomes: { pt: ["LCP"], en: ["LCP"] }
+  texto: { pt: "O tempo até aparecer a maior coisa da tela, quase sempre a foto ou o título. O Google considera bom até 2,5 segundos.", en: "The time until the biggest thing on screen appears, usually the photo or heading. Google calls up to 2.5 seconds good." }
+  conceito: core-web-vitals
+cls:
+  nomes: { pt: ["CLS"], en: ["CLS"] }
+  texto: { pt: "Mede o quanto a página pula enquanto carrega. É o botão que foge na hora do clique.", en: "Measures how much the page jumps while loading. It is the button that runs away as you click." }
+  conceito: core-web-vitals
+inp:
+  nomes: { pt: ["INP"], en: ["INP"] }
+  texto: { pt: "Mede quanto a página demora para reagir a um clique, toque ou tecla.", en: "Measures how long the page takes to react to a click, tap or key." }
+  conceito: core-web-vitals
+animacao:
+  nomes: { pt: ["animação"], en: ["animation"] }
+  texto: { pt: "Mudança de posição, tamanho ou cor aos poucos. Na interface, serve para mostrar o que mudou.", en: "A gradual change of position, size or colour. In an interface, it shows what changed." }
+  conceito: movimento-com-proposito
+quadro:
+  nomes: { pt: ["quadros por segundo", "fps"], en: ["frames per second", "fps"] }
+  texto: { pt: "Quantas imagens a tela mostra por segundo. Com 60, sobram uns 16 ms para desenhar cada uma.", en: "How many pictures the screen shows per second. At 60, there are about 16 ms to draw each one." }
+  conceito: orcamento-de-quadro
+modelo-de-ia:
+  nomes: { pt: ["modelo de IA", "modelo de linguagem", "LLM"], en: ["AI model", "language model", "LLM"] }
+  texto: { pt: "Um programa treinado com muito texto que escreve a próxima palavra mais provável. Ele pode errar com a mesma segurança com que acerta.", en: "A program trained on lots of text that writes the most likely next word. It can be wrong as confidently as it is right." }
+  conceito: prever-a-proxima
+ia:
+  nomes: { pt: ["IA", "inteligência artificial"], en: ["AI", "artificial intelligence"] }
+  texto: { pt: "Aqui, quase sempre, um modelo que aprendeu com exemplos em vez de seguir regras escritas por alguém.", en: "Here it nearly always means a model that learned from examples instead of following rules someone wrote." }
+  conceito: prever-a-proxima
+prompt:
+  nomes: { pt: ["prompt"], en: ["prompt"] }
+  texto: { pt: "O texto que você manda para a IA: o pedido, o contexto e as regras.", en: "The text you send to the AI: the request, the context and the rules." }
+  conceito: prompt-claro
+agente:
+  nomes: { pt: ["agente", "agente de IA"], en: ["agent", "AI agent"] }
+  texto: { pt: "Uma IA que usa ferramentas: lê arquivos, roda comandos, vê o resultado e decide o próximo passo.", en: "An AI that uses tools: it reads files, runs commands, looks at the result and decides the next step." }
+  conceito: agente-e-um-laco
+mcp:
+  nomes: { pt: ["MCP"], en: ["MCP"] }
+  texto: { pt: "Um jeito padrão de ligar a IA a ferramentas e dados. A ferramenta é feita uma vez e serve em vários programas.", en: "A standard way to connect AI to tools and data. You build the tool once and it works in many programs." }
+  conceito: o-que-o-mcp-resolve
+skill:
+  nomes: { pt: ["skill"], en: ["skill"] }
+  texto: { pt: "Uma pasta com instruções que a IA abre só quando o assunto aparece.", en: "A folder of instructions the AI opens only when the subject comes up." }
+  conceito: o-que-e-uma-skill
+temperatura:
+  nomes: { pt: ["temperatura"], en: ["temperature"] }
+  texto: { pt: "O quanto a IA varia na escolha das palavras. Baixa, repete mais; alta, arrisca mais.", en: "How much the AI varies its word choice. Low repeats more; high takes more chances." }
+  conceito: prever-a-proxima
+similaridade:
+  nomes: { pt: ["similaridade", "cosseno"], en: ["similarity", "cosine"] }
+  texto: { pt: "Um número que diz o quanto dois textos falam de assuntos parecidos, mesmo com palavras diferentes.", en: "A number that says how close two texts are in subject, even with different words." }
+  conceito: embeddings
+criptografia:
+  nomes: { pt: ["criptografia", "criptografar", "criptografado"], en: ["encryption", "encrypt", "encrypted"] }
+  texto: { pt: "Embaralhar um dado para só quem tem a chave conseguir ler. Diferente do hash, dá para voltar.", en: "Scrambling data so only someone with the key can read it. Unlike a hash, it can be reversed." }
+  conceito: https-e-tls
+segredo:
+  nomes: { pt: ["segredo", "credencial", "credenciais"], en: ["secret", "credential"] }
+  texto: { pt: "Senha ou chave que dá acesso a algo. Não pode ir para o navegador nem para o Git.", en: "A password or key that gives access to something. It must not go to the browser or into Git." }
+  conceito: segredo-vazado
+ataque:
+  nomes: { pt: ["ataque", "invasor", "atacante"], en: ["attack", "attacker"] }
+  texto: { pt: "Alguém usando o sistema de propósito de um jeito que ele não previu, para ver ou mudar o que não devia.", en: "Someone using the system on purpose in a way it did not expect, to see or change what they should not." }
+  conceito: injecao-de-sql
+owasp:
+  nomes: { pt: ["OWASP"], en: ["OWASP"] }
+  texto: { pt: "Um grupo que publica guias gratuitos de segurança na web. O mais conhecido é a lista dos dez riscos mais comuns.", en: "A group that publishes free web security guides. The best known is its list of the ten most common risks." }
+  conceito: injecao-de-sql
+dado-pessoal:
+  nomes: { pt: ["dado pessoal", "LGPD"], en: ["personal data", "LGPD"] }
+  texto: { pt: "Informação que identifica alguém, como nome, CPF ou e-mail. A LGPD é a lei brasileira que diz como ela pode ser usada.", en: "Information that identifies someone, such as name, tax number or email. LGPD is the Brazilian law on how it may be used." }
+  conceito: proposta-contrato-e-lgpd
+cliente-id:
+  nomes: { pt: ["cliente_id", "client_id"], en: ["client_id"] }
+  texto: { pt: "A coluna que diz de qual empresa é cada linha. Todas dividem o mesmo banco, então cada consulta precisa filtrar por ela.", en: "The column that says which company each row belongs to. They all share one database, so every query must filter by it." }
+  conceito: filtro-por-cliente
+regra-de-negocio:
+  nomes: { pt: ["regra de negócio"], en: ["business rule"] }
+  texto: { pt: "Uma regra da empresa, não do computador, como “imóvel alugado não recebe outro contrato”.", en: "A rule of the business, not of the computer, such as “a rented property cannot get another contract”." }
+  conceito: regra-de-negocio-em-exemplos
+contrato-de-codigo:
+  nomes: { pt: ["contrato da função", "contrato da API"], en: ["API contract", "function contract"] }
+  texto: { pt: "O combinado entre quem chama e quem responde: o que entra, o que sai e quais erros podem vir.", en: "The deal between caller and callee: what goes in, what comes out and which errors may come." }
+  conceito: erros-no-contrato
+abstracao:
+  nomes: { pt: ["abstração"], en: ["abstraction"] }
+  texto: { pt: "Esconder os detalhes atrás de um nome simples. Ajuda quando o nome basta; atrapalha quando você sempre precisa abrir para entender.", en: "Hiding details behind a simple name. It helps when the name is enough; it gets in the way when you always have to look inside." }
+  conceito: segregacao-de-interfaces
+over-engineering:
+  nomes: { pt: ["over engineering", "overengineering"], en: ["over-engineering", "overengineering"] }
+  texto: { pt: "Montar algo mais complicado do que o problema pede, para um futuro que talvez não venha.", en: "Building something more complicated than the problem needs, for a future that may never come." }
+  conceito: comparar-trocas
+solid:
+  nomes: { pt: ["SOLID"], en: ["SOLID"] }
+  texto: { pt: "Cinco princípios para organizar código orientado a objetos e deixá-lo mais fácil de mudar.", en: "Five principles for organising object-oriented code so it is easier to change." }
+  conceito: responsabilidade-unica
+legado:
+  nomes: { pt: ["código legado", "sistema legado"], en: ["legacy code", "legacy system"] }
+  texto: { pt: "Código antigo que ainda funciona e é usado, mas dá medo de mudar, quase sempre por falta de testes.", en: "Old code that still works and is used, but is scary to change, usually because it has no tests." }
+  conceito: migracao-sem-perder-dados
+devops:
+  nomes: { pt: ["DevOps", "SRE"], en: ["DevOps", "SRE"] }
+  texto: { pt: "O trabalho de publicar o sistema com segurança e manter ele no ar. SRE é quem cuida disso com metas e medidas.", en: "The work of releasing a system safely and keeping it up. SRE is the role that does it with targets and measurements." }
+  conceito: observar-e-voltar-atras
+qa:
+  nomes: { pt: ["QA"], en: ["QA"] }
+  texto: { pt: "Quem testa o produto procurando falhas antes de as pessoas encontrarem.", en: "Whoever tests the product, looking for faults before people find them." }
+  conceito: o-que-testar
+codigo-aberto:
+  nomes: { pt: ["código aberto", "open source"], en: ["open source"] }
+  texto: { pt: "Um programa cujo código qualquer um pode ler. A licença diz o que dá para fazer com ele.", en: "A program whose code anyone can read. The licence says what you may do with it." }
+licenca:
+  nomes: { pt: ["licença", "licença MIT", "ODbL"], en: ["licence", "license", "MIT licence", "ODbL"] }
+  texto: { pt: "O texto que diz o que outros podem fazer com um código ou uma base de dados, e o que pedem em troca.", en: "The text that says what others may do with some code or data, and what is asked in return." }
+documentacao:
+  nomes: { pt: ["documentação", "docs", "MDN"], en: ["documentation", "docs", "MDN"] }
+  texto: { pt: "O manual escrito por quem fez a ferramenta. A MDN é a referência de HTML, CSS e JavaScript.", en: "The manual written by whoever made the tool. MDN is the reference for HTML, CSS and JavaScript." }
+  conceito: conferir-a-fonte
+readme:
+  nomes: { pt: ["README"], en: ["README"] }
+  texto: { pt: "O arquivo que apresenta um projeto: o que ele faz, como instalar e como usar.", en: "The file that introduces a project: what it does, how to install it and how to use it." }
+leetcode:
+  nomes: { pt: ["LeetCode", "NeetCode"], en: ["LeetCode", "NeetCode"] }
+  texto: { pt: "Sites de exercícios de programação no estilo das entrevistas.", en: "Sites with coding exercises in the style of interviews." }
+  conceito: atacar-um-problema-novo
+star:
+  nomes: { pt: ["método STAR", "STAR"], en: ["STAR method", "STAR"] }
+  texto: { pt: "Um jeito de contar uma história na entrevista: situação, tarefa, ação e resultado.", en: "A way to tell a story in an interview: situation, task, action and result." }
+senioridade:
+  nomes: { pt: ["júnior", "pleno", "sênior"], en: ["junior", "mid-level", "senior"] }
+  texto: { pt: "Níveis de experiência. O que muda é o tamanho do problema que a pessoa resolve sem ajuda e as decisões que ela sustenta.", en: "Levels of experience. What changes is the size of the problem someone solves without help and the decisions they can defend." }
+rfc:
+  nomes: { pt: ["RFC"], en: ["RFC"] }
+  texto: { pt: "Um documento público que define como algo da internet funciona, como o HTTP. Em empresas, também é o texto que propõe uma mudança.", en: "A public document that defines how part of the internet works, such as HTTP. In companies, it is also a text proposing a change." }
+  conceito: registrar-uma-decisao
+sdk:
+  nomes: { pt: ["SDK"], en: ["SDK"] }
+  texto: { pt: "Um pacote que uma empresa entrega para facilitar o uso do serviço dela no seu código.", en: "A package a company provides to make its service easier to use from your code." }
+  conceito: o-que-e-uma-api
+gateway:
+  nomes: { pt: ["gateway"], en: ["gateway"] }
+  texto: { pt: "Uma porta de entrada única. Recebe os pedidos e manda cada um ao lugar certo. No pagamento, é quem liga a loja ao banco.", en: "A single way in. It receives requests and sends each to the right place. In payments, it connects the shop to the bank." }
+  conceito: monolito-e-microsservicos
+crud:
+  nomes: { pt: ["CRUD"], en: ["CRUD"] }
+  texto: { pt: "As quatro ações básicas com dados: criar, ler, atualizar e apagar.", en: "The four basic things you do with data: create, read, update and delete." }
+  conceito: recursos-e-rotas
+desempenho:
+  nomes: { pt: ["desempenho", "performance"], en: ["performance"] }
+  texto: { pt: "O quanto o programa é rápido e quanto gasta para isso. Meça antes de mudar.", en: "How fast the program is and how much it spends to get there. Measure before changing." }
+  conceito: achar-o-gargalo
+requisito:
+  nomes: { pt: ["requisito"], en: ["requirement"] }
+  texto: { pt: "Algo que o sistema precisa fazer ou respeitar. “Responder em 1 segundo” também é um.", en: "Something the system must do or respect. “Answer within 1 second” is one too." }
+  conceito: roteiro-de-system-design
+mvp:
+  nomes: { pt: ["MVP"], en: ["MVP"] }
+  texto: { pt: "A menor versão que já resolve o problema de alguém. Serve para aprender antes de construir o resto.", en: "The smallest version that already solves someone’s problem. It is for learning before building the rest." }
+  conceito: comparar-trocas
+pedido:
+  nomes: { pt: ["pedido"], en: ["order"] }
+  texto: { pt: "Na web, é a mensagem que o navegador manda ao servidor, como “me dê esta página”. Em exemplos de loja, é a compra do cliente.", en: "In shop examples, it is what a customer bought. With lists, it is which item comes first." }
