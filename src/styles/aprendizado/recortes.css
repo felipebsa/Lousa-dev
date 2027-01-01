@@ -103,6 +103,8 @@
     .mapa-assuntos a:hover img { translate: 0 -4px; rotate: -4deg; }
     .mapa-assuntos a:hover span { text-decoration: underline; text-decoration-color: var(--focus); text-decoration-thickness: 2px; text-underline-offset: 3px; }
     .mapa-assuntos small { display: inline-block; margin-left: .45rem; font-size: .85rem; color: var(--brown); }
+    /* Em celular estreito o desenho encolhe para "Fundamentos" caber sem partir. */
+    @media (max-width: 400px) { .mapa-assuntos a { gap: .5rem; font-size: 1rem; } .mapa-assuntos img { width: 2.6rem; height: 2.6rem; } .mapa-assuntos ul { column-gap: .6rem; } }
     /* O filtro acompanha a rolagem. */
     .aulas-filtro { position: sticky; z-index: 5; top: 0; margin-bottom: -1.2rem; }
     .aulas-filtro[hidden] { display: none; }
