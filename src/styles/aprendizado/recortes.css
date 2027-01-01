@@ -78,7 +78,7 @@
       .topo .atalho-revisar { display: none; } /* está no menu e em "Ver tudo" */
       .topo .botao-tudo { margin-inline: 0 .35rem; padding-inline: .7rem; }
     }
-    @media (max-width: 380px) { .topo { gap: .25rem; } .topo .botao-tudo { margin-right: .1rem; padding-inline: .45rem; } .topo .botao-tudo svg { display: none; } }
+    @media (max-width: 380px) { .topo { gap: .25rem; padding-inline: .7rem; } .topo .atalho { margin-right: 0; padding-inline: .2rem; } .topo .botao-tudo { margin-right: .1rem; padding-inline: .45rem; } .topo .botao-tudo svg { display: none; } }
 
     /* Ver tudo. */
     .aulas { max-width: 82rem; margin: 0 auto; padding: 2rem var(--m) 0; }
