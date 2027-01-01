@@ -16,6 +16,7 @@ quiz:
   - pergunta:
       pt: "Qual destes pedidos fica no primeiro degrau?"
       en: "Which of these requests stays on the first rung?"
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Me faça uma pergunta sobre por que Ana aparece duas vezes", en: "Ask me one question about why Ana shows up twice" }

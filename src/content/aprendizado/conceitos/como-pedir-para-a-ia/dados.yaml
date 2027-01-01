@@ -17,6 +17,7 @@ quiz:
   - pergunta:
       pt: "Qual pedido deixa mais do trabalho com você?"
       en: "Which request leaves more of the work with you?"
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Aqui está minha função, que devolve 1 para todos. Não a corrija: me faça uma pergunta que me ajude a achar o erro", en: "Here is my function, which returns 1 for everyone. Do not fix it: ask me one question that helps me find the bug" }

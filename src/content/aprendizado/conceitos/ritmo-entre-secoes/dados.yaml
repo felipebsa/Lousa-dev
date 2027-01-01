@@ -25,6 +25,7 @@ quiz:
       - texto: { pt: "Falta uma cor no título", en: "The title lacks a color" }
         explica: { pt: "A cor não resolve o pertencimento.", en: "Color does not settle belonging." }
   - pergunta: { pt: "Qual conjunto de espaços é mais fácil de manter?", en: "Which spacing set is easiest to maintain?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "4, 8, 16, 32, 64", en: "4, 8, 16, 32, 64" }

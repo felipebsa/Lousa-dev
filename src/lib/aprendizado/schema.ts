@@ -15,6 +15,8 @@ const video = z.strictObject({
 
 const pergunta = z.strictObject({
   pergunta: bi,
+  /** Não dá para responder sem ver as opções ("Qual destes..."): em Revisar, continua de alternativas. */
+  so_alternativas: z.boolean().default(false),
   alternativas: z
     .array(z.strictObject({ texto: bi, explica: bi, correta: z.boolean().default(false) }))
     .min(2)

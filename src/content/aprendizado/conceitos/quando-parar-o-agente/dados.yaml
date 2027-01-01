@@ -18,6 +18,7 @@ quiz:
   - pergunta:
       pt: "Qual limite pega um agente que consulta o mesmo pedido sem parar?"
       en: "Which limit catches an agent querying the same order forever?"
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Detectar a mesma chamada repetida e o máximo de voltas", en: "Detecting the repeated call and the maximum turns" }

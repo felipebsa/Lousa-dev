@@ -27,6 +27,7 @@ quiz:
   - pergunta:
       pt: "Qual teste tem mais chance de achar o erro?"
       en: "Which test is most likely to find the bug?"
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Um nome que termina com t antes da extensão", en: "A name ending in t before the extension" }

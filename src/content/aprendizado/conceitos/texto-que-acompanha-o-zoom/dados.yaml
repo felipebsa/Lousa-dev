@@ -19,6 +19,7 @@ fontes:
   - { titulo: "Adrian Roselli: Responsive Type and Zoom", url: "https://adrianroselli.com/2019/12/responsive-type-and-zoom.html", acessado: 2026-12-24 }
 quiz:
   - pergunta: { pt: "Alguém configurou letra maior no navegador. Qual texto respeita isso?", en: "Someone set a larger default font in the browser. Which text respects it?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "font-size: 1rem", en: "font-size: 1rem" }
@@ -37,6 +38,7 @@ quiz:
       - texto: { pt: "vw só funciona no celular", en: "vw only works on phones" }
         explica: { pt: "Funciona em qualquer tela.", en: "It works on any screen." }
   - pergunta: { pt: "Qual clamp segue a recomendação da MDN?", en: "Which clamp follows MDN's advice?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "clamp(1rem, 2.5vw, 2rem)", en: "clamp(1rem, 2.5vw, 2rem)" }

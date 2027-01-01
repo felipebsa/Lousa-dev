@@ -41,7 +41,7 @@ test("vale o mais recente entre a aula aberta e o último conceito", () => {
 
 test("conta só as revisões que venceram", () => {
   const cartao = (vence: number) => ({ caixa: 1, vence, quando: 0 });
-  assert.deepEqual(revisoesDeHoje({ a: cartao(5), b: cartao(10), c: cartao(11) }, 10), { quantas: 2, minutos: 1 });
+  assert.deepEqual(revisoesDeHoje({ a: cartao(5), b: cartao(10), c: cartao(11) }, 10), { quantas: 2, minutos: 2 });
   assert.deepEqual(revisoesDeHoje({}, 10), { quantas: 0, minutos: 0 });
 });
 

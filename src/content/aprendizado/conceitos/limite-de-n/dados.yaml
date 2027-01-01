@@ -20,6 +20,7 @@ fontes:
   acessado: *id001
 quiz:
 - pergunta: {pt: 'n = 200 mil e 1 segundo. Qual solução tem chance?', en: 'n = 200 thousand and 1 second. Which solution has a chance?'}
+  so_alternativas: true
   alternativas:
   - correta: true
     texto: {pt: 'Ordenar e percorrer uma vez, O(n log n)', en: 'Sort and walk once, O(n log n)'}

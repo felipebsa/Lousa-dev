@@ -36,6 +36,7 @@ quiz:
       - texto: { pt: "Conferir se o layout funciona no celular", en: "To check the layout works on a phone" }
         explica: { pt: "Celular se testa na largura do celular.", en: "Phones are tested at phone width." }
   - pergunta: { pt: "Qual jeito de rebaixar um texto secundário pede cuidado?", en: "Which way of demoting secondary text needs care?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Deixar o cinza bem claro", en: "Making the gray very light" }

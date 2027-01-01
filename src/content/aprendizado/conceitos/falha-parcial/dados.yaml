@@ -37,6 +37,7 @@ quiz:
   - texto: {pt: "Para aumentar a chance de a resposta vir certa na tentativa seguinte", en: "To raise the chance of getting a correct answer on the next attempt"}
     explica: {pt: O sorteio só muda o momento., en: Jitter only changes the moment.}
 - pergunta: {pt: 'Qual chamada é mais segura para repetir sem nenhum cuidado?', en: 'Which call is safest to retry with no extra care?'}
+  so_alternativas: true
   alternativas:
   - correta: true
     texto: {pt: Consultar o saldo, en: Reading the balance}

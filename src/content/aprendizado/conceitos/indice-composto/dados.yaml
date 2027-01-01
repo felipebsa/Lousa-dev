@@ -14,6 +14,7 @@ fontes:
   - {"titulo": "PostgreSQL 19: Partial Indexes", "url": "https://www.postgresql.org/docs/current/indexes-partial.html", "acessado": "2026-12-24"}
 quiz:
   - pergunta: {"pt": "Índice (client_id, status). Qual filtro aproveita melhor?", "en": "Index (client_id, status). Which filter uses it best?"}
+    so_alternativas: true
     alternativas:
       - {"texto": {"pt": "client_id = 42 e status = 'aberto'", "en": "client_id = 42 and status = 'open'"}, "explica": {"pt": "As duas colunas da frente estreitam o trecho lido.", "en": "Both leading columns narrow the part read."}, "correta": true}
       - {"texto": {"pt": "status = 'aberto' sozinho, por estar no índice", "en": "status = 'open' alone, since it is in the index"}, "explica": {"pt": "Sem a coluna da frente, os abertos estão espalhados.", "en": "Without the leading column, the open ones are scattered."}}

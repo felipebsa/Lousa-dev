@@ -15,6 +15,7 @@ fontes:
   - { titulo: "Claude: Pricing", url: "https://platform.claude.com/docs/en/about-claude/pricing", acessado: 2026-12-24 }
 quiz:
   - pergunta: { pt: "A conta dobrou. Qual registro responde por quê?", en: "The bill doubled. Which log answers why?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Tokens por chamada com a versão do prompt", en: "Tokens per call with the prompt version" }

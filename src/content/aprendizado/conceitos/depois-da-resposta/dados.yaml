@@ -18,6 +18,7 @@ codigo:
 - {repo: LocTis, commit: aa5384ab89ee70c95060e2b6d914a9c3b5404ca1, caminho: backend/app/routes/landlord.py, linhas: 68-79}
 quiz:
 - pergunta: {pt: 'Qual destes pode sair depois da resposta?', en: 'Which of these can happen after the response?'}
+  so_alternativas: true
   alternativas:
   - correta: true
     texto: {pt: Enviar o e-mail de recibo, en: Sending the receipt email}

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { anotar, montarFila, proximaData, vencimento, type Agenda } from "../src/scripts/aprendizado/revisao.ts";
+import { adiar, anotar, montarFila, proximaData, vencimento, type Agenda } from "../src/scripts/aprendizado/revisao.ts";
 
 const itens = ["a:1", "a:2", "b:1", "b:2", "c:1"].map((chave) => ({ chave, conceito: chave[0]!, nivel: chave[0] === "c" ? 1 : 2 }));
 const hora = (dia: number, h: number) => new Date(2027, 0, dia, h).getTime(); // horário local
@@ -46,4 +46,11 @@ test("quem revisa todo dia encontra a pergunta mesmo chegando mais cedo, e a mad
 test("o que foi guardado para depois entra antes das outras perguntas novas", () => {
   assert.deepEqual(chaves(montarFila(itens, {}, new Set(["c"]), 0, 10, new Set(["b"]))), ["b:1", "b:2", "c:1"]);
   assert.deepEqual(chaves(montarFila(itens, {}, new Set(), 0, 10, new Set(["b"]))), ["b:1", "b:2"]);
+});
+
+test("rever outro dia: some até o dia seguinte e aí volta antes do que venceu", () => {
+  const agenda: Agenda = { "a:1": adiar(hora(1, 20)), "a:2": anotar(undefined, true, hora(1, 20)) };
+  assert.deepEqual(chaves(montarFila(itens, agenda, new Set(["a"]), hora(1, 21))), []);
+  assert.equal(proximaData(itens, agenda, hora(1, 21)), hora(2, 4));
+  assert.deepEqual(chaves(montarFila(itens, agenda, new Set(["a"]), hora(2, 19))), ["a:1", "a:2"]);
 });

@@ -22,6 +22,7 @@ quiz:
       - texto: { pt: "0 s", en: "0 s" }
         explica: { pt: "A espera não some.", en: "Waiting does not vanish." }
   - pergunta: { pt: "Qual caso async não melhora?", en: "Which case does async not improve?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Comprimir um arquivo grande no próprio processo", en: "Compressing a large file in the same process" }

@@ -14,6 +14,7 @@ fontes:
   - {"titulo": "Martin Fowler: Who Needs an Architect?", "url": "https://martinfowler.com/ieeeSoftware/whoNeedsArchitect.pdf", "acessado": "2026-12-24"}
 quiz:
   - pergunta: {"pt": "Qual destas é mais uma decisão de arquitetura?", "en": "Which of these is more of an architecture decision?"}
+    so_alternativas: true
     alternativas:
       - {"correta": true, "texto": {"pt": "Guardar só o pagamento e calcular a cobrança a partir do contrato", "en": "Store only payments and compute charges from the contract"}, "explica": {"pt": "Mudar depois exige mexer em dados e em quem os lê.", "en": "Changing later means touching data and everyone who reads it."}}
       - {"texto": {"pt": "O nome que se dá à variável que guarda o valor do pagamento dentro de uma função", "en": "The name given to the variable holding the payment amount inside one function"}, "explica": {"pt": "Muda-se em segundos.", "en": "It changes in seconds."}}

@@ -14,6 +14,7 @@ fontes:
   - {"titulo": "MDN: CSS and JavaScript animation performance", "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/CSS_JavaScript_animation_performance", "acessado": "2026-12-24"}
 quiz:
   - pergunta: {"pt": "Qual tende a ser mais barato de animar?", "en": "Which tends to be cheaper to animate?"}
+    so_alternativas: true
     alternativas:
       - {"correta": true, "texto": {"pt": "transform", "en": "transform"}, "explica": {"pt": "Não muda o lugar dos vizinhos.", "en": "It does not move neighbours."}}
       - {"texto": {"pt": "width", "en": "width"}, "explica": {"pt": "Obriga a recalcular o layout.", "en": "It forces layout again."}}

@@ -32,6 +32,9 @@ export function anotar(cartao: Cartao | undefined, certo: boolean, agora: number
   return { caixa, vence: vencimento(agora, DIAS[caixa]!), quando: agora };
 }
 
+/** Ainda não soube explicar: volta para a caixa 0, mas só no dia seguinte, porque acabou de ler a explicação. */
+export const adiar = (agora: number): Cartao => ({ caixa: 0, vence: vencimento(agora, 1), quando: agora });
+
 export interface Item {
   chave: string;
   conceito: string;
@@ -51,8 +54,9 @@ export function montarFila<T extends Item>(itens: T[], agenda: Agenda, vistos: R
     const c = agenda[item.chave];
     if (!c) {
       if (vistos.size + guardados.size === 0 || vistos.has(item.conceito) || guardados.has(item.conceito)) novos.push(item);
-    } else if (c.caixa === 0) errados.push(item);
-    else if (c.vence <= agora) vencidos.push(item);
+    } else if (c.vence > agora) continue;
+    else if (c.caixa === 0) errados.push(item);
+    else vencidos.push(item);
   }
   errados.sort((a, b) => agenda[a.chave]!.quando - agenda[b.chave]!.quando);
   vencidos.sort((a, b) => agenda[a.chave]!.vence - agenda[b.chave]!.vence);

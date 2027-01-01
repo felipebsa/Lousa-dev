@@ -30,6 +30,7 @@ quiz:
   - pergunta:
       pt: "Latência importa mais em qual caso?"
       en: "When does latency matter most?"
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Chat em que a pessoa espera na tela", en: "A chat where the person waits on screen" }

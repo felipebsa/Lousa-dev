@@ -16,6 +16,7 @@ fontes:
   - { titulo: "MDN: Using CSS custom properties (variables)", url: "https://developer.mozilla.org/docs/Web/CSS/Using_CSS_custom_properties", acessado: 2026-12-24 }
 quiz:
   - pergunta: { pt: "Qual nome de variável sobrevive melhor a um tema escuro?", en: "Which variable name survives a dark theme best?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "--surface", en: "--surface" }

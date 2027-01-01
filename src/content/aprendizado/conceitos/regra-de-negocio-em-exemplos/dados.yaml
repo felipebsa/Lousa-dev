@@ -29,6 +29,7 @@ quiz:
       - texto: { pt: "Um exemplo", en: "An example" }
         explica: { pt: "É verde.", en: "That is green." }
   - pergunta: { pt: "Melhor pergunta?", en: "Best question?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Como foi o último cancelamento?", en: "How did the last cancellation go?" }

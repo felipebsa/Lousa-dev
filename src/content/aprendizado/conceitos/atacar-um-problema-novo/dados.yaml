@@ -39,6 +39,7 @@ quiz:
   - texto: {pt: Ser enviada sempre, en: To always be submitted}
     explica: {pt: Pode não passar no limite., en: It may not fit the limit.}
 - pergunta: {pt: 'Qual destes é um caso extremo?', en: 'Which of these is an edge case?'}
+  so_alternativas: true
   alternativas:
   - correta: true
     texto: {pt: lista com um item só, en: a list with a single item}
