@@ -1,8 +1,10 @@
 /** Leitura do painel de stacks: linguagens, ferramentas e caminhos, já com as ligações conferidas. */
 import { getCollection } from "astro:content";
 import type { Lang } from "../../i18n/aprendizado";
+import { uiStacks } from "../../i18n/aprendizado-stacks";
 import { conteudo } from "./conteudo";
 import { rotas } from "./rotas";
+import { GRUPOS } from "./schema-stack";
 import { sistemas } from "./sistemas";
 import { tradeOffs } from "./trade-offs";
 import { traduz } from "./traduz";
@@ -58,3 +60,14 @@ async function ler() {
   return { linguagens, tecnologias, caminhos, carreiras, trilhas: trilhas.filter((t) => t.data.aulas.length > 0), peca, pagina };
 }
 export const stacks = () => (import.meta.env.DEV ? ler() : (cache ??= ler()));
+
+/** Cada grupo é uma folha da pilha e, em Stacks, a faixa da mesma cor. */
+export const TONS = { linguagens: "#faf0d2", tela: "#625d33", servidor: "#cfa066", dados: "#5a3c24", ia: "#f7ebc8", apps: "#474525", "no-ar": "#cfa066", qualidade: "#74482a" } as const;
+export async function camadasDaPilha(lang: Lang) {
+  const { linguagens, tecnologias } = await stacks();
+  const t = uiStacks[lang];
+  return [
+    { id: "linguagens" as const, nome: t.linguagens[0]!, pecas: linguagens.map((l) => l.id) },
+    ...GRUPOS.map((g) => ({ id: g, nome: t.grupos[g][0]!, pecas: tecnologias.filter((x) => x.data.grupo === g).map((x) => x.id) })),
+  ].map((g) => ({ ...g, tom: TONS[g.id] }));
+}

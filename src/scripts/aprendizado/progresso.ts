@@ -25,6 +25,7 @@ export const CHAVE_RESPOSTAS = "aprendizado:respostas:v1";
 export const CHAVE_SIMULADOS = "aprendizado:simulados:v1";
 export const CHAVE_VISITA = "aprendizado:visita:v1";
 export const CHAVE_GUARDADOS = "aprendizado:guardados:v1";
+export const CHAVE_PILHA = "aprendizado:sua-pilha:v1";
 export const CHAVE_TRECHOS = "aprendizado:sem-explicacao:v1";
 
 /** Um trecho que a pessoa selecionou e o site não soube explicar: mostra que nota escrever primeiro. */
@@ -32,6 +33,15 @@ export interface Trecho {
   trecho: string;
   pagina: string;
   quando: number;
+}
+
+/** O que a pessoa marcou em "Sua pilha". */
+export interface SuaPilha {
+  /** Id da carreira; vazio quando quer só firmar o que usa. */
+  objetivo?: string;
+  usa: string[];
+  /** Por conceito: 0 não sei, 1 mais ou menos, 2 explico. */
+  respostas: Record<string, 0 | 1 | 2>;
 }
 
 /** A última aula em que a pessoa ficou lendo. */
@@ -178,6 +188,16 @@ export function criarProgresso(obterArmazem: () => Armazem, agora: () => number 
       guardar(CHAVE_LISTA, tem ? atual.filter((x) => x !== id) : [...atual, id]);
       return !tem;
     },
+    suaPilha(): SuaPilha {
+      const p = obter(CHAVE_PILHA) as Partial<SuaPilha> | undefined;
+      const respostas = Object.entries(p?.respostas ?? {}).filter(([, n]) => n === 0 || n === 1 || n === 2);
+      return {
+        ...(typeof p?.objetivo === "string" ? { objetivo: p.objetivo } : {}),
+        usa: Array.isArray(p?.usa) ? p.usa.filter((x) => typeof x === "string") : [],
+        respostas: Object.fromEntries(respostas),
+      };
+    },
+    salvarSuaPilha: (pilha: SuaPilha) => guardar(CHAVE_PILHA, pilha),
     guardados,
     /** Guarda ou tira uma microaula de Revisar. Devolve se ficou guardada. */
     alternarGuardado(chave: string) {

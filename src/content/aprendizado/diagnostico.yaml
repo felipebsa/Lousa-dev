@@ -1,0 +1,84 @@
+# Sua pilha (/stacks/sua-pilha): o que perguntar a quem usa cada peça. A chave é o id da linguagem ou da ferramenta.
+# `estudar`: conceitos deste site, do mais importante para o menos. Com poucas peças marcadas, a página desce na lista.
+# `serve`: peças que fazem o mesmo papel; quem usa uma delas não recebe esta como falta.
+# Peça sem aula aqui fica fora do arquivo: a página diz que ainda não há aula e aponta a documentação.
+
+# Linguagens
+python: { estudar: [erro-engolido, anotacoes-de-tipo-em-python, dict-e-set-por-dentro, with-em-python, decorators-em-python, geradores-em-python] }
+javascript: { estudar: [async-await, valor-e-referencia, fetch-e-erros-http, closures, event-loop, promises] }
+typescript: { estudar: [tipo-nao-valida-dado-de-fora, tipos-que-evitam-erro, async-await, fetch-e-erros-http] }
+sql: { estudar: [inner-e-left-join, indice, injecao-de-sql, group-by, transacao, join-que-multiplica] }
+java: { estudar: [injecao-de-dependencia, condicao-de-corrida, inversao-de-dependencia, padrao-strategy] }
+csharp: { estudar: [injecao-de-dependencia, inversao-de-dependencia, padrao-strategy, segregacao-de-interfaces] }
+go: { estudar: [condicao-de-corrida, processo-e-thread, segregacao-de-interfaces] }
+c: { estudar: [ponteiro, pilha-e-heap, string-em-c, vetor-em-c, erros-de-memoria] }
+cpp: { estudar: [vector-em-cpp, pilha-e-heap, map-e-set, priority-queue, erros-de-memoria] }
+rust: { estudar: [pilha-e-heap, condicao-de-corrida, processo-e-thread] }
+php: { estudar: [injecao-de-sql, sessao-e-token, xss] }
+ruby: { estudar: [n-mais-um, separacao-de-assuntos] }
+
+# Tela
+html: { estudar: [html-semantico, envio-de-formulario, navegar-pelo-teclado, html-antes-de-aria] }
+css: { estudar: [modelo-de-caixa, cascata-e-especificidade, flex-ou-grid, grade-que-se-ajusta] }
+tailwind: { estudar: [classes-utilitarias, tokens-e-temas] }
+react: { estudar: [estado-e-render, quando-usar-efeito, quando-renderiza-de-novo, chaves-em-listas, resposta-atrasada, html-perigoso-no-react], serve: [vue, angular, svelte] }
+nextjs: { estudar: [servidor-e-cliente-no-next, renderizacao-no-next, cache-no-next, server-functions-e-back-end], serve: [astro] }
+vue: { estudar: [rotas-e-url, resposta-atrasada] }
+angular: { estudar: [injecao-de-dependencia, rotas-e-url, resposta-atrasada] }
+svelte: { estudar: [rotas-e-url, resposta-atrasada] }
+astro: { estudar: [core-web-vitals, como-o-google-encontra] }
+threejs: { estudar: [cena-camera-renderizador, loop-e-delta-time, orcamento-de-quadro, liberar-o-que-criou] }
+
+# Servidor
+nodejs: { estudar: [event-loop, variaveis-de-ambiente, async-await] }
+express: { estudar: [erros-na-api, metodos-http, cors, sessao-e-token] }
+nestjs: { estudar: [injecao-de-dependencia, rota-servico-repositorio, autorizacao-por-dono] }
+fastapi: { estudar: [validacao-com-pydantic, autorizacao-por-dono, chamada-que-bloqueia, rota-servico-repositorio, idempotencia], serve: [django, flask, express, nestjs, spring, dotnet, laravel, rails] }
+django: { estudar: [n-mais-um, migracao-de-banco, csrf, autorizacao-por-dono] }
+flask: { estudar: [recursos-e-rotas, sessao-e-token, injecao-de-sql] }
+spring: { estudar: [inversao-de-controle, transacao, autorizacao-por-dono, n-mais-um] }
+dotnet: { estudar: [autorizacao-por-dono, injecao-de-dependencia, rota-servico-repositorio] }
+laravel: { estudar: [n-mais-um, migracao-de-banco, csrf, autorizacao-por-dono] }
+rails: { estudar: [n-mais-um, migracao-de-banco, csrf, autorizacao-por-dono] }
+
+# Dados
+postgresql: { estudar: [explain, transacao, lock, chaves-e-restricoes, migracao-sem-perder-dados, mvcc], serve: [mysql] }
+mysql: { estudar: [indice, chaves-e-restricoes, transacao, explain] }
+sqlite: { estudar: [arquivo-ou-banco, transacao] }
+mongodb: { estudar: [normalizacao, json-e-tipos] }
+redis: { estudar: [cache-e-dado-velho, varias-instancias] }
+elasticsearch: { estudar: [log-util, busca-hibrida-e-reranking] }
+kafka: { estudar: [gravar-e-avisar, idempotencia, depois-da-resposta] }
+
+# Análise e IA
+numpy: { estudar: [numeros-com-virgula, custo-escondido] }
+pandas: { estudar: [join-que-multiplica, datas-e-fuso, agregacao-e-null], serve: [r] }
+jupyter: { serve: [r] }
+scikit-learn: { estudar: [treino-ajuste-e-prompt], serve: [pytorch, tensorflow] }
+pytorch: { estudar: [treino-ajuste-e-prompt, embeddings], serve: [tensorflow] }
+tensorflow: { estudar: [treino-ajuste-e-prompt, embeddings] }
+
+# Apps, jogos e 3D
+android: { serve: [react, flutter] }
+unity: { estudar: [loop-e-delta-time, orcamento-de-quadro], serve: [unreal, godot, threejs] }
+unreal: { estudar: [loop-e-delta-time, orcamento-de-quadro] }
+godot: { estudar: [loop-e-delta-time, orcamento-de-quadro] }
+blender: { estudar: [nomes-origem-e-escala, enxugar-um-modelo, exportar-para-glb] }
+
+# No ar
+git: { estudar: [git-commit-ramo-e-head, git-merge-e-rebase, segredo-vazado] }
+github: { estudar: [pull-request-pequeno, revisao-de-codigo] }
+githubactions: { estudar: [integracao-continua, publicar-nao-e-liberar] }
+docker: { estudar: [imagem-e-camadas, container-e-volume, variaveis-de-ambiente] }
+kubernetes: { estudar: [varias-instancias, publicacao-canario] }
+linux: { estudar: [permissao-e-codigo-de-saida, pipes-e-filtros] }
+nginx: { estudar: [https-e-tls, ip-e-dns] }
+aws: { estudar: [quem-cuida-do-que, o-que-e-nuvem, backup-que-restaura], serve: [azure, googlecloud] }
+azure: { estudar: [quem-cuida-do-que, o-que-e-nuvem, backup-que-restaura] }
+googlecloud: { estudar: [quem-cuida-do-que, o-que-e-nuvem, backup-que-restaura], serve: [aws, azure] }
+
+# Testes e desenho
+pytest: { estudar: [o-que-testar, banco-isolado-no-teste] }
+vitest: { estudar: [testar-componentes, o-que-testar] }
+playwright: { estudar: [teste-de-ponta-a-ponta] }
+figma: { estudar: [hierarquia-visual, escala-de-tamanhos, contraste-de-texto] }

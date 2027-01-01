@@ -47,7 +47,7 @@
     .rodape p { flex: 0 1 auto; font-weight: 500; }
     .rodape ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; list-style: none; margin: 0; padding: 0; }
     .rodape a, .rodape a:hover { color: var(--claro); }
-    main:not(:has(.com-decisao, .com-solo)) + .rodape { margin-top: 3rem; padding-top: 9rem; background: url("/papel/solo.webp") 50% 0 / max(100%, 1500px) 20rem no-repeat, linear-gradient(transparent 3rem, #302f1b 3rem); }
+    main:not(:has(.com-decisao, .com-solo)) ~ .rodape { margin-top: 3rem; padding-top: 9rem; background: url("/papel/solo.webp") 50% 0 / max(100%, 1500px) 20rem no-repeat, linear-gradient(transparent 3rem, #302f1b 3rem); }
 
     .botao { border-radius: 6px; font-weight: 500; font-size: 1rem; border-color: var(--border-strong); }
     .botao-forte { border-color: var(--primary); }
