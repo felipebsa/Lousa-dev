@@ -41,6 +41,7 @@ quiz:
   - pergunta:
       pt: "Qual ação pede confirmação humana?"
       en: "Which action calls for human confirmation?"
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Devolver dinheiro", en: "Refunding money" }

@@ -13,6 +13,7 @@ fontes:
   - { titulo: "Claude Code Docs: Best practices for Claude Code", url: "https://code.claude.com/docs/en/best-practices", acessado: 2026-12-24 }
 quiz:
   - pergunta: { pt: "Qual pedido dá um critério de pronto?", en: "Which request gives a definition of done?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "\"Pedido de R$ 50 com cupom de R$ 80 deve dar total zero; rode o teste\"", en: "\"A R$ 50 order with an R$ 80 coupon must total zero; run the test\"" }

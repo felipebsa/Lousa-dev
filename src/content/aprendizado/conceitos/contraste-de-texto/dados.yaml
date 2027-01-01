@@ -26,6 +26,7 @@ quiz:
       - texto: { pt: "Sim, porque 3:1 é o mínimo para qualquer texto", en: "Yes, because 3:1 is the minimum for any text" }
         explica: { pt: "3:1 vale para texto grande e componentes.", en: "3:1 is for large text and components." }
   - pergunta: { pt: "Qual texto pode usar 3:1?", en: "Which text may use 3:1?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Um título de 32px", en: "A 32px heading" }

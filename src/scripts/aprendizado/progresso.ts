@@ -3,7 +3,7 @@
  * A cópia na conta, quando ligada, é de conta.ts: ele lê e grava por aqui, e o resto do site não muda.
  * Se o navegador bloquear o localStorage, o progresso vale só enquanto a página está aberta.
  */
-import { anotar, type Agenda } from "./revisao.ts";
+import { adiar, anotar, type Agenda } from "./revisao.ts";
 
 export interface Registro {
   estudado: boolean;
@@ -159,6 +159,10 @@ export function criarProgresso(obterArmazem: () => Armazem, agora: () => number 
       const cartao = anotar(atual[chave], certo, agora());
       guardar(CHAVE_AGENDA, { ...atual, [chave]: cartao });
       return cartao;
+    },
+    /** A pessoa escreveu, comparou e viu que ainda não sabe: a pergunta volta no dia seguinte. */
+    adiar(chave: string) {
+      guardar(CHAVE_AGENDA, { ...agenda(), [chave]: adiar(agora()) });
     },
     lista,
     respostas,

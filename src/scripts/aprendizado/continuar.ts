@@ -60,5 +60,5 @@ export function ondeParou(mapa: AulaDoMapa[], registros: Registros, visita?: Vis
 /** Quantas perguntas venceram. Meio minuto por pergunta é estimativa. */
 export function revisoesDeHoje(agenda: Agenda, agora: number) {
   const quantas = Object.values(agenda).filter((c) => c.vence <= agora).length;
-  return { quantas, minutos: Math.ceil(quantas / 2) };
+  return { quantas, minutos: quantas }; // escrever e comparar leva cerca de um minuto por pergunta
 }

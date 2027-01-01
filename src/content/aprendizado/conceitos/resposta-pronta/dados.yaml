@@ -39,6 +39,7 @@ quiz:
   - pergunta:
       pt: "Em qual situação pedir a resposta pronta faz mais sentido?"
       en: "When does asking for the finished answer make the most sense?"
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Um script que converte um arquivo uma vez e vai para o lixo", en: "A script that converts a file once and gets thrown away" }

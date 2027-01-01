@@ -18,6 +18,7 @@ fontes:
   - { titulo: "three.js r187: package.json", url: "https://github.com/mrdoob/three.js/blob/r187/package.json", acessado: 2026-12-24 }
 quiz:
   - pergunta: { pt: "Qual pedido tende a dar menos retrabalho?", en: "Which request tends to cause less rework?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Uma fase por vez, com versão, limites e o que conferir", en: "One phase at a time, with version, limits and what to check" }

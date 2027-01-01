@@ -14,6 +14,7 @@ fontes:
   - {"titulo": "Anthropic: Prompting best practices", "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices", "acessado": "2026-12-24"}
 quiz:
   - pergunta: {"pt": "Qual pedido dá melhor ponto de partida?", "en": "Which request gives a better start?"}
+    so_alternativas: true
     alternativas:
       - {"correta": true, "texto": {"pt": "Público, tarefa, conteúdo real e restrições", "en": "Audience, task, real content and constraints"}, "explica": {"pt": "O modelo tem do que decidir.", "en": "The model has something to decide from."}}
       - {"texto": {"pt": "Faça um site bonito", "en": "Make a nice site"}, "explica": {"pt": "Bonito não diz para quem nem para quê.", "en": "Nice says neither for whom nor why."}}

@@ -19,6 +19,7 @@ quiz:
       - {"texto": {"pt": "Se resolve o problema", "en": "Whether it solves the problem"}, "explica": {"pt": "Só gente avalia bem.", "en": "People judge that."}}
       - {"texto": {"pt": "A permissão de acesso", "en": "Access permissions"}, "explica": {"pt": "Precisa de leitura atenta.", "en": "It needs careful reading."}}
   - pergunta: {"pt": "Qual comentário ajuda mais?", "en": "Which comment helps more?"}
+    so_alternativas: true
     alternativas:
       - {"correta": true, "texto": {"pt": "Com lista vazia isto divide por zero", "en": "With an empty list this divides by zero"}, "explica": {"pt": "Diz o caso e o efeito.", "en": "It names the case and effect."}}
       - {"texto": {"pt": "Está ruim", "en": "This is bad"}, "explica": {"pt": "Não diz o que fazer.", "en": "It gives no direction."}}

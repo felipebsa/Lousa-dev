@@ -32,6 +32,7 @@ quiz:
       - texto: { pt: "De um parâmetro da URL, desde que seja um número válido", en: "From a URL parameter, as long as it is a valid number" }
         explica: { pt: "É trocar um número.", en: "Just change a number." }
   - pergunta: { pt: "Qual separação custa mais para migrar o esquema?", en: "Which separation makes schema migrations costliest?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Um banco por cliente", en: "One database per customer" }

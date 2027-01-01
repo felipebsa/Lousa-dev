@@ -13,6 +13,7 @@ fontes:
   - { titulo: "Claude Code Docs: Extend Claude with skills", url: "https://code.claude.com/docs/en/skills", acessado: 2026-12-24 }
 quiz:
   - pergunta: { pt: "Qual descrição aciona melhor?", en: "Which description triggers better?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "\"Publica a loja. Use quando pedirem para lançar, publicar ou subir versão\"", en: "\"Releases the shop. Use when asked to ship, publish or cut a version\"" }

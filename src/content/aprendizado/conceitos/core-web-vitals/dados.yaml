@@ -23,6 +23,7 @@ quiz:
       - texto: { pt: "Não", en: "No" }
         explica: { pt: "Também não se conclui.", en: "Nor can you conclude that." }
   - pergunta: { pt: "Qual o Lighthouse não mede?", en: "Which does Lighthouse not measure?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "INP", en: "INP" }
@@ -32,6 +33,7 @@ quiz:
       - texto: { pt: "CLS", en: "CLS" }
         explica: { pt: "Mede.", en: "It does." }
   - pergunta: { pt: "Imagem sem largura e altura piora qual?", en: "An image with no width and height worsens which?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "CLS", en: "CLS" }

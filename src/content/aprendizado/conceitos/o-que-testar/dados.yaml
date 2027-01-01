@@ -21,6 +21,7 @@ quiz:
       - texto: { pt: "Para documentar", en: "To document" }
         explica: { pt: "Documenta algo que não é verificado.", en: "It documents something unverified." }
   - pergunta: { pt: "Qual caso mais falta em testes de desconto?", en: "Which case is most often missing in discount tests?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Cupom maior que o total", en: "Coupon larger than the total" }

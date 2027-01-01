@@ -24,6 +24,7 @@ quiz:
       - texto: { pt: "Copiar o layout de um concorrente", en: "Copy a competitor's layout" }
         explica: { pt: "Copia a ideia dele, que não é a sua.", en: "It copies their idea, not yours." }
   - pergunta: { pt: "Para uma estética automotiva, qual candidata é mais própria?", en: "For a car detailing shop, which candidate is most its own?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "O reflexo que aparece na pintura conforme se polir", en: "The reflection that appears on paint as you polish" }

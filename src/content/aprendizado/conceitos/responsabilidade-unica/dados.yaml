@@ -24,6 +24,7 @@ quiz:
       - {"texto": {"pt": "Sim", "en": "Yes"}, "explica": {"pt": "Tamanho não é o critério.", "en": "Size is not the criterion."}}
       - {"texto": {"pt": "Só com classes", "en": "Only with classes"}, "explica": {"pt": "Vale para funções e módulos.", "en": "It applies to functions and modules."}}
   - pergunta: {"pt": "Qual sintoma indica responsabilidade misturada?", "en": "Which symptom signals mixed responsibilities?"}
+    so_alternativas: true
     alternativas:
       - {"correta": true, "texto": {"pt": "Mudar o texto quebra o teste do cálculo", "en": "Changing the text breaks the calculation test"}, "explica": {"pt": "Coisas sem relação estão presas juntas.", "en": "Unrelated things are tied together."}}
       - {"texto": {"pt": "A função tem dez linhas", "en": "The function has ten lines"}, "explica": {"pt": "Pode ter um motivo só.", "en": "It may have one reason."}}
