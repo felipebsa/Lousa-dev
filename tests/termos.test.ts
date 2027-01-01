@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { achar, dicionario, direto, normal, proximos } from "../src/scripts/aprendizado/termos.ts";
+import { achar, dicionario, direto, noContexto, normal, proximos } from "../src/scripts/aprendizado/termos.ts";
 
 const v = (id: string, nomes: string[], pergunta = "", resposta = "") => ({ id, nomes: [id.replaceAll("-", " "), ...nomes], pergunta, resposta });
 const verbetes = [
@@ -67,4 +67,13 @@ test("os próximos são os da página e os que têm palavras raras em comum, nun
   assert.deepEqual(proximos("viram o imóvel livre", verbetes, new Set(["lock"])), ["lock"]);
   const muitos = [...verbetes, ...Array.from({ length: 300 }, (_, i) => v(`x${i}`, [], "Outra coisa", "Sem relação"))];
   assert.equal(proximos("ler a tabela inteira", muitos)[0], "indice");
+});
+
+test("token é o do login em página de login e o da IA em página de IA", () => {
+  const dois = [v("token", ["tokenização"], "", ""), v("sessao-e-token", ["JWT", "sessão"], "", "")];
+  const dono = (pagina: string) => achar("o token", dicionario(noContexto(dois, pagina)))[0]?.id;
+  assert.equal(dono("Login com sessão ou com JWT?"), "sessao-e-token");
+  assert.equal(dono("O custo de uma LLM por pedido"), "token");
+  assert.equal(dono("O que o modelo lê: a tokenização"), "token");
+  assert.equal(dono("Guardar um segredo no servidor"), undefined);
 });

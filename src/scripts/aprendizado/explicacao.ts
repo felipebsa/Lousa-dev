@@ -8,7 +8,7 @@ import type { Nota } from "../../lib/aprendizado/nota";
 import type { TextosExplicacao } from "../../i18n/explicacao";
 import { partesDoConceito } from "./explicacao-partes";
 import { progresso } from "./progresso";
-import { achar, dicionario, direto, proximos, type Dicionario } from "./termos";
+import { achar, dicionario, direto, noContexto, proximos, type Dicionario } from "./termos";
 
 const painel = document.querySelector<HTMLElement>("#explica")!;
 const folha = painel.querySelector<HTMLElement>(".explica-folha")!;
@@ -36,7 +36,7 @@ function saber(): Promise<Sabido> {
     .then((r) => (r.ok ? (r.json() as Promise<Explicacoes>) : Promise.reject(new Error(String(r.status)))))
     .then((dados) => {
       const daPagina = notas.map((n, i) => ({ id: `nota:${i}`, nomes: n.nomes, pergunta: n.titulo, resposta: n.curta }));
-      return { dados, dic: dicionario([...daPagina, ...dados.verbetes]) };
+      return { dados, dic: dicionario([...daPagina, ...noContexto(dados.verbetes, pagina.textContent!)]) };
     })
     .catch((erro: unknown) => {
       pedido = undefined;
