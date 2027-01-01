@@ -1,5 +1,5 @@
 id: offset-ou-cursor
-ordem: 110
+ordem: 160
 tema: api
 nivel: 2
 conceitos: [paginacao-e-versoes, ordem-do-resultado]

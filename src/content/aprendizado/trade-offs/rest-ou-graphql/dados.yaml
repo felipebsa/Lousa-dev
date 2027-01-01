@@ -1,5 +1,6 @@
 id: rest-ou-graphql
-ordem: 150
+ordem: 50
+conhecido: true
 tema: api
 nivel: 2
 conceitos: [recursos-e-rotas, o-que-e-uma-api]

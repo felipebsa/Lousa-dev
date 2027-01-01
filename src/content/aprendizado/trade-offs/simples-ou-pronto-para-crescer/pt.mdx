@@ -1,0 +1,82 @@
+## O que é, em um exemplo
+
+O pedido: um cupom, `VOLTA10`, que dá 10% de desconto.
+
+O jeito direto:
+
+```python
+def com_cupom(total, cupom):
+    if cupom == "VOLTA10":
+        return total * D("0.90")
+    return total
+```
+
+O jeito "preparado para crescer" tem uma classe base de desconto, duas classes filhas, uma fábrica e um serviço. Escrevemos os dois e rodamos com um total de 200:
+
+```text
+A  VOLTA10 180.00  NADA 200.00  LOC 4
+B  VOLTA10 180.00  NADA 200.00  LOC 22
+```
+
+`A` é o direto, `B` é o preparado, e `LOC` é o número de linhas. Mesmo resultado, com cinco vezes mais código para ler.
+
+E o preparo ajudaria? Se o próximo pedido for "cupom de 15%", sim. Se for "só na primeira compra", não: nenhuma das cinco classes sabe quem é o cliente. O `B` adivinhou um futuro, e veio outro.
+
+Isso é over engineering: **complexidade que nenhum fato de hoje pede**.
+
+## Quando passa a ser
+
+A ferramenta não é o exagero. A mesma fila é exagero em uma barbearia e necessária em uma venda de ingressos. O que muda é o motivo.
+
+| Motivo de verdade | Palpite |
+| --- | --- |
+| "Caiu com 20 mil pessoas" | "E se viralizar?" |
+| "O segundo cliente assinou" | "Um dia pode ter outro cliente" |
+| "A lei exige guardar por cinco anos" | "Vai que precisa" |
+
+Outros sinais de que passou do ponto:
+
+- Existe uma interface com uma implementação só, e ninguém planeja a segunda.
+- Um campo novo na tela obriga você a mexer em seis arquivos.
+- Você explica a estrutura por mais tempo do que explica o que o sistema faz.
+- Há uma opção de configuração que nunca mudou de valor.
+
+## Quanto aguenta o simples
+
+"Precisa escalar" costuma vir sem número. Então medimos: um PostgreSQL 16 em uma máquina de 4 núcleos, com 8 conexões, cada pedido confirmado em disco antes do próximo. Em três rodadas, em 01/01/2027, ele gravou de **4,9 mil a 5,3 mil pedidos por segundo**.
+
+Uma loja com 10 mil pedidos por dia, todos em oito horas, grava um a cada três segundos.
+
+O seu sistema fará mais do que gravar uma linha, então vai aguentar menos que isso. Mesmo assim, a distância é enorme. Antes de preparar para crescer, faça a conta do que você tem.
+
+## Os quatro preços
+
+Martin Fowler separa o custo de construir antes da hora:
+
+1. **Construir:** o tempo gasto em algo que talvez ninguém use.
+2. **Atrasar:** o que era útil hoje ficou para depois.
+3. **Carregar:** toda mudança seguinte passa por dentro da complexidade extra.
+4. **Consertar:** quando a necessidade chega, ela veio diferente, e você refaz.
+
+Ele chama a regra contrária de *Yagni*, "você não vai precisar disso". E avisa: ela não serve de desculpa para código ruim. Testes e código limpo são o que deixa barato mudar depois.
+
+## O que merece cuidado desde o começo
+
+O simples é uma boa aposta porque dá para voltar atrás. Onde não dá, pense antes:
+
+- **Forma dos dados.** Código se troca em uma tarde. Dados gravados errado por um ano, não.
+- **Dinheiro.** Centavos exatos e registro de cada cobrança, mesmo na primeira versão.
+- **Acesso.** Cada pessoa só vê o que é dela. Senha nunca fica em texto puro.
+- **Endereços e APIs que outros já usam.** Mudar quebra o sistema de alguém.
+
+Cuidar disso em um projeto pequeno não é exagero.
+
+## O erro oposto
+
+Under engineering também existe: a mesma regra colada em oito telas, nenhum teste, medo de mexer. O sinal é fácil de sentir: cada mudança demora mais do que a anterior.
+
+Quando isso aparecer, arrume a parte que dói. Não é preciso refazer tudo.
+
+## Com IA, o cuidado dobra
+
+Um assistente escreve vinte classes em segundos, e o exagero parece de graça. Quem lê, testa e mantém continua sendo você. Peça que ele justifique cada peça com um fato do seu projeto e tire as que não tiverem nenhum.

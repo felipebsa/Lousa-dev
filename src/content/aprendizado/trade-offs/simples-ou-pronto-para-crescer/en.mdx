@@ -1,0 +1,82 @@
+## What it is, in one example
+
+The request: a coupon, `VOLTA10` ("come back 10"), that gives 10% off.
+
+The direct way:
+
+```python
+def with_coupon(total, coupon):
+    if coupon == "VOLTA10":
+        return total * D("0.90")
+    return total
+```
+
+The "ready to grow" way has a discount base class, two child classes, a factory and a service. We wrote both and ran them with a total of 200 (`NADA` is a coupon that doesn't exist):
+
+```text
+A  VOLTA10 180.00  NADA 200.00  LOC 4
+B  VOLTA10 180.00  NADA 200.00  LOC 22
+```
+
+`A` is the direct one, `B` is the prepared one, and `LOC` is the number of lines. Same result, with five times more code to read.
+
+Would the preparation help? If the next request is "a 15% coupon", yes. If it's "first purchase only", no: none of the five classes knows who the client is. `B` guessed one future, and another one came.
+
+That is over-engineering: **complexity that no fact today calls for**.
+
+## When it crosses the line
+
+The tool isn't the excess. The same queue is overkill in a barber shop and necessary in a ticket sale. What changes is the reason.
+
+| A real reason | A guess |
+| --- | --- |
+| "It went down with 20,000 people" | "What if it goes viral?" |
+| "The second customer signed" | "There may be another customer one day" |
+| "The law says keep it for five years" | "Just in case" |
+
+Other signs that you've gone too far:
+
+- There's an interface with a single implementation, and nobody is planning the second.
+- One new field on screen makes you touch six files.
+- You spend longer explaining the structure than what the system does.
+- There's a setting whose value has never changed.
+
+## How much simple can take
+
+"It has to scale" usually comes without a number. So we measured: one PostgreSQL 16 on a 4-core machine, with 8 connections, each order confirmed on disk before the next. Over three runs, on 1 January 2027, it saved **4,900 to 5,300 orders per second**.
+
+A shop with 10,000 orders a day, all within eight hours, saves one every three seconds.
+
+Your system will do more than save one row, so it will handle less than that. Even so, the gap is huge. Before preparing to grow, do the maths on what you have.
+
+## The four prices
+
+Martin Fowler breaks down the cost of building too early:
+
+1. **Build:** time spent on something nobody may ever use.
+2. **Delay:** what was useful today got pushed back.
+3. **Carry:** every later change goes through the extra complexity.
+4. **Repair:** when the need arrives, it looks different, and you redo it.
+
+He calls the opposite rule *Yagni*, "you aren't gonna need it". And he warns that it's no excuse for bad code. Tests and clean code are what make changing later cheap.
+
+## What deserves care from the start
+
+Simple is a good bet because you can go back. Where you can't, think first:
+
+- **The shape of the data.** Code can be replaced in an afternoon. A year of badly stored data can't.
+- **Money.** Exact cents and a record of every charge, even in the first version.
+- **Access.** Each person sees only what's theirs. Passwords are never stored as plain text.
+- **URLs and APIs others already use.** Changing them breaks someone's system.
+
+Taking care of these in a small project isn't excess.
+
+## The opposite mistake
+
+Under-engineering exists too: the same rule pasted into eight screens, no tests, fear of touching anything. The sign is easy to feel: each change takes longer than the last.
+
+When that shows up, fix the part that hurts. You don't have to redo everything.
+
+## With AI, be twice as careful
+
+An assistant writes twenty classes in seconds, and the excess looks free. You're still the one who reads, tests and maintains it. Ask it to justify each piece with a fact from your project, and drop the ones that have none.

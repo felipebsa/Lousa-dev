@@ -1,5 +1,5 @@
 id: apagar-ou-marcar
-ordem: 130
+ordem: 170
 tema: dados
 nivel: 2
 conceitos: [chaves-e-restricoes, migracao-sem-perder-dados]

@@ -1,0 +1,49 @@
+## What changes between them
+
+In a **relational** database, each thing lives in one place. The order stores the client's number, and the client's name sits in the clients table. To build a screen, the database joins the parts.
+
+In **non-relational** databases, also called NoSQL, there is no single way. It's a name for very different families:
+
+- **Documents**, like MongoDB: each record is a complete JSON.
+- **Key-value**, like Redis: you hand over a key and get back what you stored.
+- **Wide-column**, like Cassandra, for huge write loads split across many machines.
+- **Graphs**, like Neo4j, for "friend of a friend" questions.
+
+That's why "SQL or NoSQL?" is an incomplete question. It doesn't say which NoSQL, or what for.
+
+## The question that decides
+
+*Six months from now, will someone ask something I didn't foresee?*
+
+Picture orders stored as documents, with the items inside. Opening one order is great. Then someone asks: "which clients bought product 7 in March?". The data exists, but it's scattered inside each order.
+
+In a relational database, order, item and client are already separate and linked, so the answer is one query. Business systems live on questions like that. It's why relational is the safest starting point.
+
+When the answer is "no, this always opens and closes whole", a document is simpler.
+
+## "NoSQL is faster"
+
+It depends on what you compare. With 100,000 orders, we fetched one at a time, by key, from PostgreSQL 16 and Redis 7 on the same machine. We ran it three times, on 1 January 2027.
+
+| Database | Typical time for one read |
+| --- | --- |
+| PostgreSQL, by primary key | 0.07 to 0.08 ms |
+| Redis | 0.07 to 0.08 ms |
+
+A tie. With a simple lookup and the data already in memory, almost all the time is the conversation between the program and the database. Redis wins when it saves you a **heavy** query, because it holds the finished result, or when a crowd of reads arrives at once, which this test doesn't measure.
+
+A slow page on PostgreSQL is usually a missing index or too many queries. See [cache or a better query](/en/trade-offs/cache-ou-consulta-melhor) before switching databases.
+
+## Three sayings that aged badly
+
+- **"NoSQL has no transactions."** MongoDB has them, across several documents. Its documentation warns that they usually cost more than writing a single document and don't replace a good model.
+- **"NoSQL needs no model."** It does. MongoDB itself recommends planning the shape of your data early in the project.
+- **"Relational can't store JSON."** PostgreSQL stores and queries it, with `jsonb`. That case is in [columns or documents](/en/trade-offs/colunas-ou-documento).
+
+## The most common mistake
+
+Choosing MongoDB because the project uses JavaScript and "it's all JSON anyway". The format that travels through the API doesn't tell you how the data is linked.
+
+The opposite mistake is designing fifteen tables for something that only opens and saves whole.
+
+Switching databases later is expensive, because the data has to move too. When in doubt, stay relational: it accepts a piece in JSON, and the opposite path takes more work.

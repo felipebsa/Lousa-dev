@@ -1,5 +1,5 @@
 id: guardar-ou-calcular
-ordem: 60
+ordem: 140
 tema: dados
 nivel: 2
 conceitos: [cache-e-dado-velho, normalizacao]
