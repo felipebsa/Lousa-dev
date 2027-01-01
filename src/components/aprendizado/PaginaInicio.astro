@@ -3,17 +3,26 @@
 import Aprendizado from "../../layouts/Aprendizado.astro";
 import Continuar from "./Continuar.astro";
 import Abertura from "./Abertura.astro";
+import Quadradinhos from "./Quadradinhos.astro";
 import Apresentacao from "./Apresentacao.astro";
 import { ui, type Lang } from "../../i18n/aprendizado";
+import { uiAulas } from "../../i18n/aprendizado-aulas";
+import { CHAVE_CHEGADA } from "../../scripts/aprendizado/chegada";
 import { rotas, par } from "../../lib/aprendizado/rotas";
 import { tradeOffs } from "../../lib/aprendizado/trade-offs";
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang].inicio;
-// O livro é a sessão e o bilhete é o token: trocar a decisão pede trocar as peças.
 const d = (await tradeOffs()).find((x) => x.id === "sessao-ou-jwt")!;
 ---
 <Aprendizado lang={lang} enderecos={par(rotas.inicio)}>
+  {/* Quem já abriu "Ver tudo" e chega de fora vai direto para ela. Link de dentro do site, recarregar e voltar abrem o Início. */}
+  <script slot="cabeca" is:inline define:vars={{ chave: CHAVE_CHEGADA, tudo: rotas.aulas(lang) }}>
+    try {
+      var chegou = performance.getEntriesByType("navigation")[0];
+      if (localStorage.getItem(chave) === "tudo" && !location.search && !location.hash && chegou && chegou.type === "navigate" && document.referrer.indexOf(location.origin + "/") !== 0) location.replace(tudo);
+    } catch (e) {}
+  </script>
   <Abertura />
   <div class="entrada">
   <div class="ini com-solo">
@@ -26,12 +35,14 @@ const d = (await tradeOffs()).find((x) => x.id === "sessao-ou-jwt")!;
       <p class="rotulo">{t.destaque}</p>
       <h1 id="ini-titulo">{d.data.pergunta[lang]}</h1>
       <p class="ini-apoio">{d.data.opcoes.map((o) => o.nome[lang]).join(" · ")}</p>
-      <a class="botao botao-forte" href={rotas.tradeOff(lang, d.id)}>{t.abrir}</a>
+      <div class="ini-acoes">
+        <a class="botao botao-forte" href={rotas.tradeOff(lang, d.id)}>{t.abrir}</a>
+        <a class="botao botao-tudo" href={rotas.aulas(lang)}><Quadradinhos />{uiAulas[lang].verTudo}</a>
+      </div>
     </section>
     <div class="ini-palco">
       <img class="i-raiz" src="/papel/raiz.webp" alt="" width="820" height="820" />
-      <img class="i-livro" src="/papel/livro.webp" alt={t.livro} width="600" height="723" />
-      <img class="i-bilhete" src="/papel/bilhete.webp" alt={t.bilhete} width="600" height="363" />
+      <img class="i-livro" src="/papel/livro.webp" alt={t.livro} width="600" height="759" />
     </div>
     <Continuar lang={lang} />
   </div>
