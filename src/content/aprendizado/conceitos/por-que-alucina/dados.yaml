@@ -31,6 +31,7 @@ quiz:
   - pergunta:
       pt: "Qual pergunta tende mais a virar invenção?"
       en: "Which question is more likely to be made up?"
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "O prazo de troca de uma loja pequena que o modelo quase não viu", en: "The return period of a small shop the model barely saw" }

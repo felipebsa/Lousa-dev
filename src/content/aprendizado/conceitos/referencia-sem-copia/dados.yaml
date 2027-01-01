@@ -16,6 +16,7 @@ fontes:
   - { titulo: "concept-lab: docs/direcao-visual.md", url: "https://github.com/felipebsa/concept-lab/blob/427a0f3f25186cc08b6bc0cf5e3579b401fe8d30/docs/direcao-visual.md", acessado: 2026-12-24 }
 quiz:
   - pergunta: { pt: "Qual anotação de referência é a mais útil?", en: "Which reference note is most useful?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "'Lista de projetos separada por linhas finas: cabe muito texto sem caixas'", en: "'Project list split by thin lines: lots of text without boxes'" }

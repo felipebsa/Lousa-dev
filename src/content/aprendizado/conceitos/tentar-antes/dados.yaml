@@ -39,6 +39,7 @@ quiz:
   - pergunta:
       pt: "Em qual caso insistir em tentar sozinho tende a não compensar?"
       en: "When is insisting on trying alone likely not to pay off?"
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Você não entende nem o que o enunciado está pedindo", en: "You do not even understand what the question is asking" }

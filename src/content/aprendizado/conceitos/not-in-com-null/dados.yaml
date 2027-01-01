@@ -18,6 +18,7 @@ quiz:
       - {"texto": {"pt": "true", "en": "true"}, "explica": {"pt": "Seria verdadeiro só se todos os valores fossem conhecidos.", "en": "It would be true only if all values were known."}}
       - {"texto": {"pt": "false", "en": "false"}, "explica": {"pt": "Só é falso quando o valor está na lista.", "en": "It is false only when the value is in the list."}}
   - pergunta: {"pt": "Qual versão não tem a armadilha?", "en": "Which version avoids the trap?"}
+    so_alternativas: true
     alternativas:
       - {"texto": {"pt": "NOT EXISTS correlacionado", "en": "A correlated NOT EXISTS"}, "explica": {"pt": "Ele pergunta se há linha igual, e uma comparação com NULL só não casa.", "en": "It asks whether an equal row exists, and a comparison with NULL just does not match."}, "correta": true}
       - {"texto": {"pt": "NOT IN com distinct", "en": "NOT IN with distinct"}, "explica": {"pt": "distinct não remove o NULL.", "en": "distinct does not remove the NULL."}}

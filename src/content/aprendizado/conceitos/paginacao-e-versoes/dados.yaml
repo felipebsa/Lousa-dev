@@ -19,6 +19,7 @@ quiz:
       - {"texto": {"pt": "Nada muda", "en": "Nothing changes"}, "explica": {"pt": "O offset conta posições, que mudaram.", "en": "Offset counts positions, and they changed."}}
       - {"texto": {"pt": "Dá erro", "en": "It errors"}, "explica": {"pt": "Não há erro, o que torna o defeito discreto.", "en": "No error, which makes the defect quiet."}}
   - pergunta: {"pt": "Qual mudança não quebra clientes bem feitos?", "en": "Which change does not break well built clients?"}
+    so_alternativas: true
     alternativas:
       - {"texto": {"pt": "Acrescentar um campo na resposta", "en": "Adding a field to the response"}, "explica": {"pt": "Quem ignora o que não conhece continua funcionando.", "en": "Clients that ignore unknown fields keep working."}, "correta": true}
       - {"texto": {"pt": "Renomear total para valor_total", "en": "Renaming total to total_value"}, "explica": {"pt": "Quem lê total quebra.", "en": "Whoever reads total breaks."}}

@@ -39,6 +39,7 @@ quiz:
   - pergunta:
       pt: "Qual destas é uma recuperação de verdade?"
       en: "Which of these is real retrieval?"
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Fechar tudo, escrever o que sort() devolve e depois conferir", en: "Closing everything, writing what sort() returns, then checking" }

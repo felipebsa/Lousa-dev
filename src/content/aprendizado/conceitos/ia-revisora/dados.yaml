@@ -16,6 +16,7 @@ quiz:
   - pergunta:
       pt: "Qual pedido tende a enviesar menos a revisão?"
       en: "Which request is likely to bias the review less?"
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Este código precisa fazer a soma das partes dar o total. Ache entradas em que não dá", en: "This code must make the shares add up to the total. Find inputs where they do not" }

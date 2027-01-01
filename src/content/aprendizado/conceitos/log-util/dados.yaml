@@ -14,6 +14,7 @@ fontes:
   - {"titulo": "OWASP: Logging Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html", "acessado": "2026-12-24"}
 quiz:
   - pergunta: {"pt": "Qual destes não deve ir para o log?", "en": "Which must not go into logs?"}
+    so_alternativas: true
     alternativas:
       - {"correta": true, "texto": {"pt": "O token de acesso", "en": "The access token"}, "explica": {"pt": "Quem lê o log entraria como a pessoa.", "en": "Log readers could act as the person."}}
       - {"texto": {"pt": "O identificador do pedido", "en": "The request identifier"}, "explica": {"pt": "Ajuda a ligar as linhas.", "en": "It links lines."}}

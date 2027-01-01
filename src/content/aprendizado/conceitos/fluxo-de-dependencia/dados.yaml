@@ -70,6 +70,7 @@ quiz:
   - pergunta:
       pt: "Qual destas é a parte de alto nível da recuperação de senha?"
       en: "Which of these is the high-level part of password recovery?"
+    so_alternativas: true
     alternativas:
       - correta: true
         texto:

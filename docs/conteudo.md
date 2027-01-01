@@ -121,7 +121,7 @@ Uma escolha real por pasta, em `src/content/aprendizado/trade-offs/<id>/`: `dado
 
 ## Revisão
 
-`/revisar` usa as perguntas do `quiz` dos conceitos; não há nada extra a escrever. Cada pergunta é reconhecida pelo enunciado em português: mudar a ordem não perde o histórico, mudar o texto faz ela contar como nova.
+`/revisar` usa a pergunta de cada conceito e as do `quiz`; não há nada extra a escrever. A pessoa responde com as palavras dela e compara com a `resposta` do conceito e com a alternativa certa. Por isso o enunciado precisa fazer sentido sozinho. Se ele só funciona com as opções na tela ("Qual destes...", "Qual pedido é melhor?"), ponha `so_alternativas: true` na pergunta e ela continua de múltipla escolha. Cada pergunta é reconhecida pelo enunciado em português: mudar a ordem não perde o histórico, mudar o texto faz ela contar como nova.
 
 
 ## Projetos guiados

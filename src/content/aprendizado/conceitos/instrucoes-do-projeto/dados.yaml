@@ -13,6 +13,7 @@ fontes:
   - { titulo: "Claude Code Docs: How Claude remembers your project", url: "https://code.claude.com/docs/en/memory", acessado: 2026-12-24 }
 quiz:
   - pergunta: { pt: "Qual linha serve melhor num CLAUDE.md?", en: "Which line works best in a CLAUDE.md?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "\"Rode npm test antes de cada commit\"", en: "\"Run npm test before each commit\"" }

@@ -14,6 +14,7 @@ fontes:
   - { titulo: "Claude Code Docs: Hooks reference", url: "https://code.claude.com/docs/en/hooks", acessado: 2026-12-24 }
 quiz:
   - pergunta: { pt: "Qual destes garante que um arquivo não seja editado pelas ferramentas do agente?", en: "Which of these guarantees the agent's tools do not edit a file?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Uma regra de permissão que nega a edição", en: "A permission rule that denies the edit" }

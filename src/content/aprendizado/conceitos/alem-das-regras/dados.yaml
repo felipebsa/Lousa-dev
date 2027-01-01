@@ -14,6 +14,7 @@ fontes:
   - { titulo: "Claude Code Docs: Security", url: "https://code.claude.com/docs/en/security", acessado: 2026-12-24 }
 quiz:
   - pergunta: { pt: "Qual destes uma regra Read(./.env) pode não pegar?", en: "Which of these may a Read(./.env) rule miss?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Um script Python que abre o arquivo", en: "A Python script that opens the file" }

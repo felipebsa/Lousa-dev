@@ -13,6 +13,7 @@ fontes:
   - { titulo: "OWASP: LLM01:2026 Prompt Injection", url: "https://genai.owasp.org/llm2026/llm012026-prompt-injection/", acessado: 2026-12-24 }
 quiz:
   - pergunta: { pt: "Qual é a injeção indireta?", en: "Which is indirect injection?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Uma instrução escondida num documento que o assistente leu", en: "An instruction hidden in a document the assistant read" }
