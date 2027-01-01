@@ -20,13 +20,11 @@
     .ini-apoio { margin: 12px 0 24px; color: #423d29; }
     .ini-decisao .botao { min-height: 50px; padding: 0 22px; font-size: 17px; }
     .ini-palco { position: absolute; left: calc(50% + 40px); top: -8px; width: 560px; height: 760px; transform-origin: 0 0; }
-    .i-livro { left: 120px; top: 86px; width: 286px; rotate: -3deg; }
-    .ini-palco .i-bilhete { left: 300px; top: 240px; width: 290px; rotate: 7deg; animation-delay: .12s; }
+    .i-livro { left: 120px; top: 85px; width: 286px; }
     .ini-palco .i-raiz { left: 24px; top: 432px; width: 470px; clip-path: ellipse(80% 74% at 50% 0); animation-delay: .2s; }
-    /* A raiz aparece, o livro e o bilhete chegam e ficam tremendo de leve, como papel segurado na mão. */
+    /* A raiz aparece, o livro chega e treme de leve, como papel segurado na mão. */
     .ini-palco .i-raiz { animation: raiz-cresce 1.6s .3s cubic-bezier(.3, .6, .2, 1) backwards; }
     .ini-palco .i-livro { animation: cai .8s cubic-bezier(.3, 1.2, .5, 1) backwards, treme 2.6s .8s ease-in-out infinite; }
-    .ini-palco .i-bilhete { animation: chega 1s .35s cubic-bezier(.3, 1.1, .5, 1) backwards, treme 2.1s 1.35s ease-in-out infinite reverse; }
 
     .ini .continuar { position: absolute; left: max(48px, calc(50% - 552px)); bottom: 30px; width: min(470px, 44%); color: var(--claro); }
     .continuar .rotulo { color: #fbe6b8; }
@@ -120,6 +118,7 @@
     @media (max-width: 1100px) {
       .ini-palco { left: calc(50% - 30px); scale: .74; top: 60px; }
       .ini-palco .i-raiz { top: 446px; }
+      .i-livro { top: 142px; }
       .cons-palco { scale: .84; top: 256px; }
     }
     @media (max-width: 760px) {
@@ -128,8 +127,7 @@
       .ini-decisao { left: 18px; right: 18px; top: 84px; width: auto; }
       .ini-apoio { margin: 6px 0 14px; }
       .ini-palco { top: 300px; left: 50%; scale: .56; }
-      .i-livro { left: -210px; top: 0; }
-      .ini-palco .i-bilhete { left: -30px; top: 156px; }
+      .i-livro { left: -150px; top: -2px; }
       .ini-palco .i-raiz { left: -257px; top: 300px; width: 514px; }
       .ini .continuar { left: 18px; right: 18px; bottom: 18px; width: auto; }
       .ini .continuar .botao { width: 100%; }
