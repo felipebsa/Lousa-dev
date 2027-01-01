@@ -26,7 +26,7 @@
     /* Quadradinho. As listas que já existiam viram quadradinhos sem mudar o que há dentro. */
     .recortes, .banco-lista, .to-tema ul, .sis-grupo > ul, .linhas, .algo-lista, .projetos, .secao-menu > .indice > ul, .biblioteca section > ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--lado, 17rem), 100%), 1fr)); gap: 1.2rem; margin: 1.5rem 0 0; padding: 0; border: 0; list-style: none; }
     :is(.recortes, .banco-lista, .to-tema ul, .sis-grupo > ul, .linhas, .algo-lista, .projetos, .secao-menu > .indice > ul, .biblioteca section > ul) > li { --ink: #292817; --ink-muted: #51482f; --primary: #3b3a20; --focus: #b8652a; position: relative; z-index: 0; min-width: 0; margin: 0; padding: 1.25rem 1.2rem 1.3rem; border: 0; color: var(--ink); filter: drop-shadow(2px 4px 3.5px rgb(41 30 10 / .34)); transition: --dobra .2s steps(4, end); }
-    :is(.recortes, .banco-lista, .to-tema ul, .sis-grupo > ul, .linhas, .algo-lista, .projetos, .secao-menu > .indice > ul, .biblioteca section > ul) > li[hidden] { display: none; }
+    :is(.recortes, .banco-lista, .to-tema ul, .sis-grupo > ul, .linhas, .algo-lista, .projetos, .secao-menu > .indice > ul, .biblioteca section > ul) > li:is([hidden], [data-sobra]) { display: none; }
     :is(.recortes, .banco-lista, .to-tema ul, .sis-grupo > ul, .linhas, .algo-lista, .projetos, .secao-menu > .indice > ul, .biblioteca section > ul) > li::before { content: ""; position: absolute; z-index: -1; inset: 0; border: 3px solid #fffaf0; background: #fbf5e4 url("/papel/papel.webp") 0 0 / 420px; clip-path: polygon(0 3px, 31% 0, 64% 2px, 100% 0, calc(100% - 2px) 38%, 100% calc(100% - max(2px, var(--dobra))), calc(100% - max(2px, var(--dobra))) 100%, 58% calc(100% - 2px), 24% 100%, 1px calc(100% - 2px), 2px 61%, 0 27%); }
     :is(.recortes, .banco-lista, .to-tema ul, .sis-grupo > ul, .linhas, .algo-lista, .projetos, .secao-menu > .indice > ul, .biblioteca section > ul) > li:nth-child(even)::before { clip-path: polygon(2px 0, 27% 2px, 71% 0, calc(100% - 1px) 3px, 100% 44%, calc(100% - 2px) calc(100% - max(2px, var(--dobra))), calc(100% - max(2px, var(--dobra))) calc(100% - 1px), 66% 100%, 33% calc(100% - 3px), 0 100%, 1px 55%, 3px 22%); background-position: -170px -90px; }
     /* O canto vira para cima quando a pessoa chega perto. */
@@ -66,19 +66,63 @@
       .recorte .ripas i { --ripa: .42rem; }
     }
 
-    /* Todas as aulas. */
+    /* O botão de "Ver tudo": papel âmbar, o mesmo em todo lugar. */
+    .botao-tudo { border: 0; background: #eaa04e url("/papel/papel.webp") 0 0 / 420px; background-blend-mode: multiply; color: #292817; box-shadow: 0 0 0 2px #fff6dc, 1px 3px 5px 1px rgb(41 30 10 / .38); white-space: nowrap; }
+    .botao-tudo:hover { background-color: #f4b365; }
+    .botao-tudo[aria-current] { background-color: #fbf0cf; }
+    .topo .botao-tudo { min-height: 2.6rem; margin-inline: .2rem .7rem; padding: .4rem .9rem; }
+    /* Com o botão no topo, a busca do Início dá lugar a ele. */
+    @media (min-width: 1240px) { .ini .ini-busca { left: calc(50% - 205px); } }
+    .ini-acoes { display: flex; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 760px) {
+      .topo .atalho-revisar { display: none; } /* está no menu e em "Ver tudo" */
+      .topo .botao-tudo { margin-inline: 0 .35rem; padding-inline: .7rem; }
+    }
+    @media (max-width: 380px) { .topo { gap: .25rem; } .topo .botao-tudo { margin-right: .1rem; padding-inline: .45rem; } .topo .botao-tudo svg { display: none; } }
+
+    /* Ver tudo. */
     .aulas { max-width: 82rem; margin: 0 auto; padding: 2rem var(--m) 0; }
-    .aulas-topo { padding-bottom: 2.5rem; }
-    .aulas-topo .titulo-pagina { font-size: clamp(2.4rem, 5vw, 4.2rem); }
-    .aulas form { display: grid; gap: 1.1rem; margin-top: 1.5rem; }
-    .aulas form[hidden] { display: none; }
-    .aulas .ini-busca { position: static; justify-self: start; translate: none; margin: 0; }
-    .aulas-assunto { display: grid; gap: .3rem; width: min(100%, 22rem); font-weight: 500; }
-    .aulas-assunto select { min-height: 2.75rem; padding: 0 .7rem; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--claro); color: var(--ink); font: inherit; }
-    .aulas-nada { margin-top: 1.5rem; }
-    .aulas-nada .botao { margin-left: .5rem; }
-    /* Centenas de quadradinhos: só os que estão perto da tela são desenhados. A folga é para a sombra não ser cortada. */
-    .aulas .recortes { margin: .9rem -12px 0; padding: 12px; content-visibility: auto; contain-intrinsic-size: auto 900px; }
+    .aulas-topo { display: grid; gap: 1.5rem 4rem; align-items: center; }
+    .aulas-topo .titulo-pagina { font-size: clamp(2.3rem, 5vw, 4rem); }
+    .aulas .ini-busca { position: static; translate: none; margin: 1.2rem 0 0; width: min(100%, 34rem); }
+    /* Onde a pessoa parou, em um pedaço de papel oliva. */
+    .aulas .continuar { position: relative; z-index: 0; padding: 1.4rem 1.5rem 1rem; color: var(--claro); filter: drop-shadow(2px 4px 4px rgb(41 30 10 / .4)); }
+    .aulas .continuar::before { content: ""; position: absolute; z-index: -1; inset: 0; background: #55522c url("/papel/papel.webp") 0 0 / 420px; background-blend-mode: multiply; clip-path: polygon(0 4px, 34% 0, 69% 3px, 100% 0, calc(100% - 3px) 42%, 100% 100%, 61% calc(100% - 3px), 27% 100%, 2px calc(100% - 2px), 3px 58%); }
+    .aulas .continuar-revisar { position: static; margin-top: .4rem; }
+    .aulas .continuar [data-aula]:not([hidden]) + .continuar-revisar { margin-left: 1.2rem; }
+    .aulas .continuar:not([data-pronto]) { min-height: 13rem; }
+    .aulas .continuar [data-aula] { display: contents; }
+    .aulas .continuar[data-pronto] [data-aula][hidden] { display: none; }
+    @media (min-width: 900px) { &.volta .aulas-topo { grid-template-columns: minmax(0, 1fr) 25rem; } }
+    /* O mapa: cada assunto com o desenho dele, para achar de relance. */
+    .mapa-assuntos ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(14rem, 46%), 1fr)); gap: .35rem 1rem; margin: 2rem 0 1.4rem; padding: 0; list-style: none; }
+    .mapa-assuntos a { display: flex; align-items: center; gap: .7rem; min-height: 3.6rem; color: var(--ink); font: 500 1.06rem/1.15 var(--titulo); letter-spacing: -.015em; text-decoration: none; }
+    .mapa-assuntos img { flex: none; width: 3.25rem; height: 3.25rem; filter: drop-shadow(1px 2px 1.5px rgb(41 30 10 / .4)); transition: translate .2s steps(3, end), rotate .2s steps(3, end); }
+    .mapa-assuntos a:hover img { translate: 0 -4px; rotate: -4deg; }
+    .mapa-assuntos a:hover span { text-decoration: underline; text-decoration-color: var(--focus); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .mapa-assuntos small { display: inline-block; margin-left: .45rem; font-size: .85rem; color: var(--brown); }
+    /* O filtro acompanha a rolagem. */
+    .aulas-filtro { position: sticky; z-index: 5; top: 0; margin-bottom: -1.2rem; }
+    .aulas-filtro[hidden] { display: none; }
+    .aulas-filtro::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: #f6e7bf url("/papel/papel.webp") 0 0 / 420px; background-blend-mode: multiply; box-shadow: 0 2px 6px rgb(41 30 10 / .28); }
+    .aulas-filtro { margin-top: 0; }
+    .aulas-filtro .chips { min-width: 0; flex-wrap: nowrap; gap: .25rem; margin: 0 calc(var(--m) * -1); padding: .55rem var(--m); overflow-x: auto; scrollbar-width: none; }
+    .aulas-filtro .chips label { flex: none; }
+    .aulas-filtro .chips span { gap: .4rem; padding: 0 .75rem; border-color: transparent; }
+    .aulas-filtro .chips label:hover input:not(:checked) + span { border-color: var(--border-strong); }
+    .aulas-filtro small { font-size: .8rem; opacity: .75; }
+    .aulas .tira { scroll-margin-top: 3rem; }
+    .aulas-conta { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; margin-top: .5rem; }
+    .aulas-conta a { padding: .35rem 0; color: var(--ink-muted); text-decoration-color: var(--focus); text-underline-offset: 4px; }
+    .aulas-conta a:hover { color: var(--ink); }
+    .aulas:not([data-tipo="tudo"]) .aulas-conta { display: none; }
+    .aulas [data-sobra] { display: none; }
+    .aulas-abrir { margin-top: 1.2rem; background: #fbf5e4; border-color: #fbf5e4; color: #292817; box-shadow: 1px 3px 5px rgb(41 30 10 / .35); }
+    .aulas-abrir[hidden] { display: none; }
+    .aulas-abrir:hover { background: #fffaf0; }
+    /* Até o script recolher as faixas, só as que estão perto da tela são desenhadas. Depois não, porque a altura precisa ser a certa para o mapa. A folga é para a sombra não ser cortada. */
+    .aulas .recortes { margin: .9rem -12px 0; padding: 12px; }
+    .aulas:not([data-tipo]) .recortes { content-visibility: auto; contain-intrinsic-size: auto 440px; }
 
     /* Listas que viraram quadradinhos. */
     .banco:has(> .banco-lista), .biblioteca { max-width: 76rem; }

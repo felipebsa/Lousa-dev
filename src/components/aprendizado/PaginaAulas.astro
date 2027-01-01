@@ -1,63 +1,96 @@
 ---
-/** Todas as aulas em quadradinhos de papel, uma faixa por trilha. Sai pronta do build; o script só filtra. */
+/**
+ * "Ver tudo": a segunda página inicial, para quem já conhece o site. Um mapa dos assuntos e, em faixas de papel,
+ * tudo o que dá para abrir. Sai pronta do build; o script filtra e recolhe cada faixa em duas linhas.
+ */
+import { getCollection } from "astro:content";
 import Aprendizado from "../../layouts/Aprendizado.astro";
+import Continuar from "./Continuar.astro";
 import Recorte from "./Recorte.astro";
 import { ui, type Lang } from "../../i18n/aprendizado";
 import { uiAulas } from "../../i18n/aprendizado-aulas";
 import { conteudo } from "../../lib/aprendizado/conteudo";
 import { dadosComecar } from "../../lib/aprendizado/dadosComecar";
+import { assunto, desenhoDaPagina } from "../../lib/aprendizado/desenhos";
+import { menu } from "../../lib/aprendizado/menu";
 import { rotas, par } from "../../lib/aprendizado/rotas";
 import { traduz } from "../../lib/aprendizado/traduz";
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const a = uiAulas[lang];
+type Tipo = keyof typeof a.tipos;
+const TIPOS = Object.keys(a.tipos) as Tipo[];
+const maiuscula = (s: string) => s[0]!.toUpperCase() + s.slice(1);
 const { trilhas, aulas } = await conteudo();
-const TIPOS = [["aula", t.busca.aulas], ["conceito", t.busca.conceitos], ["pergunta", t.busca.perguntas], ["trade-off", t.tradeOff.titulo], ["algoritmo", a.algoritmos], ["sistema", t.sistemas.titulo], ["projeto", t.busca.projetos], ["tudo", t.busca.tudo]] as const;
-const itens = (await dadosComecar(lang)).filter((i) => TIPOS.some(([v]) => v === i.tipo));
+
+interface Carta { url: string; titulo: string; desenho?: string; tipo: Tipo; pe: string; grupo?: string }
+const doIndice: Carta[] = (await dadosComecar(lang))
+  .filter((i) => i.tipo !== "base" && i.tipo !== "trilha") // trilha já é a faixa
+  .map((i) => ({ url: i.url, titulo: i.titulo, desenho: i.desenho, grupo: i.grupo, pe: t.comecar.tipos[i.tipo], tipo: i.tipo === "linguagem" || i.tipo === "ferramenta" ? "stack" : (i.tipo as Tipo) }));
+const codigos: Carta[] = (await getCollection("revisoesCodigo"))
+  .sort((x, y) => x.data.ordem - y.data.ordem)
+  .map((c) => ({ url: rotas.revisaoCodigo(lang, c.id), titulo: c.data.titulo[lang], desenho: assunto("revisar-codigo"), tipo: "codigo", pe: maiuscula(a.tipos.codigo[0]) }));
+const paginas: Carta[] = menu(lang)
+  .flatMap((g) => g.itens.map((i) => ({ url: i.href, titulo: i.nome, desenho: desenhoDaPagina(i.href), tipo: "pagina" as const, pe: g.nome })))
+  .filter((i) => i.url !== rotas.aulas(lang));
+const so = (...tipos: Tipo[]) => doIndice.filter((i) => !i.grupo && tipos.includes(i.tipo));
 const grupos = [
-  ...trilhas.map((x) => ({ id: x.id, nome: traduz(x.data, lang).nome, href: rotas.trilha(lang, x.id), itens: itens.filter((i) => i.grupo === x.id) })),
-  { id: "outros", nome: a.fora, href: undefined, itens: itens.filter((i) => !i.grupo) },
-].filter((g) => g.itens.length);
+  { id: "paginas", nome: a.paginas, desenho: assunto("por-onde-comecar"), href: undefined, itens: paginas },
+  ...trilhas.map((x) => ({ id: x.id, nome: traduz(x.data, lang).nome, desenho: assunto(x.id), href: rotas.trilha(lang, x.id), itens: doIndice.filter((i) => i.grupo === x.id) })),
+  { id: "stacks", nome: a.stacks, desenho: assunto("stacks"), href: rotas.stacks(lang), itens: so("stack") },
+  { id: "sistemas", nome: a.sistemas, desenho: assunto("sistemas"), href: undefined, itens: [...so("sistema", "projeto"), ...codigos] },
+  { id: "carreira", nome: a.carreira, desenho: assunto("carreiras"), href: undefined, itens: so("carreira", "pergunta") },
+]
+  .filter((g) => g.itens.length)
+  .map((g) => ({ ...g, conta: TIPOS.map((tipo) => ({ tipo, n: g.itens.filter((i) => i.tipo === tipo).length })).filter((c) => c.n) }));
+const total = (tipo?: Tipo) => grupos.flatMap((g) => g.itens).filter((i) => !tipo || i.tipo === tipo).length;
+if (doIndice.length + codigos.length + paginas.length !== total()) throw new Error("PaginaAulas: algum item do índice ficou sem faixa.");
+
 const TONS = ["#faf0d2", "#625d33", "#cfa066", "#5a3c24"];
 /** Conceitos de cada item, para o canto virar quando já foi estudado. */
 const estuda = new Map([
   ...aulas.map((x) => [rotas.aula(lang, x.id), x.data.conceitos.join(" ")] as const),
   ...aulas.flatMap((x) => x.data.conceitos.map((c) => [rotas.conceito(lang, c), c] as const)),
 ]);
-const total = itens.filter((i) => i.tipo === "aula").length;
 ---
-<Aprendizado titulo={a.titulo} descricao={a.resumo} lang={lang} enderecos={par(rotas.aulas)}>
-  <div class="aulas" data-aulas data-um={a.um} data-varios={a.varios}>
+<Aprendizado titulo={a.verTudo} descricao={a.descricao} lang={lang} enderecos={par(rotas.aulas)}>
+  <div class="aulas" data-aulas>
     <header class="aulas-topo">
-      <h1 class="titulo-pagina">{a.titulo}</h1>
-      <p class="resumo">{a.resumo}</p>
-      <form hidden>
+      <div>
+        <h1 class="titulo-pagina">{a.titulo}</h1>
+        <p class="resumo">{a.resumo}</p>
         <button class="ini-busca" type="button" data-abrir-busca hidden aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.8-3.8" /></svg>
-          {t.inicio.busca}
+          {a.busca}
           <kbd aria-hidden="true">/</kbd>
         </button>
-        <fieldset class="chips">
-          <legend>{a.mostrar}</legend>
-          {TIPOS.map(([v, nome], i) => <label><input type="radio" name="tipo" value={v} checked={i === 0} /><span>{nome}</span></label>)}
-        </fieldset>
-        <label class="aulas-assunto"><span>{a.assunto}</span>
-          <select name="assunto"><option value="">{a.todos}</option>{grupos.map((g) => <option value={g.id}>{g.nome}</option>)}</select>
-        </label>
-      </form>
-      <p class="banco-contagem" role="status">{a.varios.replace("{n}", String(total))}</p>
-      <p class="aulas-nada" hidden>{a.nada} <button type="button" class="botao" data-limpar>{a.limpar}</button></p>
+      </div>
+      <Continuar lang={lang} />
     </header>
+    <nav class="mapa-assuntos" aria-label={a.assuntos}>
+      <ul>
+        {grupos.map((g) => (
+          <li><a href={`#${g.id}`}><img src={g.desenho} alt="" width="52" height="52" /><span>{g.nome}<small>{g.itens.length}</small></span></a></li>
+        ))}
+      </ul>
+    </nav>
+    <form class="aulas-filtro" hidden>
+      <fieldset class="chips">
+        <legend class="so-leitor">{a.mostrar}</legend>
+        <label><input type="radio" name="tipo" value="tudo" checked /><span>{a.tudo} <small>{total()}</small></span></label>
+        {TIPOS.map((tipo) => <label><input type="radio" name="tipo" value={tipo} /><span>{maiuscula(a.tipos[tipo][1])} <small>{total(tipo)}</small></span></label>)}
+      </fieldset>
+    </form>
     {grupos.map((g, i) => (
-      <section class="tira" data-assunto={g.id} aria-labelledby={`a-${g.id}`} style={`--tom:${TONS[i % 4]}`} data-escuro={i % 2 === 1 || undefined}>
+      <section class="tira" id={g.id} data-assunto aria-labelledby={`t-${g.id}`} style={`--tom:${TONS[i % 4]}`} data-escuro={i % 2 === 1 || undefined}>
         <i class="tira-papel" aria-hidden="true"></i>
-        <h2 id={`a-${g.id}`}>{g.href ? <a href={g.href}>{g.nome}</a> : g.nome}</h2>
-        <ul class="recortes">
-          {g.itens.map((x) => (
-            <Recorte href={x.url} titulo={x.titulo} desenho={x.desenho} pe={t.comecar.tipos[x.tipo]} data-tipo={x.tipo} data-conceitos={estuda.get(x.url)} />
-          ))}
+        <h2 id={`t-${g.id}`}>{g.href ? <a href={g.href}>{g.nome}</a> : g.nome}</h2>
+        {g.conta.length > 1 && <p class="aulas-conta">{g.conta.map((c) => <a href={`?tipo=${c.tipo}#${g.id}`} data-so={c.tipo}>{c.n} {a.tipos[c.tipo][c.n === 1 ? 0 : 1]}</a>)}</p>}
+        <ul class="recortes" id={`l-${g.id}`}>
+          {g.itens.map((x) => <Recorte href={x.url} titulo={x.titulo} desenho={x.desenho} pe={x.pe} data-tipo={x.tipo} data-conceitos={estuda.get(x.url)} />)}
         </ul>
+        <button type="button" class="botao aulas-abrir" data-abrir aria-controls={`l-${g.id}`} hidden>{a.abrir.replace("{n}", String(g.itens.length)).replace("{nome}", g.nome)}</button>
       </section>
     ))}
     <div class="tira tira-fim" style="--tom:#fffbea"><i class="tira-papel" aria-hidden="true"></i></div>
