@@ -16,6 +16,7 @@ export const ITENS: Item[] = [
   { grupo: "estudar", pagina: "#trilhas", pt: ["Trilhas", "Aulas em ordem, um conceito de cada vez."], en: ["Tracks", "Lessons in order, one concept at a time."] },
   { grupo: "estudar", pagina: "aulas", pt: ["Ver tudo", "Tudo o que dá para abrir, em quadradinhos."], en: ["See all", "Everything you can open, one square each."] },
   { grupo: "estudar", pagina: "stacks", pt: ["Stacks e linguagens", "O que cada uma faz e o caminho até a carreira."], en: ["Stacks and languages", "What each one does and the path to a career."] },
+  { grupo: "estudar", pagina: "stacks/sua-pilha", pt: ["Sua pilha", "Marque o que você usa e veja o que estudar primeiro."], en: ["Your stack", "Mark what you use and see what to study first."] },
   { grupo: "estudar", pagina: "por-onde-comecar", pt: ["Por onde começar", "Diga o que procura e veja por onde entrar."], en: ["Where to start", "Say what you are after and see where to enter."] },
   { grupo: "estudar", pagina: "revisar", pt: ["Revisar", "O que está na hora de lembrar."], en: ["Review", "What is due to be remembered."] },
   { grupo: "estudar", pagina: "cobrados", pt: ["O que sempre cobram", "Entrevista, dia a dia e prova, com o motivo."], en: ["What always comes up", "Interviews, daily work and exams, and why."] },

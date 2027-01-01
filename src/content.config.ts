@@ -10,7 +10,7 @@ import { exercicio } from "./lib/aprendizado/schema-exercicio";
 import { noticia } from "./lib/aprendizado/schema-noticia";
 import { grafico } from "./lib/aprendizado/schema-mercado";
 import { revisaoCodigo } from "./lib/aprendizado/schema-revisao-codigo";
-import { linguagem, tecnologia, caminhoStack } from "./lib/aprendizado/schema-stack";
+import { linguagem, tecnologia, caminhoStack, diagnostico } from "./lib/aprendizado/schema-stack";
 import { algoritmo, aula, simulacao, conceito, pergunta_banco, projeto, simulado, sistema, terminal, tradeOff, trilha } from "./lib/aprendizado/schema";
 
 const base = "src/content/aprendizado";
@@ -32,6 +32,8 @@ export const collections = {
   tecnologias: defineCollection({ loader: file(`${base}/tecnologias.yaml`), schema: tecnologia }),
   // id: o da carreira
   caminhosStack: defineCollection({ loader: file(`${base}/caminhos-stack.yaml`), schema: caminhoStack }),
+  // id: o da linguagem ou da ferramenta
+  diagnostico: defineCollection({ loader: file(`${base}/diagnostico.yaml`), schema: diagnostico }),
   trilhas: defineCollection({
     loader: glob({ pattern: "*.yaml", base: `${base}/trilhas`, generateId: ({ entry }) => semExtensao(entry) }),
     schema: trilha,

@@ -37,6 +37,7 @@ export const rotas = {
   tecnologia: (lang: Lang, id: string) => `${raiz(lang)}/stacks#${id}`,
   linguagem: (lang: Lang, id: string) => `${raiz(lang)}/stacks/${id}`,
   compararLinguagens: (lang: Lang) => `${raiz(lang)}/stacks/mesma-tarefa`,
+  suaPilha: (lang: Lang) => `${raiz(lang)}/stacks/sua-pilha`,
   tradeOffs: (lang: Lang) => `${raiz(lang)}/trade-offs`,
   tradeOff: (lang: Lang, id: string) => `${raiz(lang)}/trade-offs/${id}`,
 };
