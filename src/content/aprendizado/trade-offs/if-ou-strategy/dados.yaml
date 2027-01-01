@@ -1,5 +1,5 @@
 id: if-ou-strategy
-ordem: 70
+ordem: 80
 tema: padroes
 nivel: 1
 conceitos: [padrao-strategy, aberto-fechado]

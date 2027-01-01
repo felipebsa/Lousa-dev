@@ -1,5 +1,5 @@
 id: colunas-ou-documento
-ordem: 140
+ordem: 100
 tema: dados
 nivel: 2
 conceitos: [normalizacao, restricoes-no-banco]

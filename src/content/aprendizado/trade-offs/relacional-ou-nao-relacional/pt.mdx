@@ -1,0 +1,49 @@
+## O que muda de um para o outro
+
+No **relacional**, cada coisa mora em um lugar só. O pedido guarda o número do cliente, e o nome do cliente fica na tabela de clientes. Para montar a tela, o banco junta as partes.
+
+No **não relacional**, também chamado de NoSQL, não há um jeito único. É um nome para famílias bem diferentes:
+
+- **Documentos**, como o MongoDB: cada registro é um JSON completo.
+- **Chave e valor**, como o Redis: você entrega uma chave e recebe o que guardou.
+- **Colunas largas**, como o Cassandra, para gravação enorme dividida em muitas máquinas.
+- **Grafos**, como o Neo4j, para perguntas do tipo "amigo do amigo".
+
+Por isso "SQL ou NoSQL?" é uma pergunta incompleta. Falta dizer qual NoSQL e para quê.
+
+## A pergunta que decide
+
+*Daqui a seis meses, alguém vai perguntar algo que eu não previ?*
+
+Imagine pedidos guardados como documentos, com os itens dentro. Abrir um pedido é ótimo. Aí perguntam: "quais clientes compraram o produto 7 em março?". O dado existe, só que espalhado dentro de cada pedido.
+
+No relacional, o pedido, o item e o cliente já estão separados e ligados, e a resposta é uma consulta. Sistema de empresa vive dessas perguntas. Por isso o relacional é o ponto de partida mais seguro.
+
+Quando a resposta é "não, isto sempre abre e fecha inteiro", o documento fica mais simples.
+
+## "NoSQL é mais rápido"
+
+Depende do que você compara. Com 100 mil pedidos, buscamos um por vez, pela chave, no PostgreSQL 16 e no Redis 7, na mesma máquina. Foram três rodadas, em 01/01/2027.
+
+| Banco | Tempo típico de uma leitura |
+| --- | --- |
+| PostgreSQL, pela chave primária | 0,07 a 0,08 ms |
+| Redis | 0,07 a 0,08 ms |
+
+Empate. Com uma busca simples e os dados já na memória, quase todo o tempo é a conversa entre o programa e o banco. O Redis ganha quando evita uma consulta **pesada**, porque guarda o resultado pronto, ou quando há uma multidão de leituras ao mesmo tempo, que este teste não mede.
+
+Uma tela lenta com PostgreSQL costuma ser falta de índice ou consulta demais. Veja [cache ou consulta melhor](/trade-offs/cache-ou-consulta-melhor) antes de trocar de banco.
+
+## Três frases que envelheceram
+
+- **"NoSQL não tem transação."** O MongoDB tem, para vários documentos. A documentação dele avisa que ela costuma custar mais do que gravar um documento só e que não substitui um bom modelo.
+- **"NoSQL não precisa de modelo."** Precisa. A própria MongoDB recomenda planejar a forma dos dados no começo do projeto.
+- **"Relacional não guarda JSON."** O PostgreSQL guarda e consulta, com `jsonb`. O caso está em [colunas ou documento](/trade-offs/colunas-ou-documento).
+
+## O erro mais comum
+
+Escolher MongoDB porque o projeto usa JavaScript e "já é tudo JSON". O formato que trafega na API não diz como os dados se ligam.
+
+O erro oposto é desenhar quinze tabelas para algo que só abre e salva inteiro.
+
+Trocar de banco depois é caro, porque os dados precisam ir junto. Na dúvida, fique com o relacional: ele aceita um pedaço em JSON, e o caminho contrário dá mais trabalho.

@@ -1,5 +1,5 @@
 id: polling-sse-ou-websocket
-ordem: 160
+ordem: 150
 tema: api
 nivel: 2
 conceitos: [pedido-http]

@@ -1,0 +1,115 @@
+id: relacional-ou-nao-relacional
+ordem: 20
+conhecido: true
+tema: dados
+nivel: 1
+conceitos: [arquivo-ou-banco, chaves-e-restricoes, normalizacao]
+pergunta: { pt: "Banco relacional ou não relacional?", en: "Relational or non-relational database?" }
+resposta:
+  pt: "Os dados se ligam, como cliente, pedido e pagamento? Relacional. É o caso da maioria dos sistemas. Vá de não relacional quando souber dizer o que o relacional não resolve: registros lidos sempre inteiros e com formas diferentes, ou dados temporários buscados por uma chave."
+  en: "Is the data linked, like client, order and payment? Relational. That covers most systems. Go non-relational when you can say what relational doesn't solve: records always read whole and shaped differently, or temporary data fetched by a key."
+opcoes:
+  - id: relacional
+    nome: { pt: "Relacional (PostgreSQL, MySQL)", en: "Relational (PostgreSQL, MySQL)" }
+    resumo: { pt: "Tabelas ligadas por chaves. Você consulta com SQL.", en: "Tables linked by keys. You query with SQL." }
+    ganha:
+      - { pt: "O banco recusa o que está errado: pedido sem cliente, valor negativo, e-mail repetido.", en: "The database refuses what's wrong: an order with no client, a negative amount, a repeated email." }
+      - { pt: "Uma pergunta nova é só uma consulta nova. Os dados ficam como estão.", en: "A new question is just a new query. The data stays as it is." }
+    paga:
+      - { pt: "Você define as tabelas antes de gravar, e mudar a forma pede uma migração.", en: "You define the tables before saving, and changing their shape needs a migration." }
+      - { pt: "Dividir a gravação entre várias máquinas é difícil. Poucos sistemas chegam a precisar.", en: "Splitting writes across several machines is hard. Few systems ever need it." }
+    escolha: { pt: "os dados se ligam, ou você ainda não sabe quais perguntas vão aparecer.", en: "the data is linked, or you don't know yet which questions will come up." }
+  - id: documentos
+    nome: { pt: "Documentos (MongoDB)", en: "Documents (MongoDB)" }
+    resumo: { pt: "Cada registro é um JSON completo, com as partes dentro.", en: "Each record is a complete JSON, with its parts inside." }
+    ganha:
+      - { pt: "Uma leitura traz o registro inteiro, sem juntar tabelas.", en: "One read brings the whole record, with no joins." }
+      - { pt: "Dois registros podem ter campos diferentes sem migração.", en: "Two records can have different fields without a migration." }
+    paga:
+      - { pt: "Dado repetido em vários documentos precisa ser corrigido em todos.", en: "Data repeated across documents has to be fixed in all of them." }
+      - { pt: "As regras de forma existem, mas só se você escrever.", en: "Shape rules exist, but only if you write them." }
+    escolha: { pt: "o registro é sempre lido e salvo inteiro, e a forma muda de um para outro.", en: "the record is always read and saved whole, and its shape varies from one to the next." }
+  - id: chave-valor
+    nome: { pt: "Relacional com Redis ao lado", en: "Relational with Redis next to it" }
+    resumo: { pt: "O PostgreSQL guarda a verdade. O Redis guarda o que é temporário, na memória.", en: "PostgreSQL holds the truth. Redis holds what is temporary, in memory." }
+    ganha:
+      - { pt: "O dado some sozinho no prazo que você der: sessão, código de login, limite de tentativas.", en: "Data disappears by itself when you say so: sessions, login codes, rate limits." }
+      - { pt: "Tira do banco principal as leituras que se repetem o tempo todo.", en: "It takes constantly repeated reads off the main database." }
+    paga:
+      - { pt: "Mais um serviço para manter no ar, e duas cópias que podem discordar.", en: "One more service to keep running, and two copies that can disagree." }
+      - { pt: "Se ele cair, os últimos segundos ou minutos gravados podem se perder, conforme a configuração.", en: "If it crashes, the last seconds or minutes of writes may be lost, depending on the settings." }
+    escolha: { pt: "existe um dado de vida curta, ou você mediu uma leitura que pesa no banco.", en: "there is short-lived data, or you measured a read that weighs on the database." }
+situacoes:
+  - caso:
+      pt: "Uma loja pequena: clientes, produtos, pedidos, pagamentos e um relatório de vendas por mês."
+      en: "A small shop: clients, products, orders, payments and a monthly sales report."
+    vereditos:
+      relacional: { nota: melhor, porque: { pt: "Tudo se liga e tudo se soma. Estoque e pagamento mudam juntos, na mesma transação.", en: "Everything links and everything adds up. Stock and payment change together, in one transaction." } }
+      documentos: { nota: serve, porque: { pt: "Funciona, e o MongoDB tem transação. Só que o relatório e o estoque cruzam documentos, que é onde ele fica mais trabalhoso.", en: "It works, and MongoDB has transactions. But the report and the stock cut across documents, which is where it takes more effort." } }
+      chave-valor: { nota: serve, porque: { pt: "O relacional já resolve. O Redis só entra quando houver uma lentidão medida.", en: "Relational already does the job. Redis comes in only once you've measured something slow." } }
+    muda:
+      se: { pt: "Cada produto passa a ter campos próprios: voltagem, tamanho, sabor, número de páginas.", en: "Each product gets its own fields: voltage, size, flavour, page count." }
+      entao: { pt: "Continue no relacional e guarde só esses campos em uma coluna `jsonb`. O PostgreSQL faz os dois.", en: "Stay relational and keep just those fields in a `jsonb` column. PostgreSQL does both." }
+  - caso:
+      pt: "Um editor de formulários: cada formulário tem perguntas de tipos diferentes, abre inteiro e salva inteiro. Não há relatório entre eles."
+      en: "A form builder: each form has questions of different kinds, opens whole and saves whole. There are no reports across forms."
+    vereditos:
+      documentos: { nota: melhor, porque: { pt: "O formulário é a unidade. Uma leitura abre, uma gravação salva, e um tipo novo de pergunta não pede migração.", en: "The form is the unit. One read opens it, one write saves it, and a new kind of question needs no migration." } }
+      relacional: { nota: melhor, porque: { pt: "Dono e data em colunas, e as perguntas em `jsonb`. Se você já tem um PostgreSQL, comece por ele.", en: "Owner and date in columns, questions in `jsonb`. If you already have a PostgreSQL, start there." } }
+      chave-valor: { nota: evite, porque: { pt: "O formulário não é temporário, e não há leitura pesada para aliviar.", en: "The form isn't temporary, and there's no heavy read to relieve." } }
+    muda:
+      se: { pt: "O cliente pede: quantas pessoas responderam \"sim\" à pergunta 3, por cidade e por mês?", en: "The customer asks: how many people answered \"yes\" to question 3, by city and by month?" }
+      entao: { pt: "As respostas ganharam filtro e soma. Guarde cada resposta em uma tabela.", en: "The answers now need filters and sums. Store each answer in a table." }
+  - caso:
+      pt: "O login manda um código de seis números por e-mail. O código vale dez minutos, e cada pessoa tem cinco tentativas."
+      en: "Login emails a six-digit code. The code lasts ten minutes, and each person gets five attempts."
+    vereditos:
+      chave-valor: { nota: melhor, porque: { pt: "É um dado de vida curta, buscado por uma chave. O Redis apaga no prazo e conta as tentativas.", en: "It's short-lived data fetched by a key. Redis deletes it on time and counts the attempts." } }
+      relacional: { nota: melhor, porque: { pt: "Uma tabela com `expira_em` e `tentativas` resolve sem serviço novo. Com poucos logins por minuto, comece por aqui.", en: "A table with `expires_at` and `attempts` does it with no new service. With a few logins per minute, start here." } }
+      documentos: { nota: evite, porque: { pt: "Ele sabe apagar no prazo, mas trazer um banco novo só para isso não se paga.", en: "It can delete on a deadline, but bringing in a new database just for this doesn't pay off." } }
+    muda:
+      se: { pt: "O site já usa Redis para as sessões.", en: "The site already uses Redis for sessions." }
+      entao: { pt: "O preço de ter mais um serviço já foi pago. Ponha o código lá.", en: "The price of one more service is already paid. Put the code there." }
+fala:
+  pergunta: { pt: "Por que você escolheu PostgreSQL e não MongoDB?", en: "Why did you pick PostgreSQL and not MongoDB?" }
+  resposta:
+    pt: "Porque meus dados se ligam: cliente, pedido, pagamento. Eu queria que o banco recusasse um pedido sem cliente e que estoque e pagamento mudassem na mesma transação. O MongoDB também tem transação, mas ele brilha quando o registro é lido e salvo inteiro, e o meu caso era o contrário: muito relatório cruzando tabelas. Para os poucos campos que variam, usei uma coluna jsonb. Eu mudaria de ideia se o centro do sistema fosse um documento, como em um editor. E colocaria um Redis ao lado quando medisse uma leitura pesada ou tivesse dados que vencem."
+    en: "Because my data is linked: client, order, payment. I wanted the database to refuse an order with no client, and stock and payment to change in the same transaction. MongoDB has transactions too, but it shines when a record is read and saved whole, and my case was the opposite: many reports across tables. For the few fields that vary, I used a jsonb column. I'd change my mind if the centre of the system were a document, as in an editor. And I'd add Redis next to it once I measured a heavy read or had data that expires."
+pedido:
+  pt: |
+    Preciso escolher o banco de dados para [o que é o projeto].
+
+    Um registro de exemplo, com dados reais: [cole].
+    O que se liga a quê: [cliente tem pedidos, pedido tem itens...].
+    Cinco perguntas que o sistema precisa responder: [liste, com filtros e somas].
+    Regras que não podem falhar: [liste].
+    Volume: [registros hoje, em um ano, gravações por minuto no pico].
+    O que a equipe já conhece e onde vai hospedar: [responda].
+
+    Antes de escrever código:
+    1. Diga quais dados se ligam, quais são lidos sempre inteiros e quais são temporários.
+    2. Compare PostgreSQL, PostgreSQL com uma coluna jsonb e um banco de documentos. Para cada um, diga o que eu ganho e o que eu pago neste projeto.
+    3. Mostre a consulta das cinco perguntas na opção recomendada.
+    4. Só sugira um segundo banco se disser o que o primeiro não consegue, com número.
+    5. Diga que sinal faria você mudar de ideia.
+  en: |
+    I need to choose the database for [what the project is].
+
+    One example record, with real data: [paste].
+    What links to what: [client has orders, order has items...].
+    Five questions the system must answer: [list, with filters and sums].
+    Rules that must not fail: [list].
+    Volume: [records today, in a year, writes per minute at peak].
+    What the team already knows and where it will be hosted: [answer].
+
+    Before writing any code:
+    1. Say which data is linked, which is always read whole and which is temporary.
+    2. Compare PostgreSQL, PostgreSQL with a jsonb column, and a document database. For each one, say what I gain and what I pay in this project.
+    3. Show the query for the five questions in the recommended option.
+    4. Only suggest a second database if you can say what the first one can't do, with a number.
+    5. Say which sign would change your mind.
+fontes:
+  - { titulo: "MongoDB: Transactions", url: "https://www.mongodb.com/docs/manual/core/transactions/", acessado: 2027-01-01 }
+  - { titulo: "MongoDB: Best Practices for Data Modeling", url: "https://www.mongodb.com/docs/manual/data-modeling/best-practices/", acessado: 2027-01-01 }
+  - { titulo: "Redis: Persistence", url: "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/", acessado: 2027-01-01 }
+revisao: { escrito_por: ia, revisado_por_ia: false, revisado_por_felipe: false }
