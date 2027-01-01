@@ -142,5 +142,5 @@ export async function montarPilha(caixa: HTMLElement, camadas: Camada[], abrir: 
   await renderer.compileAsync(cena, camera);
   caixa.setAttribute("data-viva", "");
   acordar();
-  return { acender: async (ids?: string[]) => { await pilha.acender(ids); acordar(); } };
+  return { acender: async (ids?: string[]) => { await pilha.acender(ids); acordar(); }, puxar };
 }

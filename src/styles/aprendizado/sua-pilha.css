@@ -1,0 +1,75 @@
+/* Sua pilha: o formulário de um lado e a pilha de papel, que se monta com o que a pessoa marca, do outro. */
+@layer components {
+  .sua { max-width: 82rem; margin: 0 auto; padding: 2rem var(--m) 0; }
+  .sua [hidden] { display: none; }
+  .sua-mesa { display: grid; gap: 0 3rem; padding-bottom: 3rem; }
+  .sua-lado { min-width: 0; }
+  .sua .titulo-pagina { font-size: clamp(2.3rem, 4.2vw, 3.9rem); text-wrap: balance; }
+  .sua h2:focus, .sua h1:focus { outline: none; }
+  .sua-lado h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
+  [data-tela="1"] h2 { margin-top: 2.5rem; font-size: 1.5rem; letter-spacing: -.025em; }
+  .sua-dica { max-width: 62ch; margin-top: .5rem; line-height: 1.5; color: var(--ink-muted); }
+  .sua-objetivos { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .sua .botao[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+  /* A pilha acompanha o formulário; no celular só aparece no começo e no resultado. */
+  .sua .pilha li { cursor: default; }
+  .sua .pilha span { display: flex; align-items: center; min-height: 2.75rem; font-weight: 500; line-height: 1.1; }
+  .sua .pilha span::before { content: ""; flex: none; width: 1rem; margin-right: .5rem; border-top: 2px solid var(--border-strong); }
+  .sua .pilha span[data-fora] { color: var(--ink-muted); font-weight: 400; }
+  @media (max-width: 1023px) { .sua .pilha { margin-top: 2rem; overflow: clip; } }
+  .sua .pilha[data-simples] { display: none; }
+  @media (max-width: 1023px) { .sua:is([data-passo="1"], [data-passo="2"], [data-passo="3"]) .pilha { display: none; } }
+  @media (min-width: 1024px) {
+    .sua-mesa { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); min-height: 41rem; }
+    .sua .pilha { position: sticky; top: 1rem; grid-column: 2; grid-row: 1; height: 39rem; margin: 0; }
+    .sua-mesa:has(.pilha[data-simples]) { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* O que usa: cada logo é um recorte solto. Marcado, ele se levanta e ganha o visto. */
+  .sua fieldset { min-width: 0; margin: 1.75rem 0 0; padding: 0; border: 0; }
+  .sua legend { padding: 0; font: 600 1.05rem var(--titulo); }
+  .sua details { margin-top: 1.75rem; }
+  .sua summary { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; text-decoration: underline; text-decoration-color: var(--focus); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
+  .sua details fieldset { margin-top: 1rem; }
+  .sua-mural { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: .5rem .25rem; margin: .6rem 0 0; padding: 0; list-style: none; }
+  .sua-mural label { position: relative; display: grid; justify-items: center; align-content: start; gap: .35rem; height: 100%; padding: .5rem .25rem; text-align: center; cursor: pointer; }
+  .sua-mural input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .sua-mural strong { font-size: .95rem; font-weight: 500; line-height: 1.2; overflow-wrap: break-word; }
+  .sua-mural .placa { transform: perspective(420px) rotate(var(--torto, 0deg)); transform-origin: 50% 96%; transition: transform .22s steps(3, end); }
+  .sua-mural li:nth-child(3n + 1) { --torto: -2.5deg; }
+  .sua-mural li:nth-child(4n + 2) { --torto: 2deg; }
+  .sua-mural label:hover .placa { transform: perspective(420px) rotateX(-18deg) rotate(var(--torto, 0deg)); }
+  .sua-mural :checked ~ .placa { transform: perspective(420px) translateY(-5px) rotateX(-24deg) rotateY(9deg) rotate(var(--torto, 0deg)); }
+  .sua-mural :checked ~ .placa img { filter: drop-shadow(5px 12px 5px rgb(41 30 10 / .38)); }
+  .sua-mural :checked ~ strong { font-weight: 700; }
+  .sua-mural :focus-visible ~ strong { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .sua-mural label:has(:checked)::after { content: ""; position: absolute; left: calc(50% + 1.1rem); top: .1rem; width: 1.75rem; height: 1.75rem; border-radius: 47% 53% 45% 55% / 54% 46% 55% 45%; background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbf5e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l4 4 7-8.5'/%3E%3C/svg%3E") center / 1.35rem no-repeat; box-shadow: 1px 2px 3px rgb(41 30 10 / .4); pointer-events: none; }
+  .sua-pe { position: sticky; z-index: 11; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1.5rem calc(-1 * var(--m)) 0; padding: .8rem var(--m); border-top: 3px solid #fffaf0; background: #fbf5e4 url("/papel/papel.webp") 0 0 / 420px; box-shadow: 0 -3px 8px rgb(41 30 10 / .24); }
+  .sua-pe p { margin-left: auto; font-weight: 500; }
+  .sua-pe :disabled { opacity: .5; cursor: default; }
+  @media (min-width: 1024px) { .sua-pe { margin-inline: 0; padding-inline: 1rem; border: 3px solid #fffaf0; border-radius: 3px; bottom: 1rem; } }
+
+  /* O que explica: o mesmo cartão de Revisar. */
+  .sua .cartao { z-index: 10; max-width: 38rem; margin: 1.5rem auto 0; }
+  [data-tela="3"] { overflow-x: clip; margin-inline: calc(-1 * var(--m)); padding-inline: var(--m); }
+  .sua .cartao-texto { display: flex; flex-direction: column; min-height: 25rem; }
+  .sua-peca { display: flex; align-items: center; gap: .6rem; font-weight: 600; }
+  .sua .cartao h2 { margin-top: .75rem; }
+  .sua .cartao .sua-dica { margin-top: auto; padding-top: 1.5rem; }
+  .sua-notas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: .9rem; }
+  .sua-notas .botao { min-height: 3.1rem; padding-inline: .4rem; }
+  .sua-voltar { min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: var(--focus); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
+  [data-tela="3"] > .sua-voltar { display: block; margin: 2rem auto 0; }
+  @media (max-width: 480px) { .sua-notas { grid-template-columns: 1fr; } .sua .cartao-texto { min-height: 27rem; } }
+
+  /* Resultado */
+  .sua-comece { margin: 0 0 .6rem; font: 500 1.35rem/1.2 var(--titulo); color: var(--brown); }
+  [data-tela="4"] .sua-dica { font-size: 1.1rem; margin-top: 1rem; }
+  [data-tela="4"] .botao-forte { min-height: 50px; margin-top: 1.5rem; padding-inline: 22px; }
+  .sua-acoes { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1rem; }
+  .sua-guardado { font-size: .95rem; color: var(--ink-muted); }
+  .sua-firmes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr)); gap: 0 2.5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+  .sua-firmes a { display: flex; align-items: center; min-height: 3rem; padding: .5rem 0; line-height: 1.3; text-decoration: none; border-bottom: 1px solid rgb(41 40 23 / .25); }
+  .sua-firmes a:hover { text-decoration: underline; text-decoration-color: var(--focus); text-decoration-thickness: 2px; }
+}

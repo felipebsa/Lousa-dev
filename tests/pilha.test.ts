@@ -51,3 +51,13 @@ test("papel não atravessa papel: puxar uma folha depois da outra", async () => 
   const achados = await percorrer((pilha, passo) => { if (passo >= 45) pilha.puxar(Math.floor((passo - 45) / 5) % camadas.length); }, 45 + 5 * camadas.length);
   assert.equal(achados.length, 0, resumo(achados));
 });
+
+test("papel não atravessa papel: marcar peça por peça, em Sua pilha, e desmarcar tudo", async () => {
+  const ordem = Object.values(caminhos).flatMap((c) => c.passos.flatMap((p) => p.itens)).filter((id, i, l) => l.indexOf(id) === i).slice(0, 20);
+  const achados = await percorrer((pilha, passo) => {
+    if (passo === 0) return pilha.acender([]);
+    if (passo >= 40 && (passo - 40) % 3 === 0 && (passo - 40) / 3 < ordem.length) return pilha.acender(ordem.slice(0, (passo - 40) / 3 + 1));
+    if (passo === 120) return pilha.acender([]);
+  }, 150);
+  assert.equal(achados.length, 0, resumo(achados));
+});

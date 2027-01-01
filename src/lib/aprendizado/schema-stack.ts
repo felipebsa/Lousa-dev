@@ -51,3 +51,9 @@ export const linguagem = z.strictObject({
 export const caminhoStack = z.strictObject({
   passos: z.array(z.strictObject({ titulo: bi, itens: z.array(z.string()).min(1), ou: z.array(z.string()).default([]) })).min(3),
 });
+
+/** O que perguntar a quem usa uma peça, na página "Sua pilha". A chave é o id da peça. */
+export const diagnostico = z.strictObject({
+  estudar: z.array(z.string()).default([]),
+  serve: z.array(z.string()).default([]),
+});

@@ -1,0 +1,114 @@
+---
+/** Sua pilha: objetivo, o que a pessoa usa, o que ela explica e, no fim, o que estudar. A conta é de lib/diagnostico.ts. */
+import Aprendizado from "../../layouts/Aprendizado.astro";
+import "../../styles/aprendizado/stacks.css";
+import "../../styles/aprendizado/sua-pilha.css";
+import type { Lang } from "../../i18n/aprendizado";
+import { uiPilha } from "../../i18n/aprendizado-pilha";
+import { uiStacks } from "../../i18n/aprendizado-stacks";
+import { dadosPilha } from "../../lib/aprendizado/dadosPilha";
+import { raiz, rotas, par } from "../../lib/aprendizado/rotas";
+import { camadasDaPilha } from "../../lib/aprendizado/stacks";
+import Placa from "./stacks/Placa.astro";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = uiPilha[lang];
+const dados = await dadosPilha(lang);
+const camadas = await camadasDaPilha(lang);
+---
+<Aprendizado titulo={t.sua} descricao={t.resumo} lang={lang} enderecos={par(rotas.suaPilha)}>
+  <div class="sua" data-sua-pilha data-passo="1" data-textos={JSON.stringify(t)}>
+    <script type="application/json" data-dados set:html={JSON.stringify(dados).replaceAll("<", "\\u003c")} />
+    <noscript><h1 class="titulo-pagina">{t.titulo}</h1><p class="resumo">{t.semScript} <a href={rotas.stacks(lang)}>{uiStacks[lang].menu}</a>.</p></noscript>
+
+    <div class="sua-mesa" hidden>
+      <div class="sua-lado">
+        <section data-tela="1" aria-labelledby="sua-1">
+          <h1 class="titulo-pagina">{t.titulo}</h1>
+          <p class="resumo">{t.resumo}</p>
+          <h2 id="sua-1" tabindex="-1">{t.objetivo}</h2>
+          <div class="sua-objetivos">
+            {Object.entries(dados.carreiras).map(([id, c]) => <button type="button" class="botao" data-objetivo={id}>{c.nome}</button>)}
+            <button type="button" class="botao" data-objetivo="">{t.soFirmar}</button>
+          </div>
+        </section>
+
+        <form data-tela="2" aria-labelledby="sua-2" hidden>
+          <p class="rotulo">{t.passo.replace("{n}", "2")}</p>
+          <h2 id="sua-2" tabindex="-1">{t.usa}</h2>
+          <p class="sua-dica">{t.usaDica}</p>
+          <fieldset data-do-caminho><legend></legend><ul class="sua-mural"></ul></fieldset>
+          <details data-outras>
+            <summary>{t.outras}</summary>
+            {camadas.map((g) => (
+              <fieldset data-grupo={g.id}>
+                <legend>{g.nome}</legend>
+                <ul class="sua-mural">
+                  {g.pecas.map((id) => <li data-peca={id}><label><input type="checkbox" name="usa" value={id} /><Placa id={id} tamanho={44} /><strong translate="no">{dados.pecas[id]!.nome}</strong></label></li>)}
+                </ul>
+              </fieldset>
+            ))}
+          </details>
+          <div class="sua-pe">
+            <button type="button" class="botao" data-voltar>{t.voltar}</button>
+            <p role="status" data-marcadas></p>
+            <button type="submit" class="botao botao-forte">{t.continuar}</button>
+          </div>
+        </form>
+
+        <section data-tela="3" aria-labelledby="sua-3" hidden>
+          <div class="cartao">
+            <img src="/papel/folha-marrom.webp" alt="" width="760" height="564" />
+            <img src="/papel/folha-oliva.webp" alt="" width="760" height="684" />
+            <div class="cartao-texto">
+              <p class="rotulo" data-conta></p>
+              <p class="sua-peca"><img alt="" width="44" height="44" /><span translate="no"></span></p>
+              <h2 id="sua-3" tabindex="-1"></h2>
+              <p class="sua-dica">{t.explicaria}</p>
+              <div class="sua-notas">{t.notas.map((n, i) => <button type="button" class="botao" data-nota={i}>{n}</button>)}</div>
+            </div>
+          </div>
+          <button type="button" class="sua-voltar" data-voltar>{t.voltar}</button>
+        </section>
+
+        <section data-tela="4" aria-labelledby="sua-4" hidden>
+          <p class="rotulo" data-alvo></p>
+          <p class="sua-comece" data-comece>{t.comece}</p>
+          <h1 class="titulo-pagina" id="sua-4" tabindex="-1"></h1>
+          <p class="sua-dica" data-porque></p>
+          <p><a class="botao botao-forte" data-abrir href={`${raiz(lang)}/simulados`}>{t.simulado}</a></p>
+          <p class="sua-acoes"><button type="button" class="sua-voltar" data-refazer>{t.refazer}</button> <button type="button" class="sua-voltar" data-zero>{t.doZero}</button></p>
+          <p class="sua-guardado">{t.guardado}</p>
+        </section>
+      </div>
+
+      <div class="pilha" data-pilha={JSON.stringify(camadas.map(({ id, tom, pecas }) => ({ id, tom, pecas })))}>
+        <canvas aria-hidden="true"></canvas>
+        <ol aria-hidden="true">{camadas.map((g, i) => <li style={`--i:${i}`}><span data-folha={g.id}>{g.nome}</span></li>)}</ol>
+      </div>
+    </div>
+
+    <div data-resultado hidden>
+      <section class="tira" data-fracos aria-labelledby="sua-fracos" style="--tom:#faf0d2">
+        <i class="tira-papel" aria-hidden="true"></i>
+        <h2 id="sua-fracos">{t.fracos}</h2>
+        <ul class="recortes"></ul>
+      </section>
+      <section class="tira" data-faltam aria-labelledby="sua-faltam" style="--tom:#625d33" data-escuro>
+        <i class="tira-papel" aria-hidden="true"></i>
+        <h2 id="sua-faltam"></h2>
+        <p class="sua-dica">{t.faltamDica}</p>
+        <ul class="recortes"></ul>
+      </section>
+      <section class="tira" data-firmes aria-labelledby="sua-firmes" style="--tom:#cfa066">
+        <i class="tira-papel" aria-hidden="true"></i>
+        <h2 id="sua-firmes">{t.firmes}</h2>
+        <ul class="sua-firmes"></ul>
+      </section>
+      <div class="tira tira-fim" style="--tom:#fffbea"><i class="tira-papel" aria-hidden="true"></i><p class="sua-dica" data-sem-aula></p></div>
+    </div>
+  </div>
+</Aprendizado>
+<script>
+  import "../../scripts/aprendizado/sua-pilha";
+</script>

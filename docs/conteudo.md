@@ -164,6 +164,7 @@ Gráfico de mercado: um arquivo em `mercado/<id>.yaml`. `fonte`, `url`, `licenca
 - `linguagens/exemplos/<id>.<extensão>`: a mesma tarefa em cada linguagem, com a mesma saída. `tests/linguagens.test.ts` compila e roda todas. Escreva com as palavras de `src/lib/aprendizado/exemplo-linguagem.ts`, que viram inglês sozinhas.
 - `tecnologias.yaml`: a ficha curta de cada ferramenta. `aqui` liga a páginas deste site.
 - `caminhos-stack.yaml`: a ordem de cada carreira. `ou` são trocas possíveis no mesmo passo.
+- `diagnostico.yaml`: a página Sua pilha. `estudar` são os conceitos que ela pergunta a quem usa a peça, do mais importante para o menos; `serve` são as peças que fazem o mesmo papel, para não cobrar FastAPI de quem usa Spring. Troca nova em `caminhos-stack.yaml` precisa de `serve` aqui, e o build avisa. Peça sem aula fica fora, e a página diz isso.
 - `aulas_nela`: trilhas cujos exemplos são escritos na linguagem. A página da trilha passa a apontar para a visão geral.
 - Logo novo: `public/stacks/<id>.svg` (ou `.webp`), com a cor e a forma da marca, sem mudança. Anote a origem em `public/stacks/LICENSE.txt`.
 
