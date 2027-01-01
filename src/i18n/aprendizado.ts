@@ -371,6 +371,7 @@ Meu sistema: [o que faz, quantas pessoas usam, com o que foi feito]`,
     tradeOff: {
       titulo: "Trade-offs",
       resumo: "Toda escolha dá uma coisa e cobra outra. Aqui você decide primeiro, vê o preço depois e aprende a defender a escolha.",
+      conhecidos: "Comece pelos mais conhecidos",
       temas: { "front-end": "Front-end", arquitetura: "Arquitetura", padroes: "Padrões de código", dados: "Dados", api: "API" },
       metodoTitulo: "Como decidir qualquer coisa",
       metodo: [
@@ -771,6 +772,7 @@ My system: [what it does, how many people use it, what it's built with]`,
     tradeOff: {
       titulo: "Trade-offs",
       resumo: "Every choice gives you something and charges you for it. Here you decide first, see the price next, and learn to defend the choice.",
+      conhecidos: "Start with the best known",
       temas: { "front-end": "Front end", arquitetura: "Architecture", padroes: "Code patterns", dados: "Data", api: "API" },
       metodoTitulo: "How to decide anything",
       metodo: [

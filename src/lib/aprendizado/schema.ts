@@ -141,6 +141,8 @@ export const tradeOff = z
   .strictObject({
     id: slug,
     ordem: z.number().int(),
+    /** Escolha que quase todo mundo já ouviu falar: abre a lista. */
+    conhecido: z.boolean().default(false),
     tema: z.enum(["front-end", "arquitetura", "padroes", "dados", "api"]),
     nivel: partes.nivel,
     pergunta: bi,

@@ -9,3 +9,5 @@ Programas pequenos que comprovam o que as páginas de `/sistemas` dizem. Os temp
 - `D="dbname=exp" python postgres_skip_locked.py` e `D="dbname=exp" python postgres_isolamento.py`: PostgreSQL e `pip install "psycopg[binary]"`. **Eles apagam e recriam as tabelas `job` e `account`**: use um banco vazio, só para isso.
 - `python alembic_banco_existente.py`: `pip install alembic`. Usa SQLite em uma pasta temporária.
 - `D="dbname=exp" python postgres_pagina_inicial.py`: PostgreSQL e `psycopg`. **Apaga e recria as tabelas `post`, `follow` e `feed`.**
+- `python cupom_dois_jeitos.py`: nada para instalar. Conferido pelo `npm test`.
+- `D="dbname=exp" R="redis://localhost:6379" python postgres_redis_medidas.py`: PostgreSQL, Redis e `pip install "psycopg[binary]" redis`. **Apaga e recria a tabela `pedido` e as chaves `pedido:*`.**

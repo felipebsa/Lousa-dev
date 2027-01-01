@@ -7,7 +7,12 @@ import { tradeOffs } from "../../lib/aprendizado/trade-offs";
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang].tradeOff;
 const lista = await tradeOffs();
-const temas = [...new Set(lista.map((x) => x.data.tema))];
+// Os conhecidos abrem a página; os outros vêm depois, por tema.
+const resto = lista.filter((x) => !x.data.conhecido);
+const grupos = [
+  { id: "conhecidos", nome: t.conhecidos, itens: lista.filter((x) => x.data.conhecido) },
+  ...[...new Set(resto.map((x) => x.data.tema))].map((tema) => ({ id: `tema-${tema}`, nome: t.temas[tema], itens: resto.filter((x) => x.data.tema === tema) })),
+];
 ---
 <Aprendizado titulo={t.titulo} descricao={t.resumo} lang={lang} enderecos={par(rotas.tradeOffs)}>
   <div class="estudo">
@@ -16,11 +21,11 @@ const temas = [...new Set(lista.map((x) => x.data.tema))];
       <h1 class="titulo-pagina">{t.titulo}</h1>
       <p class="resumo">{t.resumo}</p>
 
-      {temas.map((tema) => (
-        <section class="to-tema" aria-labelledby={`tema-${tema}`}>
-          <h2 id={`tema-${tema}`}>{t.temas[tema]}</h2>
+      {grupos.map((g) => (
+        <section class="to-tema" aria-labelledby={g.id}>
+          <h2 id={g.id}>{g.nome}</h2>
           <ul>
-            {lista.filter((x) => x.data.tema === tema).map((x) => (
+            {g.itens.map((x) => (
               <li>
                 <h3><a href={rotas.tradeOff(lang, x.id)}>{x.data.pergunta[lang]}</a></h3>
                 <p class="to-versus">{x.data.opcoes.map((o) => <span>{o.nome[lang]}</span>)}</p>
@@ -38,7 +43,7 @@ const temas = [...new Set(lista.map((x) => x.data.tema))];
     <nav class="lateral" aria-label={t.titulo}>
       <h2>{t.titulo}</h2>
       <ul>
-        {temas.map((tema) => <li><a href={`#tema-${tema}`}>{t.temas[tema]}</a></li>)}
+        {grupos.map((g) => <li><a href={`#${g.id}`}>{g.nome}</a></li>)}
         <li><a href="#metodo">{t.metodoTitulo}</a></li>
       </ul>
     </nav>

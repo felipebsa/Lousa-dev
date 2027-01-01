@@ -110,6 +110,7 @@ Num `.mdx` de conceito:
 
 Uma escolha real por pasta, em `src/content/aprendizado/trade-offs/<id>/`: `dados.yaml`, `pt.mdx` e `en.mdx`. Copie `astro-ou-react`.
 
+- `ordem` vai do mais conhecido ao mais específico. `conhecido: true` põe a escolha no primeiro grupo da lista: use só para o que quase todo mundo já ouviu falar.
 - `resposta` é a regra de bolso, até 280 caracteres. Ela diz quando, nunca "X é melhor".
 - Cada opção tem `ganha`, `paga` e `escolha` (completa a frase "Escolha quando..."). Opção sem preço está mal descrita.
 - Três situações ou mais. Em cada uma, um veredito para toda opção: `melhor`, `serve` ou `evite`. Pode haver mais de uma `melhor`. `muda` traz a mudança que vira a decisão.

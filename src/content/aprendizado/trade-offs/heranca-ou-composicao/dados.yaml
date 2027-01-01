@@ -1,5 +1,5 @@
 id: heranca-ou-composicao
-ordem: 100
+ordem: 130
 tema: padroes
 nivel: 2
 conceitos: [substituicao-de-liskov, injecao-de-dependencia]

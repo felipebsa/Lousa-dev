@@ -1,5 +1,6 @@
 id: monolito-ou-servicos
-ordem: 30
+ordem: 40
+conhecido: true
 tema: arquitetura
 nivel: 3
 conceitos: [monolito-e-microsservicos, monolito-modular]
