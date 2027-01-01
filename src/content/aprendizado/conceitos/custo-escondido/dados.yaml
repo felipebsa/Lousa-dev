@@ -23,6 +23,7 @@ fontes:
   acessado: *id001
 quiz:
 - pergunta: {pt: 'Qual linha esconde um laço?', en: 'Which line hides a loop?'}
+  so_alternativas: true
   alternativas:
   - correta: true
     texto: {pt: 'if email in vistos:  # vistos é uma lista', en: 'if email in seen:  # seen is a list'}

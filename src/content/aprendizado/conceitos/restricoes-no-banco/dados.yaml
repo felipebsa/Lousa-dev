@@ -58,6 +58,7 @@ quiz:
   - pergunta:
       pt: "Qual regra cabe num check?"
       en: "Which rule fits a check?"
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "O valor do aluguel precisa ser maior que zero", en: "The rent must be greater than zero" }

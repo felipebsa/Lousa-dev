@@ -14,6 +14,7 @@ fontes:
   - {"titulo": "Martin Fowler: Who Needs an Architect?", "url": "https://martinfowler.com/ieeeSoftware/whoNeedsArchitect.pdf", "acessado": "2026-12-24"}
 quiz:
   - pergunta: {"pt": "Qual é mais difícil de reverter depois de um ano no ar?", "en": "Which is harder to reverse after a year live?"}
+    so_alternativas: true
     alternativas:
       - {"correta": true, "texto": {"pt": "O formato dos dados já gravados", "en": "The shape of stored data"}, "explica": {"pt": "Exige migrar o que existe sem perder nada.", "en": "You must migrate what exists without losing anything."}}
       - {"texto": {"pt": "A biblioteca de ícones usada nas telas", "en": "The icon library used across the screens"}, "explica": {"pt": "É troca localizada.", "en": "It is a local swap."}}

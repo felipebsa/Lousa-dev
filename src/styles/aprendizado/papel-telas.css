@@ -87,6 +87,31 @@
     .revisao-assunto { margin-bottom: 1rem; color: var(--ink-muted); font-size: 15px; }
     .revisao .quiz fieldset { padding: 0; border: 0; }
     .revisao .quiz legend { font-size: clamp(24px, 2.4vw, 31px); font-weight: 500; line-height: 1.12; letter-spacing: -.03em; }
+    /* A resposta escrita: linhas de caderno, na mesma altura da letra. */
+    .revisao .escrita h2 { font-size: clamp(24px, 2.4vw, 31px); font-weight: 500; line-height: 1.12; letter-spacing: -.03em; }
+    .revisao .revisao-pergunta:focus, .comparar h3:focus { outline: none; }
+    .revisao .escrita-rotulo { display: block; margin-top: 1.5rem; padding: 0; border: 0; border-radius: 0; background: none; cursor: auto; }
+    .escrita-rotulo > span { display: block; margin-bottom: .35rem; color: var(--ink-muted); font-size: 15px; }
+    .escrita textarea { display: block; width: 100%; min-height: 136px; padding: 0 2px; border: 0; border-radius: 2px; background: repeating-linear-gradient(transparent 0 32px, rgb(84 52 26 / .32) 32px 33px, transparent 33px 34px) local; color: var(--ink); font: 400 18px/34px "Familjen Grotesk Variable", system-ui, sans-serif; resize: none; field-sizing: content; }
+    .escrita textarea::placeholder { color: var(--ink-muted); opacity: 1; }
+    .escrita textarea:focus-visible { outline: 2px solid var(--focus, #b8652a); outline-offset: 6px; }
+    .escrita-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin-top: 1.25rem; }
+    .revisao .escrita .botao { min-height: 50px; margin-top: 0; padding-inline: 22px; }
+    .escrita-quieto { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    .escrita .revisao-nota:not(:empty) { margin-top: .75rem; }
+    .comparar > * + * { margin-top: 1.25rem; }
+    .comparar > :first-child { margin-top: 1.5rem; }
+    .comparar h3 { margin: 0 0 .35rem; }
+    .comparar div > p, .comparar details > p { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
+    .comparar div > p + p { margin-top: .5rem; }
+    .comparar > p > a { display: inline-block; padding: 10px 0; text-decoration: underline; text-underline-offset: 4px; }
+    .revisao .comparar > p:has(> a) { margin-top: .5rem; }
+    .revisao .comparar > .revisao-nota { margin-top: .25rem; }
+    .revisao .comparar > .botao { margin-top: 1rem; }
+    .comparar-sua p { white-space: pre-wrap; }
+    .comparar-sua { padding-left: 1rem; border-left: 2px solid rgb(84 52 26 / .35); }
+    .comparar-sua summary { min-height: 44px; align-content: center; cursor: pointer; }
+    .comparar .comparar-direta { font-size: 1.25rem; font-weight: 500; line-height: 1.3; letter-spacing: -.015em; }
     .revisao-fim { margin: 0; }
     .revisao-fim h2 { font-size: clamp(27px, 2.9vw, 37px); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; }
     .revisao-fim > a.botao { color: var(--on-primary); }
@@ -148,6 +173,7 @@
       .cartao > img:first-child { rotate: 1.6deg; translate: 3px 5px; }
       .cartao > img:nth-child(2) { rotate: -1.4deg; translate: -3px 5px; }
       .revisao-fim > .botao { width: 100%; }
+      .revisao .escrita .botao { width: 100%; }
     }
   }
   html:not(.js)[data-visual="papel"] .cons-troca { display: none; }

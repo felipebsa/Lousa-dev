@@ -23,6 +23,7 @@ quiz:
       - texto: { pt: "O modelo trava", en: "The model freezes" }
         explica: { pt: "Ele só pode responder.", en: "It can only reply." }
   - pergunta: { pt: "Qual combinação é mais perigosa?", en: "Which combination is the most dangerous?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Ler conteúdo externo, acessar dado sensível e enviar para fora", en: "Reading external content, accessing sensitive data and sending it out" }

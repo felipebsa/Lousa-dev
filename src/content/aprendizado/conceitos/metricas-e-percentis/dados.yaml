@@ -19,6 +19,7 @@ quiz:
       - {"texto": {"pt": "Todos os pedidos levam perto de 140 ms", "en": "Every request takes about 140 ms"}, "explica": {"pt": "O p99 desmente.", "en": "p99 disproves it."}}
       - {"texto": {"pt": "A medição está errada", "en": "The measurement is wrong"}, "explica": {"pt": "Podem ser os dois verdadeiros.", "en": "Both can be true."}}
   - pergunta: {"pt": "Qual destes é o melhor motivo para um alarme acordar alguém?", "en": "Which is the best reason for an alert to wake someone?"}
+    so_alternativas: true
     alternativas:
       - {"correta": true, "texto": {"pt": "Usuários recebendo erro", "en": "Users getting errors"}, "explica": {"pt": "Há dano agora e algo a fazer.", "en": "There is harm now and something to do."}}
       - {"texto": {"pt": "O processador passou de 70% durante um minuto inteiro", "en": "The processor stayed above 70% for a whole minute"}, "explica": {"pt": "Pode não afetar ninguém.", "en": "It may affect nobody."}}

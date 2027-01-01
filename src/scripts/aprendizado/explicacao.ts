@@ -21,7 +21,7 @@ const aqui = location.pathname.replace(/(\.html|\/)$/, "");
 const tituloDaPagina = () => (document.querySelector("h1")?.textContent ?? document.title).trim();
 
 /** Onde selecionar não abre nada: o que a pessoa escreve, menus e a própria folha. */
-const FORA = "textarea, input, select, [contenteditable=true], nav, .explica, .explica-volta";
+const FORA = "textarea, input, select, [contenteditable=true], .comparar-sua, nav, .explica, .explica-volta";
 const BLOCO = "p, li, dd, dt, td, th, label, legend, figcaption, blockquote, summary, h1, h2, h3, h4, .dec-frase";
 /** Maior que isto, a pessoa está copiando a página, não tirando uma dúvida. */
 const MAXIMO = 600;
@@ -175,7 +175,7 @@ function provaDe(no: Node): Prova | undefined {
   const dentro = no instanceof Element ? no : no.parentElement!;
   const conceitos = dentro.closest<HTMLElement>("[data-explica-conceitos]")?.dataset.explicaConceitos?.split(" ") ?? [];
   const revisao = dentro.closest(".revisao .quiz");
-  if (revisao) return { conceitos, esconde: true, tentou: () => !!revisao.querySelector(".retorno[data-certo]") };
+  if (revisao) return { conceitos, esconde: true, tentou: () => !!revisao.querySelector(".retorno[data-certo], .comparar") };
   const pergunta = dentro.closest<HTMLElement>(".quiz fieldset");
   if (pergunta) return { conceitos: [pergunta.closest<HTMLElement>("[data-quiz]")!.dataset.quiz!], esconde: false, tentou: () => respondidas.has(pergunta) };
   const exercicio = dentro.closest<HTMLElement>(".exercicio");

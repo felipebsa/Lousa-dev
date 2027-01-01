@@ -20,6 +20,7 @@ fontes:
   acessado: *id001
 quiz:
 - pergunta: {pt: 'Qual frase é uma troca bem descrita?', en: 'Which sentence describes a trade-off well?'}
+  so_alternativas: true
   alternativas:
   - correta: true
     texto: {pt: 'A fila sobrevive à queda, e cobra um processo a mais para vigiar', en: The queue survives a crash and costs one more process to watch}

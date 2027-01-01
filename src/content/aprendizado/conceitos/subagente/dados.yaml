@@ -32,6 +32,7 @@ quiz:
       - texto: { pt: "Ele sempre roda num modelo mais fraco e mais lento que o principal", en: "It always runs on a weaker and slower model than the main one does" }
         explica: { pt: "O modelo é configurável.", en: "The model is configurable." }
   - pergunta: { pt: "Qual definição limita de verdade um revisor a não editar?", en: "Which definition really stops a reviewer from editing?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "tools: Read, Grep, Glob", en: "tools: Read, Grep, Glob" }

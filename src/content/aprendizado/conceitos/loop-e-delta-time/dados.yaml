@@ -38,6 +38,7 @@ quiz:
       - texto: { pt: "A câmera perdeu a matriz de projeção", en: "The camera lost its projection matrix" }
         explica: { pt: "A matriz não muda por trocar de aba.", en: "Switching tabs does not change the matrix." }
   - pergunta: { pt: "Dentro do loop, qual ordem está certa?", en: "Inside the loop, which order is right?" }
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Atualizar o estado e depois renderizar", en: "Update state, then render" }

@@ -40,6 +40,33 @@ function mostrarDepois(fila: PerguntaRevisao[], atual = "") {
   depois.hidden = bloco.hidden && !progresso.guardados().length;
 }
 
+/** O que está sendo escrito agora: no celular, trocar de aplicativo pode recarregar a página. */
+const RASCUNHO = "lousa:revisar:rascunho";
+const rascunho = {
+  ler(chave: string) {
+    try {
+      const r = JSON.parse(sessionStorage.getItem(RASCUNHO) ?? "null") as { chave?: unknown; texto?: unknown } | null;
+      return r?.chave === chave && typeof r.texto === "string" ? r.texto : "";
+    } catch {
+      return "";
+    }
+  },
+  guardar(chave: string, texto: string) {
+    try {
+      sessionStorage.setItem(RASCUNHO, JSON.stringify({ chave, texto }));
+    } catch {
+      // navegador sem armazenamento: o texto vale enquanto a página está aberta
+    }
+  },
+  limpar() {
+    try {
+      sessionStorage.removeItem(RASCUNHO);
+    } catch {
+      // nada guardado
+    }
+  },
+};
+
 /** Conceitos que a pessoa marcou como estudados ou cujo quiz respondeu. */
 const vistos = () => new Set(Object.entries(progresso.todos()).filter(([, r]) => r.estudado || r.acertos || r.erros).map(([id]) => id));
 
@@ -61,8 +88,109 @@ function rodada(todas: PerguntaRevisao[]) {
     const primeira = !repetidas.has(p.chave);
     estado.textContent = preencher(textos.pergunta!, { i: i + 1, n: fila.length });
 
+    const assunto = el("p", "revisao-assunto", p.titulo);
+    assunto.hidden = p.titulo === p.pergunta;
+    const cartao = el("div", "quiz", assunto);
+    cartao.dataset.explicaConceitos = p.conceito;
+    if (p.soAlternativas || !primeira) cartao.append(alternativas(p, primeira));
+    else cartao.append(escrita(p, cartao));
+    palco.replaceChildren(cartao);
+    mostrarDepois(fila.slice(i + 1), p.titulo);
+    if (i > 0) cartao.querySelector<HTMLElement>(".revisao-pergunta")!.focus();
+  }
+
+  function seguir() {
+    i++;
+    if (i < fila.length) mostrar();
+    else fim(todas, acertos, total, erradas);
+  }
+
+  /** O que a pessoa respondeu de primeira. Sem saber explicar, a pergunta fica para outro dia. */
+  function anotar(p: PerguntaRevisao, certo: boolean, outroDia = false) {
+    progresso.responder(p.conceito, certo);
+    if (outroDia) progresso.adiar(p.chave);
+    else progresso.revisar(p.chave, certo);
+    if (certo) acertos++;
+    else erradas.set(p.conceito, p);
+  }
+
+  /** A pessoa explica, compara com a explicação e diz se já sabe. */
+  function escrita(p: PerguntaRevisao, cartao: HTMLElement) {
+    const titulo = el("h2", "revisao-pergunta", p.pergunta);
+    titulo.tabIndex = -1;
+    const caixa = el("textarea");
+    caixa.rows = 4;
+    caixa.placeholder = textos.dica!;
+    caixa.value = rascunho.ler(p.chave);
+    caixa.addEventListener("input", () => rascunho.guardar(p.chave, caixa.value));
+    const rotulo = el("label", "escrita-rotulo", el("span", "", textos.escreva!), caixa);
+    const aviso = el("p", "revisao-nota");
+    aviso.setAttribute("role", "status");
+
+    const comparar = () => {
+      if (!caixa.value.trim()) {
+        aviso.textContent = textos.vazia!;
+        caixa.focus();
+        return;
+      }
+      mostrarExplicacao(caixa.value.trim());
+    };
+    const acoes = el("div", "escrita-acoes", botao(textos.comparar!, comparar, "botao botao-forte"), botao(textos.naoLembro!, () => mostrarExplicacao(""), "escrita-quieto"));
+    if (p.alternativas.length)
+      acoes.append(
+        botao(
+          textos.verAlternativas!,
+          () => {
+            rascunho.limpar();
+            cartao.querySelector(".escrita")!.replaceWith(alternativas(p, true));
+            cartao.querySelector<HTMLElement>(".revisao-pergunta")!.focus();
+          },
+          "escrita-quieto",
+        ),
+      );
+    const corpo = el("div", "escrita-corpo", rotulo, acoes, aviso);
+
+    function mostrarExplicacao(sua: string) {
+      const guardada = `revisar:${p.chave}`;
+      const antes = progresso.resposta(guardada);
+      rascunho.limpar();
+      const bloco = el("div", "comparar");
+      if (sua) {
+        progresso.salvarResposta(guardada, sua);
+        bloco.append(el("div", "comparar-sua", el("h3", "rotulo", textos.sua!), el("p", "", sua)));
+      }
+      const certa = p.alternativas.find((a) => a.correta);
+      const explicacao = el("div", "comparar-certa", el("h3", "rotulo", textos.explicacao!));
+      if (certa) explicacao.append(el("p", "comparar-direta", certa.texto), el("p", "", certa.explica));
+      explicacao.append(el("p", "", p.resposta));
+      bloco.append(explicacao);
+      if (antes && antes !== sua) bloco.append(el("details", "comparar-sua", el("summary", "", textos.antes!), el("p", "", antes)));
+      const conceito = link(textos.abrirConceito!, p.url);
+      conceito.target = "_blank";
+      bloco.append(el("p", "", conceito));
+
+      const decidir = (certo: boolean) => () => {
+        anotar(p, certo, !certo);
+        seguir();
+      };
+      if (sua) bloco.append(el("div", "escrita-acoes", botao(textos.jaSei!, decidir(true), "botao botao-forte"), botao(textos.outroDia!, decidir(false), "escrita-quieto")));
+      else {
+        anotar(p, false, true);
+        bloco.append(el("p", "revisao-nota", textos.amanha!), botao(i + 1 < fila.length ? textos.proxima! : textos.verResultado!, seguir, "botao botao-forte"));
+      }
+      corpo.replaceWith(bloco);
+      const primeiro = bloco.querySelector<HTMLElement>("h3")!;
+      primeiro.tabIndex = -1;
+      primeiro.focus({ preventScroll: true });
+      if (titulo.getBoundingClientRect().top < 0) titulo.scrollIntoView({ block: "start" });
+    }
+
+    return el("div", "escrita", titulo, corpo);
+  }
+
+  function alternativas(p: PerguntaRevisao, primeira: boolean) {
     const grupo = el("fieldset");
-    const legenda = el("legend", "", p.pergunta);
+    const legenda = el("legend", "revisao-pergunta", p.pergunta);
     legenda.tabIndex = -1;
     const opcoes = el("div");
     p.alternativas.forEach((a, j) => {
@@ -90,11 +218,8 @@ function rodada(todas: PerguntaRevisao[]) {
       retorno.replaceChildren(el("b", "", certo ? textos.certo! : textos.errado!), a.explica);
 
       if (primeira) {
-        progresso.responder(p.conceito, certo);
-        progresso.revisar(p.chave, certo);
-        if (certo) acertos++;
-        else {
-          erradas.set(p.conceito, p);
+        anotar(p, certo);
+        if (!certo) {
           repetidas.add(p.chave);
           fila.push(p); // volta no fim da rodada
           explicacao.append(el("p", "revisao-nota", textos.denovo!));
@@ -103,26 +228,13 @@ function rodada(todas: PerguntaRevisao[]) {
       const conceito = link(textos.abrirConceito!, p.url);
       conceito.target = "_blank";
       const resposta = el("div", "resposta", el("b", "", textos.resposta!), el("p", "", p.resposta));
-      const seguir = botao(
-        i + 1 < fila.length ? textos.proxima! : textos.verResultado!,
-        () => {
-          i++;
-          if (i < fila.length) mostrar();
-          else fim(todas, acertos, total, erradas);
-        },
-        "botao botao-forte",
-      );
-      explicacao.append(resposta, el("p", "", conceito), seguir);
-      seguir.focus({ preventScroll: true });
+      const proxima = botao(i + 1 < fila.length ? textos.proxima! : textos.verResultado!, seguir, "botao botao-forte");
+      explicacao.append(resposta, el("p", "", conceito), proxima);
+      proxima.focus({ preventScroll: true });
     });
 
     grupo.append(legenda, opcoes, conferir, retorno, explicacao);
-    const assunto = el("p", "revisao-assunto", p.titulo);
-    const cartao = el("div", "quiz", assunto, grupo);
-    cartao.dataset.explicaConceitos = p.conceito;
-    palco.replaceChildren(cartao);
-    mostrarDepois(fila.slice(i + 1), p.titulo);
-    if (i > 0) legenda.focus();
+    return grupo;
   }
   mostrar();
 }

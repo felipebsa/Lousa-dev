@@ -19,6 +19,7 @@ quiz:
   - pergunta:
       pt: "Qual instrução ajuda mais o modelo a generalizar?"
       en: "Which instruction helps the model generalise most?"
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "Responda curto, porque o cliente lê no celular", en: "Answer briefly, because the customer reads on a phone" }

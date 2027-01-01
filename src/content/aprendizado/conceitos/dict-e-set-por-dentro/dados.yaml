@@ -39,6 +39,7 @@ quiz:
   - texto: {pt: O programa lança um erro, en: The program raises an error}
     explica: {pt: Não há erro. É um caso previsto., en: No error. It is an expected case.}
 - pergunta: {pt: 'Qual destas perguntas o dict NÃO responde rápido?', en: 'Which of these can a dict NOT answer quickly?'}
+  so_alternativas: true
   alternativas:
   - correta: true
     texto: {pt: 'Qual é a menor chave acima de 50?', en: 'What is the smallest key above 50?'}

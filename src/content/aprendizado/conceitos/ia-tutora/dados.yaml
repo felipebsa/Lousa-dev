@@ -16,6 +16,7 @@ quiz:
   - pergunta:
       pt: "Qual informação mais muda o tamanho do passo que a tutora deve dar?"
       en: "Which piece of information most changes how big a step the tutor should take?"
+    so_alternativas: true
     alternativas:
       - correta: true
         texto: { pt: "O que você já sabe fazer", en: "What you can already do" }
