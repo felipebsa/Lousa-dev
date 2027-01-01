@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { achar, dicionario, direto, noContexto, normal, proximos } from "../src/scripts/aprendizado/termos.ts";
+import { achar, dicionario, direto, exato, noContexto, nomesRepetidos, normal, proximos, semCurtos } from "../src/scripts/aprendizado/termos.ts";
 
 const v = (id: string, nomes: string[], pergunta = "", resposta = "") => ({ id, nomes: [id.replaceAll("-", " "), ...nomes], pergunta, resposta });
 const verbetes = [
@@ -76,4 +76,25 @@ test("token é o do login em página de login e o da IA em página de IA", () =>
   assert.equal(dono("O custo de uma LLM por pedido"), "token");
   assert.equal(dono("O que o modelo lê: a tokenização"), "token");
   assert.equal(dono("Guardar um segredo no servidor"), undefined);
+});
+
+test("nome de dois sentidos segue o assunto da página", () => {
+  const itens = [v("transacao", ["commit"]), v("git-commit-ramo-e-head", ["HEAD"]), v("grade-em-colunas", ["colunas"]), v("coluna", ["coluna"])];
+  const dono = (termo: string, pagina: string) => achar(termo, dicionario(noContexto(itens, pagina)))[0]?.id;
+  assert.equal(dono("commit", "Rode git commit no ramo"), "git-commit-ramo-e-head");
+  assert.equal(dono("commit", "A transação termina no commit"), "transacao");
+  assert.equal(dono("colunas", "CSS grid com três colunas"), "grade-em-colunas");
+  assert.equal(dono("colunas", "Duas colunas da tabela em SQL"), "coluna");
+});
+
+test("letra sozinha só é linguagem quando é o trecho inteiro", () => {
+  const itens = [v("linguagem:c", ["C"]), v("linguagem:cpp", ["C++"]), v("linguagem:go", ["Go"])];
+  assert.equal(exato("C++", itens)?.id, "linguagem:cpp");
+  assert.equal(exato("C", itens)?.id, "linguagem:c");
+  assert.equal(exato("c", itens), undefined);
+  assert.deepEqual(semCurtos(itens).map((i) => i.nomes.length), [1, 1, 2]);
+});
+
+test("palavra que já é nome de conceito é acusada", () => {
+  assert.deepEqual(nomesRepetidos([v("transacao", ["junção"])], [{ id: "x", nomes: ["Junções", "novo"] }, { id: "y", nomes: ["novo"] }]), ["Junções", "novo"]);
 });
