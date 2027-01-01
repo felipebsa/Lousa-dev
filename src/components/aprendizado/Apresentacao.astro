@@ -1,5 +1,8 @@
 ---
 /** Por que o site existe e como se usa. Cada batida é uma camada de papel, e a raiz passa por todas. */
+import Quadradinhos from "./Quadradinhos.astro";
+import { uiAulas } from "../../i18n/aprendizado-aulas";
+import { rotas } from "../../lib/aprendizado/rotas";
 import { ui, type Lang } from "../../i18n/aprendizado";
 interface Props { lang: Lang; decisao: string }
 const { lang, decisao } = Astro.props;
@@ -24,7 +27,7 @@ const pecas = { calendario: "dia-01", codigo: "nota", casa: "casa" } as Record<s
     <div class="batida-texto">
       <h2>{t.fim.titulo}</h2>
       <p>{t.fim.texto}</p>
-      <a class="botao" href={decisao}>{t.abrir}</a>
+      <div class="ini-acoes"><a class="botao botao-tudo" href={rotas.aulas(lang)}><Quadradinhos />{uiAulas[lang].verTudo}</a><a class="botao" href={decisao}>{t.abrir}</a></div>
     </div>
   </section>
 </div>
