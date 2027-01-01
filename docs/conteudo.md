@@ -45,6 +45,10 @@ Tudo sai do que já existe. O nível rápido usa `resposta`; Aprofundar usa a ab
 
 Um termo que precisa ser explicado no contexto de uma página ganha uma nota (`src/lib/aprendizado/nota.ts`), passada em `<Aprendizado notas={[...]}>`. A nota vence o conceito. O exemplo é "trava", em `src/i18n/cena-contratos.ts`.
 
+Palavra que não merece aula ("banco", "navegador", "parâmetro") ganha um texto curto em `src/content/aprendizado/palavras.yaml`: `nomes` e `texto` em cada idioma, até 320 caracteres, e o `conceito` mais perto, que vira o link embaixo. O plural sai sozinho, menos os irregulares ("variável", "variáveis"). Ela só abre quando a pessoa seleciona e nunca é marcada no texto. As fichas de `tecnologias.yaml` e `linguagens/` também abrem ao lado. O build para se um nome já for de um conceito.
+
+Nome com dois sentidos ("commit" do Git e do banco, "coluna" da tabela e da tela) é resolvido pelo texto da página, em `SENTIDOS`, no `termos.ts`.
+
 O que a pessoa seleciona e o site não sabe explicar fica em Revisar, em "Trechos sem explicação". Essa lista mostra que nota ou apelido escrever primeiro. Palavra comum que é termo em um conceito só (como `with`) entra em `COMUNS`, em `termos.ts`, para não ser marcada nos textos.
 
 ## Busca

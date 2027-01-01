@@ -3,12 +3,12 @@
  * O texto da página não sai do lugar e a seleção continua valendo, então copiar funciona como sempre.
  * Quem acha os termos é termos.ts; aqui fica só a tela.
  */
-import type { Explicacoes, Verbete } from "../../lib/aprendizado/dadosExplicacoes";
+import type { Explicacoes, Palavra, Verbete } from "../../lib/aprendizado/dadosExplicacoes";
 import type { Nota } from "../../lib/aprendizado/nota";
 import type { TextosExplicacao } from "../../i18n/explicacao";
 import { partesDoConceito } from "./explicacao-partes";
 import { progresso } from "./progresso";
-import { achar, dicionario, direto, noContexto, proximos, type Dicionario } from "./termos";
+import { achar, comum, dicionario, direto, exato, noContexto, proximos, semCurtos, type Achado, type Dicionario } from "./termos";
 
 const painel = document.querySelector<HTMLElement>("#explica")!;
 const folha = painel.querySelector<HTMLElement>(".explica-folha")!;
@@ -26,8 +26,9 @@ const BLOCO = "p, li, dd, dt, td, th, label, legend, figcaption, blockquote, sum
 /** Maior que isto, a pessoa está copiando a página, não tirando uma dúvida. */
 const MAXIMO = 600;
 
-type Alvo = { nota: Nota } | { verbete: Verbete };
-interface Sabido { dados: Explicacoes; dic: Dicionario }
+type Alvo = { nota: Nota } | { verbete: Verbete } | { palavra: Palavra };
+/** `dic` tem notas e conceitos; `todos` tem também as palavras, que nunca são marcadas no texto. */
+interface Sabido { dados: Explicacoes; dic: Dicionario; todos: Dicionario }
 
 let pedido: Promise<Sabido> | undefined;
 /** Baixa uma vez. Se falhar, a próxima seleção tenta de novo. */
@@ -36,15 +37,20 @@ function saber(): Promise<Sabido> {
     .then((r) => (r.ok ? (r.json() as Promise<Explicacoes>) : Promise.reject(new Error(String(r.status)))))
     .then((dados) => {
       const daPagina = notas.map((n, i) => ({ id: `nota:${i}`, nomes: n.nomes, pergunta: n.titulo, resposta: n.curta }));
-      return { dados, dic: dicionario([...daPagina, ...noContexto(dados.verbetes, pagina.textContent!)]) };
+      const conceitos = new Set(dados.verbetes.map((v) => v.id));
+      const itens = [...daPagina, ...noContexto([...dados.verbetes, ...semCurtos(dados.palavras)], pagina.textContent!)];
+      return { dados, dic: dicionario(itens.filter((i) => i.id.startsWith("nota:") || conceitos.has(i.id))), todos: dicionario(itens) };
     })
     .catch((erro: unknown) => {
       pedido = undefined;
       throw erro;
     }));
 }
-const alvoDe = (id: string, s: Sabido): Alvo =>
-  id.startsWith("nota:") ? { nota: notas[Number(id.slice(5))]! } : { verbete: s.dados.verbetes.find((v) => v.id === id)! };
+function alvoDe(id: string, s: Sabido): Alvo {
+  if (id.startsWith("nota:")) return { nota: notas[Number(id.slice(5))]! };
+  const verbete = s.dados.verbetes.find((v) => v.id === id);
+  return verbete ? { verbete } : { palavra: s.dados.palavras.find((p) => p.id === id)! };
+}
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, classe = "", ...filhos: (Node | string)[]) {
   const e = document.createElement(tag);
@@ -194,14 +200,14 @@ function provaDe(no: Node): Prova | undefined {
 
 // ---------- os três níveis ----------
 
-function microaulas(chaves: string[], dados: Explicacoes) {
+function microaulas(chaves: string[], dados: Explicacoes, rotulo = t.microaulas) {
   const itens = chaves.flatMap((chave) => {
     const aula = dados.aulas[chave];
     if (!aula || aula[0] === aqui) return [];
     const [url, titulo] = aula;
     const link = el("a", "", titulo);
     link.href = url;
-    link.addEventListener("click", () => sessionStorage.setItem(VOLTA, JSON.stringify({ destino: url, url: aqui || "/", titulo: tituloDaPagina(), y: Math.round(scrollY) } satisfies Volta)));
+    link.addEventListener("click", () => sessionStorage.setItem(VOLTA, JSON.stringify({ destino: url.split("#")[0]!, url: aqui || "/", titulo: tituloDaPagina(), y: Math.round(scrollY) } satisfies Volta)));
     const salvar = botao("", "explica-salvar", (b) => pintar(b, progresso.alternarGuardado(chave)));
     const pintar = (b: HTMLButtonElement, salva: boolean) => {
       b.textContent = salva ? t.salva : t.salvar;
@@ -211,13 +217,24 @@ function microaulas(chaves: string[], dados: Explicacoes) {
     pintar(salvar, progresso.guardados().includes(chave));
     return [el("li", "", link, salvar)];
   });
-  return itens.length ? [el("h3", "", t.microaulas), el("ul", "", ...itens)] : [];
+  return itens.length ? [el("h3", "", rotulo), el("ul", "", ...itens)] : [];
 }
 
 const maiuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const paragrafos = (textos: string[]) => textos.map((x) => el("p", "", x));
 
+/** Palavra sem aula própria: o texto inteiro cabe no primeiro nível, com a aula mais próxima embaixo. */
+function definir(onde: Range | HTMLElement, p: Palavra, termo: string, s: Sabido) {
+  const titulo = maiuscula(termo);
+  const prova = provaDe(onde instanceof Range ? onde.commonAncestorContainer : onde);
+  const segura = prova !== undefined && p.conceito !== undefined && prova.conceitos.includes(p.conceito) && !prova.tentou();
+  if (segura && prova.esconde) return abrir(onde, titulo, el("p", "", t.entrega));
+  const partes = (p.partes ?? []).flatMap(([nome, texto]) => [el("h3", "", nome), el("p", "", texto)]);
+  abrir(onde, titulo, el("p", "", p.texto), ...partes, ...(segura ? [el("p", "explica-nota", t.segura)] : microaulas(p.aulas, s.dados, t.sobre)));
+}
+
 function explicar(onde: Range | HTMLElement, alvo: Alvo, termo: string, s: Sabido) {
+  if ("palavra" in alvo) return definir(onde, alvo.palavra, termo, s);
   const nota = "nota" in alvo ? alvo.nota : undefined;
   const verbete = "verbete" in alvo ? alvo.verbete : undefined;
   const conceito = nota?.conceito ?? verbete!.id;
@@ -285,6 +302,15 @@ function daPagina(s: Sabido) {
   return new Set([...ids, ...notas.map((n) => n.conceito)]);
 }
 
+/** Conceitos antes de palavras. Nome próprio precisa estar escrito como um: "go" em inglês não é a linguagem. */
+function emOrdem(achados: Achado[], trecho: string, s: Sabido) {
+  const palavra = (a: Achado) => s.dados.palavras.find((p) => p.id === a.id);
+  return achados
+    .filter((a) => !palavra(a) || a.texto === trecho || !comum(a.texto))
+    .filter((a) => !palavra(a)?.proprio || /^[^\p{Ll}]/u.test(a.texto))
+    .sort((a, b) => Number(!!palavra(a)) - Number(!!palavra(b)));
+}
+
 function contextoDe(alcance: Range) {
   const no = alcance.startContainer;
   const texto = (no instanceof Element ? no : no.parentElement!).closest(`${BLOCO}, pre`)?.textContent?.trim().replace(/\s+/g, " ") ?? "";
@@ -299,7 +325,7 @@ async function lerSelecao() {
   const dentro = no instanceof Element ? no : no.parentElement!;
   if (!pagina.contains(dentro) || dentro.closest(FORA)) return;
   const texto = selecao.toString().trim().replace(/\s+/g, " ");
-  if (texto === lido || texto.length < 2 || texto.length > MAXIMO || !/[\p{L}\p{N}]/u.test(texto)) return;
+  if (texto === lido || (texto.length < 2 && !/^[CR]$/.test(texto)) || texto.length > MAXIMO || !/[\p{L}\p{N}]/u.test(texto)) return;
   lido = texto;
   let s: Sabido;
   try {
@@ -312,8 +338,11 @@ async function lerSelecao() {
   // Ajustando as pontas da seleção, os pedaços do meio do caminho não são dúvidas.
   if (semNota && (texto.includes(semNota) || semNota.includes(texto))) semNota = "";
 
-  const achados = achar(texto, s.dic);
-  const certo = direto(texto, achados);
+  const letra = exato(texto + (/^(\+\+|#)/.exec(alcance.endContainer.textContent!.slice(alcance.endOffset))?.[0] ?? ""), s.dados.palavras);
+  if (letra) return explicar(alcance, { palavra: letra }, letra.nomes[0]!, s);
+  const achados = emOrdem(achar(texto, s.todos), texto, s);
+  const conceitos = achados.filter((a) => !("palavra" in alvoDe(a.id, s)));
+  const certo = direto(texto, conceitos.length ? conceitos : achados);
   if (certo) return explicar(alcance, alvoDe(certo.id, s), certo.texto, s);
   const citado = () => el("p", "explica-trecho", `“${texto.length > 140 ? `${texto.slice(0, 140)}…` : texto}”`);
   if (achados.length) {
