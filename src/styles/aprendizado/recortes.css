@@ -96,6 +96,8 @@
     @media (min-width: 900px) { &.volta .aulas-topo { grid-template-columns: minmax(0, 1fr) 25rem; } }
     /* O mapa: cada assunto com o desenho dele, para achar de relance. */
     .mapa-assuntos ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(14rem, 46%), 1fr)); gap: .35rem 1rem; margin: 2rem 0 1.4rem; padding: 0; list-style: none; }
+    .mapa-assuntos li, .mapa-assuntos span { min-width: 0; }
+    .mapa-assuntos span { overflow-wrap: anywhere; }
     .mapa-assuntos a { display: flex; align-items: center; gap: .7rem; min-height: 3.6rem; color: var(--ink); font: 500 1.06rem/1.15 var(--titulo); letter-spacing: -.015em; text-decoration: none; }
     .mapa-assuntos img { flex: none; width: 3.25rem; height: 3.25rem; filter: drop-shadow(1px 2px 1.5px rgb(41 30 10 / .4)); transition: translate .2s steps(3, end), rotate .2s steps(3, end); }
     .mapa-assuntos a:hover img { translate: 0 -4px; rotate: -4deg; }
@@ -117,7 +119,7 @@
     .aulas-conta a:hover { color: var(--ink); }
     .aulas:not([data-tipo="tudo"]) .aulas-conta { display: none; }
     .aulas [data-sobra] { display: none; }
-    .aulas-abrir { margin-top: 1.2rem; background: #fbf5e4; border-color: #fbf5e4; color: #292817; box-shadow: 1px 3px 5px rgb(41 30 10 / .35); }
+    .aulas-abrir { max-width: 100%; margin-top: 1.2rem; white-space: normal; background: #fbf5e4; border-color: #fbf5e4; color: #292817; box-shadow: 1px 3px 5px rgb(41 30 10 / .35); }
     .aulas-abrir[hidden] { display: none; }
     .aulas-abrir:hover { background: #fffaf0; }
     /* Até o script recolher as faixas, só as que estão perto da tela são desenhadas. Depois não, porque a altura precisa ser a certa para o mapa. A folga é para a sombra não ser cortada. */
