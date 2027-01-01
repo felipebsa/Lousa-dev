@@ -41,22 +41,22 @@ export interface Item {
 /**
  * Ordem da revisão: primeiro o que errou, depois o que venceu (o mais atrasado antes),
  * depois o que nunca respondeu. O que foi acertado e ainda não venceu fica de fora.
- * Perguntas novas entram só dos conceitos que a pessoa já viu; se ela não viu nenhum, entram todas.
+ * Perguntas novas entram só dos conceitos que a pessoa já viu ou guardou, os guardados antes; sem nenhum, entram todas.
  */
-export function montarFila<T extends Item>(itens: T[], agenda: Agenda, vistos: ReadonlySet<string>, agora: number, tamanho = 10): T[] {
+export function montarFila<T extends Item>(itens: T[], agenda: Agenda, vistos: ReadonlySet<string>, agora: number, tamanho = 10, guardados: ReadonlySet<string> = new Set()): T[] {
   const errados: T[] = [];
   const vencidos: T[] = [];
   const novos: T[] = [];
   for (const item of itens) {
     const c = agenda[item.chave];
     if (!c) {
-      if (vistos.size === 0 || vistos.has(item.conceito)) novos.push(item);
+      if (vistos.size + guardados.size === 0 || vistos.has(item.conceito) || guardados.has(item.conceito)) novos.push(item);
     } else if (c.caixa === 0) errados.push(item);
     else if (c.vence <= agora) vencidos.push(item);
   }
   errados.sort((a, b) => agenda[a.chave]!.quando - agenda[b.chave]!.quando);
   vencidos.sort((a, b) => agenda[a.chave]!.vence - agenda[b.chave]!.vence);
-  novos.sort((a, b) => a.nivel - b.nivel);
+  novos.sort((a, b) => Number(guardados.has(b.conceito)) - Number(guardados.has(a.conceito)) || a.nivel - b.nivel);
   return [...errados, ...vencidos, ...novos].slice(0, tamanho);
 }
 

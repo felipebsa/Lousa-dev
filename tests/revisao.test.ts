@@ -42,3 +42,8 @@ test("quem revisa todo dia encontra a pergunta mesmo chegando mais cedo, e a mad
   assert.equal(vencimento(hora(2, 1), 1), hora(2, 4));
   assert.equal(vencimento(hora(2, 5), 1), hora(3, 4));
 });
+
+test("o que foi guardado para depois entra antes das outras perguntas novas", () => {
+  assert.deepEqual(chaves(montarFila(itens, {}, new Set(["c"]), 0, 10, new Set(["b"]))), ["b:1", "b:2", "c:1"]);
+  assert.deepEqual(chaves(montarFila(itens, {}, new Set(), 0, 10, new Set(["b"]))), ["b:1", "b:2"]);
+});

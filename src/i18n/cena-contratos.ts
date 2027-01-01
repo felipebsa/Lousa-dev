@@ -1,11 +1,12 @@
 /** Textos da cena "contratos simultâneos": quatro passos curtos antes das perguntas, e a explicação de "trava". */
 import type { Lang } from "./aprendizado";
+import type { Nota } from "../lib/aprendizado/nota";
 
 export interface Frase { antes: string; termo?: string; depois?: string; apoio: string }
 interface Textos {
   imovel: string; passos: [string, string, string, string]; navegacao: string; frases: [Frase, Frase, Frase, Frase];
   avancar: string; palpite: string; um: string; dois: string; comTrava: string; deNovo: string; perguntas: string;
-  explica: { rotulo: string; fechar: string; titulo: string; curta: string; aprofundar: string; menos: string; partes: [string, string][]; microaulas: string };
+  explica: Nota;
 }
 
 export const cenaContratos: Record<Lang, Textos> = {
@@ -21,9 +22,8 @@ export const cenaContratos: Record<Lang, Textos> = {
     ],
     avancar: "Avançar", palpite: "Seu palpite", um: "Um contrato", dois: "Dois contratos", comTrava: "Ver com trava", deNovo: "Ver de novo", perguntas: "Ir para as perguntas",
     explica: {
-      rotulo: "Explicação", fechar: "Fechar a explicação", titulo: "Trava",
+      titulo: "Trava", nomes: ["trava"], conceito: "lock", aulas: ["trade-off:onde-garantir-uma-regra", "conceito:lock"],
       curta: "Um pedido de cada vez. O segundo espera o primeiro terminar.",
-      aprofundar: "Aprofundar", menos: "Ver menos", microaulas: "Microaulas",
       partes: [
         ["Sem trava", "Os dois pedidos olham ao mesmo tempo, veem o imóvel livre e gravam. Aconteceu quando rodamos o código do Nidaris sem as travas."],
         ["Com trava", "O primeiro pedido segura o imóvel. O segundo só olha depois, e vê que já foi alugado."],
@@ -43,9 +43,8 @@ export const cenaContratos: Record<Lang, Textos> = {
     ],
     avancar: "Next", palpite: "Your guess", um: "One contract", dois: "Two contracts", comTrava: "See it with a lock", deNovo: "Watch again", perguntas: "Go to the questions",
     explica: {
-      rotulo: "Explanation", fechar: "Close the explanation", titulo: "Lock",
+      titulo: "Lock", nomes: ["lock"], conceito: "lock", aulas: ["trade-off:onde-garantir-uma-regra", "conceito:lock"],
       curta: "One request at a time. The second waits for the first to finish.",
-      aprofundar: "Go deeper", menos: "Show less", microaulas: "Short lessons",
       partes: [
         ["No lock", "Both requests look at the same time, see the property as free and write. It happened when we ran the Nidaris code without its locks."],
         ["With a lock", "The first request holds the property. The second only looks afterwards, and sees it is already rented."],

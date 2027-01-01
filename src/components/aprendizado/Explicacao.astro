@@ -1,0 +1,23 @@
+---
+/**
+ * A explicação ao lado: a pessoa seleciona o que não entendeu, ou toca num termo marcado, e a folha abre sem tirar o texto do lugar.
+ * O layout põe uma em toda página. O que ela sabe vem de /explicacoes.json e das `notas` escritas para a página.
+ */
+import type { Lang } from "../../i18n/aprendizado";
+import { explicacao } from "../../i18n/explicacao";
+import type { Nota } from "../../lib/aprendizado/nota";
+import { raiz } from "../../lib/aprendizado/rotas";
+
+interface Props { lang: Lang; notas?: Nota[] }
+const { lang, notas = [] } = Astro.props;
+const t = explicacao[lang];
+---
+<aside class="explica" id="explica" aria-label={t.rotulo} data-nivel="" data-pagefind-ignore data-dados={`${raiz(lang)}/explicacoes.json`} data-textos={JSON.stringify(t)} data-notas={JSON.stringify(notas)}>
+  <div class="explica-folha" aria-hidden="true"><img src="/papel/folha.webp" alt="" width="760" height="820" loading="lazy" /><img src="/papel/folha.webp" alt="" width="760" height="820" loading="lazy" /></div>
+  <button type="button" class="explica-fechar" aria-label={t.fechar}></button>
+  <div class="explica-texto" tabindex="-1"></div>
+</aside>
+<p class="so-leitor" role="status" data-explica-aviso></p>
+<script>
+  import "../../scripts/aprendizado/explicacao";
+</script>

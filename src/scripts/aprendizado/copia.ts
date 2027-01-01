@@ -3,7 +3,7 @@
  * Trazer de volta junta, nunca apaga: o que só existe aqui continua aqui.
  */
 import { juntar, mudancas, type Estudo } from "./juntar.ts";
-import { CHAVE, CHAVE_AGENDA, CHAVE_LISTA, CHAVE_RESPOSTAS, CHAVE_SIMULADOS, CHAVE_VISITA, type Tentativa, type Visita } from "./progresso.ts";
+import { CHAVE, CHAVE_AGENDA, CHAVE_GUARDADOS, CHAVE_LISTA, CHAVE_RESPOSTAS, CHAVE_SIMULADOS, CHAVE_TRECHOS, CHAVE_VISITA, type Tentativa, type Trecho, type Visita } from "./progresso.ts";
 
 export const FORMATO = "radicis-progresso";
 export const VERSAO = 1;
@@ -15,6 +15,8 @@ export interface Tudo extends Estudo {
   respostas: Record<string, string>;
   simulados: Record<string, Tentativa>;
   visita?: Visita;
+  guardados: string[];
+  trechos: Trecho[];
 }
 
 export type Leitura = { tudo: Tudo } | { erro: "arquivo" | "versao" };
@@ -45,6 +47,12 @@ function tentativa(v: unknown): Tentativa | undefined {
   };
 }
 
+function trechos(v: unknown): Trecho[] {
+  return (Array.isArray(v) ? v : []).map(objeto).flatMap((t) =>
+    textual(t.trecho) && t.trecho.length <= 2000 && textual(t.pagina) && /^\/(?!\/)[a-z0-9/-]*$/i.test(t.pagina) && numero(t.quando) ? [{ trecho: t.trecho, pagina: t.pagina, quando: t.quando }] : [],
+  );
+}
+
 /** Fica só com o que o site entende: serve para o que está guardado aqui e para um arquivo de fora. */
 export function limpar(bruto: unknown): Tudo {
   const o = objeto(bruto);
@@ -52,6 +60,8 @@ export function limpar(bruto: unknown): Tudo {
   return {
     ...mudancas({ conceitos: objeto(o.conceitos) as Estudo["conceitos"], revisao: objeto(o.revisao) as Estudo["revisao"] }, 0),
     lista: ids(o.lista),
+    guardados: ids(o.guardados),
+    trechos: trechos(o.trechos),
     respostas: Object.fromEntries(Object.entries(objeto(o.respostas)).filter((r): r is [string, string] => chaveBoa(r[0]) && textual(r[1]) && r[1].trim() !== "")),
     simulados: Object.fromEntries(
       Object.entries(objeto(o.simulados)).flatMap(([id, v]) => {
@@ -63,7 +73,7 @@ export function limpar(bruto: unknown): Tudo {
   };
 }
 
-const PARTES = [["conceitos", CHAVE], ["revisao", CHAVE_AGENDA], ["lista", CHAVE_LISTA], ["respostas", CHAVE_RESPOSTAS], ["simulados", CHAVE_SIMULADOS], ["visita", CHAVE_VISITA]] as const;
+const PARTES = [["conceitos", CHAVE], ["revisao", CHAVE_AGENDA], ["lista", CHAVE_LISTA], ["respostas", CHAVE_RESPOSTAS], ["simulados", CHAVE_SIMULADOS], ["visita", CHAVE_VISITA], ["guardados", CHAVE_GUARDADOS], ["trechos", CHAVE_TRECHOS]] as const;
 
 export function lerDaqui(armazem: Pick<Storage, "getItem">): Tudo {
   const bruto: Objeto = {};
@@ -103,7 +113,7 @@ export function ler(texto: string): Leitura {
   return { tudo: limpar(bruto) };
 }
 
-export const vazia = (t: Tudo) => !t.visita && !t.lista.length && [t.conceitos, t.revisao, t.respostas, t.simulados].every((x) => !Object.keys(x).length);
+export const vazia = (t: Tudo) => !t.visita && !t.lista.length && !t.guardados.length && !t.trechos.length && [t.conceitos, t.revisao, t.respostas, t.simulados].every((x) => !Object.keys(x).length);
 
 /** Resposta escrita não tem data: a daqui fica, e `diferentes` conta quantas eram outras no arquivo. */
 export function juntarTudo(daqui: Tudo, copia: Tudo): { tudo: Tudo; diferentes: number } {
@@ -115,6 +125,8 @@ export function juntarTudo(daqui: Tudo, copia: Tudo): { tudo: Tudo; diferentes: 
     tudo: {
       ...juntar(daqui, copia),
       lista: [...new Set([...daqui.lista, ...copia.lista])],
+      guardados: [...new Set([...daqui.guardados, ...copia.guardados])],
+      trechos: [...daqui.trechos, ...copia.trechos.filter((c) => !daqui.trechos.some((t) => t.trecho === c.trecho && t.pagina === c.pagina))].sort((a, b) => b.quando - a.quando),
       respostas: { ...copia.respostas, ...daqui.respostas },
       simulados,
       ...(visita ? { visita } : {}),

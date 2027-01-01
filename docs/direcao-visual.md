@@ -14,7 +14,8 @@ O site se chama **Lousa Dev**. O visual é o mesmo em todas as páginas: papel r
 - **Movimento:** só os desenhos se movem (700 a 800ms). Peça parada pode tremer de leve, devagar; texto nunca. O texto aparece pronto, nunca letra por letra. Quem decide é `data-mov` no `<html>`: a escolha da pessoa no rodapé ou, sem ela, o que o sistema pede. Parado, aparece o estado final. `@keyframes` fica sempre fora de seletor: aninhado, o navegador ignora sem avisar (`tests/estilos.test.ts` confere).
 - **Peças:** o mesmo objeto quer dizer sempre a mesma coisa. Chave é pedido, casa é imóvel, cadeado é trava. No máximo cinco tipos por cena.
 - **Tela limpa:** um botão principal por tela, o essencial primeiro e o texto longo atrás de "Ler a explicação inteira".
-- **Explicação ao lado:** o termo marcado abre uma folha à direita, ou por baixo no celular. O texto principal não sai do lugar, e Esc fecha.
+- **Explicação ao lado:** selecionar qualquer trecho, ou tocar num termo marcado, abre uma folha à direita. Ela sobe por baixo no celular e quando o texto não deixa 250px livres. A folha se desdobra ao abrir; o texto dela aparece pronto. O texto principal não sai do lugar, a seleção continua valendo para copiar, e Esc ou um clique fora fecham.
+- **Termo marcado:** pontilhado caramelo no texto, traço cheio na cena. Só a primeira vez na página, um por parágrafo. Link continua com traço cheio.
 
 ## Telas
 
