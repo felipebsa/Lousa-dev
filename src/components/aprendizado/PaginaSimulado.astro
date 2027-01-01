@@ -37,7 +37,7 @@ const textos = { posicao: s.posicao, restam: s.restam, passou: s.passou, levou: 
 
     <ol class="passos">
       {itens.map((item, i) => (
-        <li class="passo" data-texto={item.texto}>
+        <li class="passo" data-texto={item.texto} data-explica-conceitos={item.conceitos.join(" ")}>
           <p class="banco-meta">{s.posicao.replace("{i}", String(i + 1)).replace("{n}", String(itens.length))} · {item.parte}</p>
           <h2 tabindex="-1" set:html={item.html} />
           {item.trecho && (

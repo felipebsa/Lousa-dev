@@ -25,6 +25,8 @@ function estudar(agora = 1000) {
   p.salvarResposta("sql-indice:0", "Olharia o plano \"antes\".\nDepois o índice.");
   p.salvarSimulado("big", { inicio: 5, fim: 9, passo: 2, relogio: true, ia: "sem", respostas: ["a", ""], notas: { clareza: 2 } });
   p.visitar("sql/indices-e-explain");
+  p.alternarGuardado("trade-off:onde-garantir-uma-regra");
+  p.anotarTrecho("viram o imóvel livre", "/perguntas/nidaris-contratos-simultaneos");
   return n;
 }
 const abrir = (texto: string): Tudo => {
@@ -37,7 +39,7 @@ test("a cópia feita em um navegador abre igual em outro", () => {
   const um = estudar();
   const dois = new Navegador();
   gravarAqui(dois, juntarTudo(lerDaqui(dois), abrir(escrever(lerDaqui(um), new Date(0)))).tudo);
-  assert.equal(dois.dados.size, 6);
+  assert.equal(dois.dados.size, 8);
   for (const [chave, valor] of um.dados) assert.deepEqual(JSON.parse(dois.dados.get(chave)!), JSON.parse(valor), chave);
 });
 
@@ -83,6 +85,8 @@ test("de um arquivo mexido, entra só o que o site entende", () => {
   assert.deepEqual(tudo, {
     conceitos: { bom: { estudado: false, acertos: 2, erros: 0, ultimaCerta: null, atualizado: 3 } },
     revisao: { "bom:q": { caixa: 1, vence: 2, quando: 1 } },
+    guardados: [],
+    trechos: [],
     lista: ["x"],
     respostas: { "p:1": "ok" },
     simulados: { s: { inicio: 1, passo: 0, relogio: false, ia: "", respostas: ["a", ""], notas: { m: 1 } } },
@@ -101,4 +105,18 @@ test("sem espaço para gravar, tudo volta ao que era", () => {
 test("sabe quando não há o que copiar", () => {
   assert.ok(vazia(lerDaqui(new Navegador())));
   assert.ok(!vazia(lerDaqui(estudar())));
+});
+
+test("trecho com endereço de fora do site não entra", () => {
+  const t = (pagina: string) => limpar({ trechos: [{ trecho: "x", pagina, quando: 1 }] }).trechos.length;
+  assert.equal(t("/conceito/lock"), 1);
+  for (const ruim of ["javascript:alert(1)", "//outro.site", "https://outro.site", ""]) assert.equal(t(ruim), 0, ruim);
+});
+
+test("juntar guardados e trechos não repete", () => {
+  const daqui = lerDaqui(estudar());
+  const copia = { ...daqui, guardados: ["conceito:lock", ...daqui.guardados], trechos: [...daqui.trechos, { trecho: "outro", pagina: "/", quando: 5000 }] };
+  const { tudo } = juntarTudo(daqui, copia);
+  assert.deepEqual(tudo.guardados, ["trade-off:onde-garantir-uma-regra", "conceito:lock"]);
+  assert.deepEqual(tudo.trechos.map((t) => t.trecho), ["outro", "viram o imóvel livre"]);
 });
