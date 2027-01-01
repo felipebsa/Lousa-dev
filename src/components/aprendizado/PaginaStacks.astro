@@ -4,10 +4,11 @@ import Aprendizado from "../../layouts/Aprendizado.astro";
 import "../../styles/aprendizado/stacks.css";
 import type { Lang } from "../../i18n/aprendizado";
 import { uiStacks } from "../../i18n/aprendizado-stacks";
+import { uiPilha } from "../../i18n/aprendizado-pilha";
 import { rotas, par } from "../../lib/aprendizado/rotas";
 import { rotasCarreira } from "../../lib/aprendizado/rotas-carreira";
 import { GRUPOS } from "../../lib/aprendizado/schema-stack";
-import { stacks } from "../../lib/aprendizado/stacks";
+import { camadasDaPilha, stacks, TONS } from "../../lib/aprendizado/stacks";
 import { linha } from "../../lib/aprendizado/markdown";
 import Placa from "./stacks/Placa.astro";
 import Pecas from "./stacks/Pecas.astro";
@@ -18,13 +19,8 @@ const t = uiStacks[lang];
 const { linguagens, tecnologias, caminhos, carreiras, pagina } = await stacks();
 /** Para o painel acender: em que passo cada peça entra, e quais são trocas. */
 const mapa = Object.fromEntries(caminhos.map((c) => [c.id, c.data.passos.map((p) => [p.itens, p.ou])]));
-/** Cada grupo é uma folha da pilha e, mais abaixo, a faixa da mesma cor. */
-const TONS = { linguagens: "#faf0d2", tela: "#625d33", servidor: "#cfa066", dados: "#5a3c24", ia: "#f7ebc8", apps: "#474525", "no-ar": "#cfa066", qualidade: "#74482a" } as const;
+const pilha = await camadasDaPilha(lang);
 const ESCUROS = new Set<string>(["tela", "dados", "apps", "qualidade"]);
-const pilha = [
-  { id: "linguagens", nome: t.linguagens[0]!, pecas: linguagens.map((l) => l.id) },
-  ...GRUPOS.map((g) => ({ id: g, nome: t.grupos[g][0]!, pecas: tecnologias.filter((x) => x.data.grupo === g).map((x) => x.id) })),
-].map((g) => ({ ...g, tom: TONS[g.id as keyof typeof TONS] }));
 const faixa = (id: keyof typeof TONS) => ({ style: `--tom:${TONS[id]}`, "data-escuro": ESCUROS.has(id) || undefined });
 ---
 <Aprendizado titulo={t.menu} descricao={t.resumo} lang={lang} enderecos={par(rotas.stacks)}>
@@ -33,6 +29,7 @@ const faixa = (id: keyof typeof TONS) => ({ style: `--tom:${TONS[id]}`, "data-es
       <header>
         <h1 class="titulo-pagina">{t.titulo}</h1>
         <p class="resumo">{t.resumo}</p>
+        <a class="botao botao-forte stacks-sua" href={rotas.suaPilha(lang)}>{uiPilha[lang].chamada}</a>
       </header>
 
       <div class="stacks-escolha" role="group" aria-label={t.acender} hidden>

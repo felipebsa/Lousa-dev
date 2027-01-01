@@ -13,6 +13,7 @@
   /* O topo: a pilha de papel ao lado do título. Ela é o mapa da página, e a cor de cada folha é a da faixa. */
   .stacks-topo { display: grid; gap: 0 3rem; }
   .stacks-topo .titulo-pagina { max-width: 12ch; font-size: clamp(2.6rem, 5.2vw, 4.9rem); }
+  .stacks-topo .stacks-sua { margin-top: 1.5rem; }
   .pilha { position: relative; height: 26rem; margin: 1.5rem calc(-1 * var(--m)) 0; }
   .pilha canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; touch-action: pan-y; }
   .pilha[data-viva] canvas { opacity: 1; }
