@@ -1,6 +1,6 @@
 /** As cenas do Início. Cada uma recebe o tempo desde que apareceu, já em 12 poses por segundo, como stop-motion. */
 import { Color, Group, InstancedMesh, MeshLambertMaterial, Object3D, PlaneGeometry, DoubleSide } from "three";
-import { arco, deformar, folha, textura } from "./pecas.ts";
+import { arco, deformar, folha, textura, type Folha } from "./pecas.ts";
 import { brisa, tremor } from "./ritmo.ts";
 
 export interface Cena { grupo: Group; pose: (t: number, passo: number) => void }
@@ -21,24 +21,49 @@ const grau = Math.PI / 180;
 /** Chega de vez quando falta quase nada, para a cena poder descansar. */
 const perto = (v: number, alvo: number) => (Math.abs(v - alvo) < 0.004 ? alvo : v);
 
-/** Herói: o livro (sessão) e o bilhete (token), guardado atrás dele desde o começo. A capa abre pela lombada e o papel verga. */
+/**
+ * Herói: o livro que nasce da raiz. Tem volume de verdade: lombada, maço de folhas e uma capa em três camadas,
+ * com uma janela recortada. A capa abre, as folhas abrem em leque atrás dela e a fita balança.
+ */
 export async function livro(): Promise<Cena & { abrir: (sim: boolean) => void }> {
-  const [tm, tc, tb] = await Promise.all(["miolo", "capa", "bilhete"].map((n) => textura(n)));
+  const [tCapa, tFrente, tArvore, tLombo, tContra, tPagina, tMiolo, tFita] = await Promise.all(
+    ["capa", "capa-frente", "capa-arvore", "lombo", "contracapa", "pagina", "miolo", "fita"].map((n) => textura(n)));
   const grupo = new Group();
-  const [L, A] = [292, 369];
-  const miolo = folha(tm, L, A);
-  const capa = folha(tc, L, A, { colunas: 18, verso: "#7a5838" });
-  const bilhete = folha(tb, 300, 181, { colunas: 18, verso: "#a9835a" });
-  const lombada = new Group();
-  lombada.position.set(-L / 2 + 24, 0, 5);
-  lombada.add(capa);
-  const corpo = new Group();
-  corpo.position.z = 18;
-  corpo.add(miolo, lombada);
-  // O livro e o bilhete se levantam juntos: ninguém chega depois, nem por cima.
+  const [L, A, FUNDO] = [292, 369, 46];
+  /** A lombada fica a 12 do lado esquerdo: o resto da folha, até lá, não gira. */
+  const DOBRA = L / 2 - 26;
   const conjunto = new Group();
-  conjunto.add(corpo, bilhete);
+  const corpo = new Group();
+  conjunto.add(corpo);
   grupo.add(conjunto);
+
+  const contra = folha(tContra, L, A);
+  const lombo = folha(tLombo, 66, A, { colunas: 10, verso: "#46301d" });
+  const maco = Array.from({ length: 6 }, (_, i) => {
+    const f = folha(i === 5 ? tMiolo : tPagina, L, A);
+    f.position.set(acaso(i) * 1.6, acaso(i + 7) * 1.2, 5 + i * 4.4);
+    return f;
+  });
+  corpo.add(contra, lombo, ...maco);
+  // A lombada faz meia volta, da contracapa até a capa.
+  deformar(lombo, (x, y) => { const a = Math.min(1, Math.max(0, (x + 25) / 50)) * Math.PI; return [-L / 2 + 23 - Math.sin(a) * 15, y, FUNDO / 2 - Math.cos(a) * (FUNDO / 2 - 1)]; });
+
+  const soltas = [0, 1, 2].map(() => folha(tPagina, L, A, { colunas: 14, verso: "#efe3bd" }));
+  const camadas = [tCapa, tFrente, tArvore].map((t) => folha(t, L, A, { colunas: 18, verso: "#7a5838" }));
+  corpo.add(...soltas, ...camadas);
+  const fita = folha(tFita, 46, 115, { linhas: 12, verso: "#c77c34" });
+  corpo.add(fita);
+
+  /** Gira uma folha em volta da lombada; `alto` é quanto ela fica acima da capa. */
+  const virar = (f: Folha, giro: number, k: number, alto: number) => deformar(f, (x, y) => {
+    const u = Math.max(0, x + DOBRA);
+    const [r, z] = arco(u, k);
+    // A camada de cima acompanha a curva pela normal, então nunca encosta na de baixo.
+    const [nx, nz] = [-Math.sin(k * u) * alto, Math.cos(k * u) * alto];
+    const [px, pz] = [r + nx, z + nz];
+    return [-DOBRA + Math.min(0, x + DOBRA) + px * Math.cos(giro) - pz * Math.sin(giro), y, px * Math.sin(giro) + pz * Math.cos(giro)];
+  }, `${giro} ${k} ${alto}`);
+
   let quer = false;
   let aberta = 0;
   let antes = 0;
@@ -51,24 +76,29 @@ export async function livro(): Promise<Cena & { abrir: (sim: boolean) => void }>
       // Levanta do chão pela base, como a página de um livro pop-up.
       const tomba = 84 * grau * (1 - mola(t - 0.1));
       conjunto.rotation.x = -tomba;
-      conjunto.position.set(0, (A / 2) * (Math.cos(tomba) - 1), -(A / 2) * Math.sin(tomba));
-      treme(corpo, 0, passo, 0, 0, 3 * grau);
-      aberta = perto(aberta + ((quer ? 1 : 0) - aberta) * 0.32, quer ? 1 : 0);
-      const mostra = entre(0.7, 1.3, t) * (1 - entre(1.8, 2.5, t));
-      const vento = brisa(t, 6);
-      const giro = (3 + vento * 5 + Math.max(mostra, aberta) * 50) * grau;
-      const k = 0.0009 + 0.0022 * mostra * Math.sin(t * 5) * 0.5 + 0.0009 * vento + aberta * 0.0005;
-      deformar(capa, (x, y) => {
-        const u = Math.max(0, x + L / 2 - 24);
-        const [r, z] = arco(u, k);
-        const lombo = Math.min(0, x + L / 2 - 24);
-        return [lombo + r * Math.cos(giro) - z * Math.sin(giro), y, r * Math.sin(giro) + z * Math.cos(giro)];
-      }, `${giro} ${k}`);
-      treme(bilhete, 3, passo, 150, -52, -7 * grau);
-      bilhete.position.z = 4;
-      // Só a ponta que sobra para fora do livro verga; o resto fica rente, preso atrás dele.
-      const pega = 0.0016 + 0.0024 * brisa(t, 9);
-      deformar(bilhete, (x, y) => { const [r, z] = arco(Math.max(0, x - 20), pega); return [Math.min(x, 20) + r, y, z]; }, `${pega}`);
+            treme(corpo, 0, passo, 0, 0, 1.5 * grau);
+      // De três quartos, para a lombada aparecer; ao abrir, vira um pouco mais para a frente.
+      aberta = perto(aberta + ((quer ? 1 : 0) - aberta) * 0.3, quer ? 1 : 0);
+      const mostra = entre(0.8, 1.5, t) * (1 - entre(2.3, 3.2, t));
+      const abre = Math.max(mostra, aberta);
+      corpo.rotation.y = (20 - abre * 13) * grau;
+      conjunto.position.set(0, -6 + (A / 2) * (Math.cos(tomba) - 1), 54 - abre * 30 - (A / 2) * Math.sin(tomba));
+      // Com o livro de pé e fechado ninguém vê o miolo: não vale desenhar.
+      const miolo = t < 1.5 || abre > 0;
+      for (const f of [contra, ...maco, ...soltas]) f.visible = miolo;
+      const vento = brisa(t, 7);
+      const giro = (1.5 + vento * 5 + abre * 46) * grau;
+      const k = 0.0002 + 0.0009 * vento + abre * 0.0006;
+      camadas.forEach((c, i) => { c.position.z = FUNDO; virar(c, giro, k, i * 5); });
+      soltas.forEach((f, i) => {
+        // Cada folha para um pouco antes da que está na frente.
+        const parte = [0.3, 0.55, 0.78][i];
+        f.position.z = 33 + i * 4;
+        virar(f, (giro - 1.5 * grau) * parte, k * parte, 0);
+      });
+      fita.position.set(78, -A / 2 - 24, 29);
+      const balanca = brisa(t, 4) * Math.sin(t * 3) * 0.012;
+      deformar(fita, (x, y) => { const u = 57.5 - y; const solta = Math.max(0, u - 38); return [x + solta * balanca * 7, y, solta * 0.1 + Math.sin(solta * 0.05) * 3]; }, `${balanca}`);
     },
   };
 }
