@@ -1,5 +1,5 @@
 id: onde-garantir-uma-regra
-ordem: 20
+ordem: 180
 tema: dados
 nivel: 2
 conceitos: [condicao-de-corrida, restricoes-no-banco, lock]

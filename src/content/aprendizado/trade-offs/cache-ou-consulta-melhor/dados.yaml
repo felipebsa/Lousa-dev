@@ -1,5 +1,5 @@
 id: cache-ou-consulta-melhor
-ordem: 50
+ordem: 70
 tema: arquitetura
 nivel: 2
 conceitos: [cache-e-dado-velho, achar-o-gargalo, indice, explain]

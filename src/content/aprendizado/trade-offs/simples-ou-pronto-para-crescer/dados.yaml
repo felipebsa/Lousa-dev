@@ -1,0 +1,109 @@
+id: simples-ou-pronto-para-crescer
+ordem: 30
+conhecido: true
+tema: arquitetura
+nivel: 1
+conceitos: [decisao-dificil-de-desfazer, comparar-trocas, o-que-e-arquitetura]
+pergunta: { pt: "Simples ou pronto para crescer: quando é over engineering?", en: "Simple or ready to grow: when is it over-engineering?" }
+resposta:
+  pt: "Over engineering é pagar hoje por um problema que você não tem. Pergunte: que fato, de agora, pede isto? Se a resposta começa com \"e se um dia\", faça o simples. A exceção é o que sai caro mudar depois, como dados, dinheiro e segurança."
+  en: "Over-engineering is paying today for a problem you don't have. Ask: what fact, right now, calls for this? If the answer starts with \"what if one day\", keep it simple. The exception is what's expensive to change later, like data, money and security."
+opcoes:
+  - id: simples
+    nome: { pt: "O mais simples que resolve", en: "The simplest thing that works" }
+    resumo: { pt: "Atende o pedido de hoje e nada mais.", en: "It meets today's request and nothing else." }
+    ganha:
+      - { pt: "Fica pronto antes, e qualquer pessoa entende em minutos.", en: "It's done sooner, and anyone understands it in minutes." }
+      - { pt: "Se a ideia morrer, você perdeu pouco.", en: "If the idea dies, you lost little." }
+    paga:
+      - { pt: "Quando o segundo caso chegar, você vai ter de mexer no que já funciona.", en: "When the second case arrives, you'll have to touch what already works." }
+      - { pt: "Sem cuidado, o remendo vira o sistema.", en: "Without care, the patch becomes the system." }
+    escolha: { pt: "o futuro é palpite, e mudar depois é barato.", en: "the future is a guess, and changing later is cheap." }
+  - id: porta-aberta
+    nome: { pt: "Simples, com a saída fácil", en: "Simple, with an easy way out" }
+    resumo: { pt: "Resolve só hoje, mas isola em um lugar o que tem mais chance de mudar.", en: "It only solves today, but keeps what's most likely to change in one place." }
+    ganha:
+      - { pt: "A troca futura mexe em um arquivo, não em vinte.", en: "A future change touches one file, not twenty." }
+      - { pt: "Custa pouco: em geral, uma função com um bom nome.", en: "It costs little: usually one well-named function." }
+    paga:
+      - { pt: "Você precisa acertar onde a mudança vai acontecer.", en: "You have to guess right about where the change will happen." }
+      - { pt: "É fácil passar do ponto e isolar tudo.", en: "It's easy to go too far and isolate everything." }
+    escolha: { pt: "voltar atrás seria caro, ou a mudança já tem nome, como trocar o serviço de pagamento.", en: "going back would be expensive, or the change already has a name, like switching payment providers." }
+  - id: preparado
+    nome: { pt: "Pronto para crescer", en: "Ready to grow" }
+    resumo: { pt: "Serviços separados, filas, camadas e configuração desde o começo.", en: "Separate services, queues, layers and settings from the start." }
+    ganha:
+      - { pt: "Aguenta o volume ou a equipe grande no dia em que eles chegarem.", en: "It can take the volume or the big team on the day they arrive." }
+      - { pt: "As regras de como crescer já estão combinadas.", en: "The rules for growing are already agreed on." }
+    paga:
+      - { pt: "Cada mudança pequena atravessa todas as peças, desde o primeiro dia.", en: "Every small change crosses all the pieces, from day one." }
+      - { pt: "Se o futuro vier diferente, você paga para construir e paga para desmontar.", en: "If the future turns out different, you pay to build it and pay to take it apart." }
+    escolha: { pt: "a exigência já existe, com número, contrato ou data.", en: "the requirement already exists, with a number, a contract or a date." }
+situacoes:
+  - caso:
+      pt: "Você está fazendo sozinho o primeiro sistema de uma barbearia: agenda, clientes e uns 30 horários por dia."
+      en: "You're building a barber shop's first system on your own: schedule, clients and about 30 bookings a day."
+    vereditos:
+      simples: { nota: melhor, porque: { pt: "Um programa e um banco sobram para 30 horários por dia. O risco real é a barbearia não usar, e o simples descobre isso antes.", en: "One program and one database are more than enough for 30 bookings a day. The real risk is the shop not using it, and simple finds that out sooner." } }
+      porta-aberta: { nota: serve, porque: { pt: "Vale em um ponto: o envio de mensagem em uma função só. No resto, seria isolar por isolar.", en: "Worth it in one spot: sending messages from a single function. Elsewhere you'd be isolating for its own sake." } }
+      preparado: { nota: evite, porque: { pt: "Filas e serviços separados para 30 registros por dia. Este é o over engineering clássico.", en: "Queues and separate services for 30 records a day. This is textbook over-engineering." } }
+    muda:
+      se: { pt: "Uma rede com 400 barbearias assina contrato para começar em três meses.", en: "A chain with 400 barber shops signs a contract to start in three months." }
+      entao: { pt: "Agora é um fato, com data. Separe os dados de cada barbearia desde já e teste com esse volume. Ainda pode ser um programa só.", en: "Now it's a fact, with a date. Separate each shop's data right away and test with that volume. It can still be one program." }
+  - caso:
+      pt: "A loja vai cobrar por um serviço de pagamento. O dono já avisou que está negociando taxa com outro."
+      en: "The shop will charge through a payment provider. The owner has already said they're negotiating fees with another one."
+    vereditos:
+      porta-aberta: { nota: melhor, porque: { pt: "A mudança tem nome. Deixe a cobrança em um arquivo só e guarde o valor e o código da transação no seu banco.", en: "The change has a name. Keep charging in a single file, and store the amount and the transaction code in your own database." } }
+      simples: { nota: serve, porque: { pt: "Serve se já estiver em um lugar só. Chamar o serviço direto em seis telas deixa a troca cara.", en: "Fine if it already sits in one place. Calling the provider directly from six screens makes switching expensive." } }
+      preparado: { nota: evite, porque: { pt: "Um sistema que aceita qualquer pagamento, feito conhecendo só um. O segundo quase nunca cabe no molde.", en: "A system that accepts any provider, built knowing only one. The second almost never fits the mould." } }
+    muda:
+      se: { pt: "O segundo serviço foi contratado, e os dois vão funcionar juntos.", en: "The second provider is signed, and both will run side by side." }
+      entao: { pt: "Você tem dois casos reais na mão. Agora a parte comum se desenha olhando para os dois.", en: "You have two real cases in hand. Now you can design the common part by looking at both." }
+  - caso:
+      pt: "Um aplicativo de ingressos já vende bem. Na abertura de um show, 20 mil pessoas entram no mesmo minuto, e no último ele caiu."
+      en: "A ticketing app already sells well. When a show opens, 20,000 people arrive in the same minute, and last time it went down."
+    vereditos:
+      preparado: { nota: melhor, porque: { pt: "O problema já aconteceu e tem número. Uma fila de entrada e um teste de carga aqui são só engenharia.", en: "The problem already happened and has a number. A waiting queue and a load test here are just engineering." } }
+      porta-aberta: { nota: serve, porque: { pt: "Ajuda a pôr a fila só na compra, sem refazer o resto. Sozinha, não segura o próximo show.", en: "It helps you add the queue to checkout only, without redoing the rest. On its own, it won't survive the next show." } }
+      simples: { nota: evite, porque: { pt: "O simples já foi testado, e caiu.", en: "Simple has already been tested, and it fell over." } }
+    muda:
+      se: { pt: "Ao investigar a queda, você acha uma consulta sem índice que travava o banco.", en: "Looking into the crash, you find a query with no index that was choking the database." }
+      entao: { pt: "Crie o índice e meça de novo antes de montar a fila. Talvez o simples estivesse só com defeito.", en: "Add the index and measure again before building the queue. Simple may just have had a bug." }
+fala:
+  pergunta: { pt: "O que é over engineering para você? Já fez?", en: "What does over-engineering mean to you? Have you done it?" }
+  resposta:
+    pt: "É colocar no sistema uma complexidade que nenhum fato de hoje pede. Não tem a ver com a ferramenta: uma fila é exagero para 30 registros por dia e é necessária quando 20 mil pessoas chegam juntas. Antes de acrescentar uma peça, eu pergunto que problema real ela resolve e quanto custa colocar depois. Se custa pouco, eu espero. Se custa caro, como a forma dos dados, o dinheiro ou o controle de acesso, eu penso com calma desde o início. Se já fiz: [conte um caso seu, o que você montou, o que nunca foi usado e o que faria hoje]."
+    en: "It's adding complexity that no fact today calls for. It isn't about the tool: a queue is overkill for 30 records a day and necessary when 20,000 people arrive together. Before adding a piece, I ask what real problem it solves and how much it costs to add later. If it's cheap, I wait. If it's expensive, like the shape of the data, money or access control, I think it through from the start. Have I done it? [Tell a case of yours: what you built, what was never used and what you'd do today.]"
+pedido:
+  pt: |
+    Quero construir [o que é]. Faça o mais simples que atende o que está abaixo.
+
+    Quem usa e quantas pessoas, hoje: [responda].
+    Volume de hoje e o maior que já foi medido: [responda, ou "não sei"].
+    Mudanças já confirmadas, com data: [liste, ou "nenhuma"].
+    O que não pode falhar: [dinheiro, acesso, dados pessoais].
+    Equipe e prazo: [responda].
+
+    Antes de escrever código:
+    1. Liste as peças que você pretende usar. Ao lado de cada uma, escreva qual linha acima pede essa peça. Se nenhuma pedir, tire.
+    2. Separe o que é caro de mudar depois do que é barato. Só no caro eu aceito preparo antecipado.
+    3. Não crie interface, classe base, fila, cache nem serviço separado para um caso que ainda não existe.
+    4. Para cada coisa que ficou de fora, diga que sinal vai mostrar que chegou a hora dela.
+  en: |
+    I want to build [what it is]. Make the simplest thing that meets what's below.
+
+    Who uses it and how many people, today: [answer].
+    Today's volume and the highest ever measured: [answer, or "I don't know"].
+    Changes already confirmed, with dates: [list, or "none"].
+    What must not fail: [money, access, personal data].
+    Team and deadline: [answer].
+
+    Before writing any code:
+    1. List the pieces you plan to use. Next to each one, write which line above calls for it. If none does, drop it.
+    2. Separate what's expensive to change later from what's cheap. I only accept early preparation for the expensive part.
+    3. Don't create an interface, base class, queue, cache or separate service for a case that doesn't exist yet.
+    4. For everything you left out, say which sign will show that its time has come.
+fontes:
+  - { titulo: "Martin Fowler: Yagni", url: "https://martinfowler.com/bliki/Yagni.html", acessado: 2027-01-01 }
+revisao: { escrito_por: ia, revisado_por_ia: false, revisado_por_felipe: false }

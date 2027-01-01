@@ -1,5 +1,5 @@
 id: repository-ou-orm-direto
-ordem: 80
+ordem: 120
 tema: padroes
 nivel: 2
 conceitos: [padrao-repository, sessao-sqlalchemy]

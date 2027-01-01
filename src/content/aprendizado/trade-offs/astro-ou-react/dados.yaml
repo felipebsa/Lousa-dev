@@ -1,5 +1,6 @@
 id: astro-ou-react
 ordem: 10
+conhecido: true
 tema: front-end
 nivel: 1
 conceitos: [onde-o-codigo-roda, estado-e-render]
