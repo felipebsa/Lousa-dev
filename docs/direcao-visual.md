@@ -31,6 +31,8 @@ O site se chama **Lousa Dev**. O visual é o mesmo em todas as páginas: papel r
 - **Ver tudo (`/aulas`):** a segunda página inicial, com um botão âmbar no topo e no Início. Traz a busca, onde a pessoa parou, o mapa dos assuntos e uma faixa por assunto, recolhida em duas linhas. Quem já abriu esta página chega direto nela ao voltar ao site; a logo e o link Início continuam abrindo o Início. Tipo novo de conteúdo entra no índice (`dadosComecar.ts`) e em uma faixa, e o build para se algum item ficar sem faixa.
 - **Busca:** os mesmos quadradinhos, com o desenho do assunto ou o logo da tecnologia citada no título. Os desenhos ficam em `public/papel/assunto/`; trilha ou página nova precisa do dela, e o build para com o nome do que falta.
 
+- **Cena da decisão ("Veja acontecer"):** as decisões mais conhecidas contam a mesma situação em cada opção, em três passos (`src/scripts/aprendizado/decisoes/`, peças em `public/papel/decisao/`, textos em `src/i18n/cena-trade-offs.ts`). O cartão abre em parede e piso; trocar de opção vira o cartão. Toca uma vez, para, e tocar em um passo leva a cena até ele. A situação sai do texto da própria aula. O objeto mostra o resultado (porta que abre ou não, estoque que volta a 10 ou fica em 9), não enfeita. Cada cena é uma função do tempo, sem memória, e `tests/decisoes.test.ts` confere que nenhum papel atravessa outro e que toda opção tem texto. Mudou a lista de opções de uma decisão com cena, mude a cena junto.
+
 ## O que cada coisa quer dizer
 
 | Elemento | Significado | Nunca use para |

@@ -1,0 +1,38 @@
+---
+/**
+ * A mesma situação em cada opção, contada em papel e em três passos. Só as decisões de i18n/cena-trade-offs.ts têm.
+ * Tocar em um passo leva a cena até ele. Sem JavaScript, ficam os textos de todas as opções.
+ */
+import type { CollectionEntry } from "astro:content";
+import type { Lang } from "../../i18n/aprendizado";
+import { cenaTradeOffs } from "../../i18n/cena-trade-offs";
+
+interface Props { id: string; opcoes: CollectionEntry<"tradeOffs">["data"]["opcoes"]; lang: Lang }
+const { id, opcoes, lang } = Astro.props;
+const t = cenaTradeOffs[lang];
+const cena = t.cenas[id];
+---
+{cena && (
+  <section class="ato" aria-labelledby="cena" data-ato={id} data-lang={lang}>
+    <h2 class="to-secao" id="cena">{t.titulo}</h2>
+    <p class="ato-caso">{cena.caso}</p>
+    <div class="ato-opcoes" role="group" aria-label={t.escolher}>
+      {opcoes.map((o, i) => <button type="button" data-opcao-cena={o.id} aria-pressed={i === 0 ? "true" : "false"}>{o.nome[lang]}</button>)}
+    </div>
+    <div class="ato-corpo">
+      <div class="ato-palco"><canvas aria-hidden="true"></canvas></div>
+      <div class="ato-lado">
+        {opcoes.map((o, i) => (
+          <div data-passos-de={o.id} data-fora={i ? "" : undefined}>
+            <h3>{o.nome[lang]}</h3>
+            <ol aria-label={t.passos}>{cena.passos[o.id]?.map((p, k) => <li><button type="button" data-passo-cena={k}>{p}</button></li>)}</ol>
+          </div>
+        ))}
+        <button type="button" class="ato-de-novo" data-de-novo>{t.deNovo}</button>
+      </div>
+    </div>
+  </section>
+)}
+<script>
+  import "../../scripts/aprendizado/decisoes/ligar";
+</script>
