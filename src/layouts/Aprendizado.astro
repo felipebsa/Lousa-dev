@@ -106,7 +106,7 @@ const alternativas = Astro.site && indexar
         <nav aria-label={secoes}><ul>{grupos.map((g) => <li><a href={g.href}>{g.nome}</a></li>)}</ul></nav>
         <p>{t.lema}</p>
         <button type="button" class="rodape-movimento" data-movimento data-ligar={t.movimento.ligar} data-desligar={t.movimento.desligar} hidden></button>
-        <a href="https://felipebsa.com.br"><img src="/favicon.png" alt="" width="44" height="44" loading="lazy" />{t.assinatura}</a>
+        <a href="https://felipebsa.com.br">{t.assinatura}</a>
       </div>
     </footer>
     <aside class="recado-movimento" data-recado-movimento aria-label={t.movimento.titulo} hidden>
