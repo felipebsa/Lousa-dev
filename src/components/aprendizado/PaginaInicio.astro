@@ -10,7 +10,6 @@ import { tradeOffs } from "../../lib/aprendizado/trade-offs";
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang].inicio;
-// O livro é a sessão e o bilhete é o token: trocar a decisão pede trocar as peças.
 const d = (await tradeOffs()).find((x) => x.id === "sessao-ou-jwt")!;
 ---
 <Aprendizado lang={lang} enderecos={par(rotas.inicio)}>
@@ -30,8 +29,7 @@ const d = (await tradeOffs()).find((x) => x.id === "sessao-ou-jwt")!;
     </section>
     <div class="ini-palco">
       <img class="i-raiz" src="/papel/raiz.webp" alt="" width="820" height="820" />
-      <img class="i-livro" src="/papel/livro.webp" alt={t.livro} width="600" height="723" />
-      <img class="i-bilhete" src="/papel/bilhete.webp" alt={t.bilhete} width="600" height="363" />
+      <img class="i-livro" src="/papel/livro.webp" alt={t.livro} width="600" height="759" />
     </div>
     <Continuar lang={lang} />
   </div>
