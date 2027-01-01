@@ -60,9 +60,10 @@ export async function dadosComecar(lang: Lang): Promise<Item[]> {
   const { linguagens, tecnologias, carreiras } = await stacks();
   // Título que cita uma tecnologia leva o logo dela; os outros levam o desenho da trilha. O nome mais comprido ganha (GitHub Actions antes de GitHub).
   const logos = [...linguagens, ...tecnologias]
-    .filter((p) => p.data.nome.length > 2)
-    .sort((a, b) => b.data.nome.length - a.data.nome.length)
-    .map((p) => ({ id: p.id, nome: new RegExp(`(?<![\\w.])${p.data.nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\w)`) }));
+    .map((p) => ({ id: p.id, nome: p.data.nome.replace(/ CSS$/, "") })) // "Tailwind CSS" aparece só como "Tailwind"
+    .filter((p) => p.nome.length > 2)
+    .sort((a, b) => b.nome.length - a.nome.length)
+    .map((p) => ({ id: p.id, nome: new RegExp(`(?<![\\w.])${p.nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\w)`) }));
   const desenho = (titulo: string, tema: string) => {
     const logo = logos.find((l) => l.nome.test(titulo));
     return logo ? imagem(logo.id) : assunto(tema);

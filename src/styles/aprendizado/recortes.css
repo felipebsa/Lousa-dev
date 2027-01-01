@@ -101,6 +101,7 @@
     .linhas { --lado: 18rem; }
     .linha { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; height: 100%; padding: 0; }
     .algo-lista > li { grid-template-columns: none; align-content: start; gap: 1.1rem; }
+    .sis-grupo > ul { align-items: start; }
     .biblioteca section > ul { --lado: 20rem; }
   }
 }

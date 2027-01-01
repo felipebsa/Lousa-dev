@@ -1,4 +1,4 @@
-/* Entrevistas e carreiras. Listas são linhas com texto grande, não cartões iguais (docs/direcao-visual.md). */
+/* Entrevistas e carreiras. O papel da lista de carreiras está em recortes.css. */
 @layer components {
   .pagina { max-width: 62rem; margin: 0 auto; padding: 1.5rem var(--m) 6rem; line-height: 1.65; overflow-wrap: break-word; }
   .pagina > .resumo { max-width: 56ch; }

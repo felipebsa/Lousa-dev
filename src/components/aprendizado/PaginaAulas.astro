@@ -13,7 +13,7 @@ const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const a = uiAulas[lang];
 const { trilhas, aulas } = await conteudo();
-const TIPOS = [["aula", t.busca.aulas], ["conceito", t.busca.conceitos], ["pergunta", t.busca.perguntas], ["trade-off", t.tradeOff.titulo], ["algoritmo", a.algoritmos], ["sistema", t.sistemas.titulo], ["projeto", t.busca.projetos], ["", t.busca.tudo]] as const;
+const TIPOS = [["aula", t.busca.aulas], ["conceito", t.busca.conceitos], ["pergunta", t.busca.perguntas], ["trade-off", t.tradeOff.titulo], ["algoritmo", a.algoritmos], ["sistema", t.sistemas.titulo], ["projeto", t.busca.projetos], ["tudo", t.busca.tudo]] as const;
 const itens = (await dadosComecar(lang)).filter((i) => TIPOS.some(([v]) => v === i.tipo));
 const grupos = [
   ...trilhas.map((x) => ({ id: x.id, nome: traduz(x.data, lang).nome, href: rotas.trilha(lang, x.id), itens: itens.filter((i) => i.grupo === x.id) })),
