@@ -137,8 +137,8 @@ export async function montarPalco(entrada: HTMLElement, janela: HTMLCanvasElemen
     // Encolhe pela base: a capa aberta cabe abaixo do menu e, no celular, não encosta no botão.
     const cabe = innerWidth > 760 ? 0.93 : 0.9;
     const escLivro = larguraLivro / 286;
-    // A capa fica uns 100 à frente da página: desconta a perspectiva para a árvore cair em cima da raiz.
-    heroi.grupo.position.set(l.x * (1 - 100 / LONGE) - 36 * escLivro, -l.y - 184 * escLivro * (1 - cabe), 58);
+    // A capa fica uns 60 à frente da página: desconta a perspectiva para a árvore cair em cima da raiz.
+    heroi.grupo.position.set(l.x * (1 - 60 / LONGE) - 18 * escLivro, -l.y - 184 * escLivro * (1 - cabe), 58);
     heroi.grupo.scale.setScalar(escLivro * cabe);
     ondeFica = (b) => {
       const c = caixa(b.alvo);

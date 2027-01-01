@@ -76,25 +76,24 @@ export async function livro(): Promise<Cena & { abrir: (sim: boolean) => void }>
       // Levanta do chão pela base, como a página de um livro pop-up.
       const tomba = 84 * grau * (1 - mola(t - 0.1));
       conjunto.rotation.x = -tomba;
-            treme(corpo, 0, passo, 0, 0, 1.5 * grau);
-      // De três quartos, para a lombada aparecer; ao abrir, vira um pouco mais para a frente.
+            // Reto e de frente: a lombada aparece pela perspectiva, sem girar o livro.
+      treme(corpo, 0, passo, 0, 0, 0);
       aberta = perto(aberta + ((quer ? 1 : 0) - aberta) * 0.3, quer ? 1 : 0);
       const mostra = entre(0.8, 1.5, t) * (1 - entre(2.3, 3.2, t));
       const abre = Math.max(mostra, aberta);
-      corpo.rotation.y = (20 - abre * 13) * grau;
-      conjunto.position.set(0, -6 + (A / 2) * (Math.cos(tomba) - 1), 54 - abre * 30 - (A / 2) * Math.sin(tomba));
+      conjunto.position.set(0, -6 + (A / 2) * (Math.cos(tomba) - 1), 20 - (A / 2) * Math.sin(tomba));
       // Com o livro de pé e fechado ninguém vê o miolo: não vale desenhar.
       const miolo = t < 1.5 || abre > 0;
       for (const f of [contra, ...maco, ...soltas]) f.visible = miolo;
       const vento = brisa(t, 7);
-      const giro = (1.5 + vento * 5 + abre * 46) * grau;
+      const giro = (0.6 + vento * 5 + abre * 40) * grau;
       const k = 0.0002 + 0.0009 * vento + abre * 0.0006;
       camadas.forEach((c, i) => { c.position.z = FUNDO; virar(c, giro, k, i * 5); });
       soltas.forEach((f, i) => {
         // Cada folha para um pouco antes da que está na frente.
         const parte = [0.3, 0.55, 0.78][i];
         f.position.z = 33 + i * 4;
-        virar(f, (giro - 1.5 * grau) * parte, k * parte, 0);
+        virar(f, (giro - 0.6 * grau) * parte, k * parte, 0);
       });
       fita.position.set(78, -A / 2 - 24, 29);
       const balanca = brisa(t, 4) * Math.sin(t * 3) * 0.012;
