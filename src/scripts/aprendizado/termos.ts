@@ -47,6 +47,19 @@ export function dicionario(verbetes: Nomeado[]): Dicionario {
   return { exatos: new Map([...notas].map(([k, l]) => [k, l.sort((a, b) => a[1] - b[1]).map(([id]) => id)])), maior };
 }
 
+const DE_LOGIN = /\b(JWT|CSRF|OAuth|login)\b/i;
+const DE_IA = /\b(LLMs?|IA|AI|prompts?|embeddings?)\b|tokeniza|modelos? de linguagem|language models?/i;
+/** "Token" é um no login e outro na IA: vale o do assunto da página. Sem pista nenhuma, ninguém explica. */
+export function noContexto<T extends Nomeado>(verbetes: T[], pagina: string): T[] {
+  const ia = DE_IA.test(pagina) && !/\b(JWT|CSRF)\b/.test(pagina) || /tokeniza/i.test(pagina);
+  if (ia) return verbetes;
+  const login = DE_LOGIN.test(pagina);
+  return verbetes.map((v) => {
+    if (v.id === "token") return { ...v, nomes: v.nomes.filter((n) => normal(n) !== "token") };
+    return login && v.id === "sessao-e-token" ? { ...v, nomes: [...v.nomes, "token"] } : v;
+  });
+}
+
 /** Todos os termos do trecho, do começo ao fim, sem repetir conceito. O nome mais comprido ganha: "índice composto" não vira "índice". */
 export function achar(texto: string, d: Dicionario, comuns = true): Achado[] {
   const p = pedacos(texto);
